@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>생활·금융 계산기 모음 | 무료로 바로 쓰는 계산기</title>
+<meta name="description" content="연말정산 카드 소득공제·체감 환급 계산기부터 연봉 실수령액, 대출 이자, 자동차 유지비까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 계산기 모음입니다. 입력한 숫자는 서버로 전송되지 않고 기기 안에서만 계산됩니다." />
+<meta name="keywords" content="연말정산 계산기, 카드 소득공제, 체감 환급, 연봉 실수령액, 대출 이자 계산기, 생활 계산기, 금융 계산기, 무료 계산기" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1b4fd8" />
+<meta name="author" content="idzzbi" />
+
+<!-- 검색엔진 소유권 확인 메타태그 슬롯 (네이버 서치어드바이저 · 구글 서치콘솔)
+     발급받은 확인값을 아래 한 줄에 채운 뒤, 이 주석의 여는 표시와 닫는 표시를 지우면 바로 적용됩니다.
+<meta name="naver-site-verification" content="여기에_네이버_발급값" />
+<meta name="google-site-verification" content="여기에_구글_발급값" />
+-->
+
+<link rel="canonical" href="https://idzzbi.github.io/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="생활·금융 계산기 모음" />
+<meta property="og:title" content="생활·금융 계산기 모음 — 무료로 바로 쓰는 계산기" />
+<meta property="og:description" content="연말정산 카드 공제·체감 환급 계산기 등 생활·금융 도구를 설치 없이 브라우저에서 바로. 계산은 기기 안에서만 이루어집니다." />
+<meta property="og:url" content="https://idzzbi.github.io/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="생활·금융 계산기 모음 — 무료로 바로 쓰는 계산기" />
+<meta name="twitter:description" content="연말정산 카드 공제·체감 환급 계산기 등 생활·금융 도구를 설치 없이 브라우저에서 바로." />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "생활·금융 계산기 모음",
+  "url": "https://idzzbi.github.io/",
+  "inLanguage": "ko",
+  "description": "설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 계산기 모음.",
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 연말정산 카드 공제 · 체감 환급 계산기",
+      "url": "https://idzzbi.github.io/year-end-tax-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#0e1726;
+    --ink-2:#33415c;
+    --muted:#66758c;
+    --line:#e4eaf3;
+    --brand:#2563eb;
+    --brand-dark:#1b4fd8;
+    --brand-soft:#eaf1ff;
+    --good:#0e9f6e;
+    --good-soft:#e6f7f1;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,32,64,.04), 0 10px 30px rgba(16,32,64,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:10}
+  .skip:focus{left:0}
+
+  /* ── hero ── */
+  .hero{
+    background:
+      radial-gradient(1100px 300px at 88% -70%, rgba(255,255,255,.22), transparent 62%),
+      radial-gradient(600px 220px at 8% 120%, rgba(255,255,255,.12), transparent 70%),
+      linear-gradient(135deg,#1b4fd8 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff;padding:40px 0 34px;
+  }
+  .eyebrow{
+    margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    display:inline-block;padding:5px 12px;border-radius:999px;
+  }
+  .hero h1{margin:0 0 12px;font-size:clamp(23px,4.8vw,34px);line-height:1.32;letter-spacing:-.025em;font-weight:800}
+  .hero h1 .thin{display:block;font-weight:500;font-size:clamp(15px,2.6vw,18px);color:#d7e3ff;letter-spacing:0;margin-top:8px}
+  .lede{margin:0 0 20px;color:#dbe6ff;font-size:14.5px;max-width:60ch}
+  .lede strong{color:#fff;font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;
+    background:#fff;color:var(--brand-dark);box-shadow:0 6px 18px rgba(6,20,60,.18);
+  }
+  .cta:hover{text-decoration:none;transform:translateY(-1px)}
+  .cta.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.34)}
+  .cta svg{flex:0 0 auto}
+  .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:20px 0 0;padding:0;font-size:12.5px;color:#c9d8ff}
+  .hero-facts li{display:flex;align-items:center;gap:6px}
+  .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:#8fb4ff}
+
+  main{padding:30px 0 10px}
+  section{margin:0 0 34px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .sec-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
+  .sec-head p{margin:0;font-size:13px;color:var(--muted)}
+
+  /* ── tool cards ── */
+  .cards{display:grid;gap:14px}
+  @media(min-width:760px){ .cards{grid-template-columns:1.08fr .92fr;align-items:start} }
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;
+  }
+  .card.featured{border-color:#cfe0ff;background:linear-gradient(180deg,#f7faff,#fff 42%)}
+  .card .badge{
+    position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:700;
+    padding:4px 10px;border-radius:999px;background:var(--good-soft);color:var(--good);
+  }
+  .card .tool-icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-dark);margin:0 0 14px;
+  }
+  .card.soon .tool-icon{background:#f0f3f9;color:#8494ab}
+  .card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em;line-height:1.4}
+  .card h3 a{color:inherit}
+  .card h3 a:hover{text-decoration:none;color:var(--brand-dark)}
+  .card p.desc{margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0}
+  .tags li{font-size:12px;font-weight:600;color:var(--ink-2);background:#f1f5fb;border:1px solid #e6edf7;border-radius:8px;padding:3px 9px}
+  .card .go{
+    margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 16px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700;font-size:14.5px;
+    box-shadow:0 4px 14px rgba(37,99,235,.28);
+  }
+  .card .go:hover{background:var(--brand-dark);text-decoration:none}
+  .card .muted-go{
+    margin-top:auto;display:inline-flex;align-items:center;gap:7px;
+    padding:12px 16px;border-radius:11px;border:1px dashed var(--line);
+    color:var(--muted);font-weight:600;font-size:14px;background:#fbfcfe;
+  }
+  .card .meta{margin:12px 0 0;font-size:12px;color:var(--muted)}
+
+  /* ── 곧 추가되는 도구 (오른쪽 카드) ── */
+  .next-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .next-list li{
+    display:flex;gap:11px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #edf1f8;
+  }
+  .next-list li:last-child{border-bottom:0}
+  .next-list .dot{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#f0f3f9;
+    display:grid;place-items:center;color:#8494ab;margin-top:1px;
+  }
+  .next-list .t{margin:0;font-weight:700;font-size:14px;line-height:1.4}
+  .next-list .d{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* ── principles ── */
+  .principles{display:grid;gap:12px}
+  @media(min-width:760px){ .principles{grid-template-columns:repeat(3,1fr)} }
+  .pr{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;
+  }
+  .pr h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+  .pr h3 svg{color:var(--brand)}
+  .pr p{margin:0;font-size:13.2px;color:var(--ink-2);line-height:1.62}
+
+  footer{padding:6px 0 46px}
+  .foot-box{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    font-size:12.5px;color:var(--muted);line-height:1.75;
+  }
+  .foot-box strong{color:var(--ink-2)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;font-size:12.5px}
+  .foot-copy{margin:14px 0 0;font-size:12px;color:#8a99ad}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0d131d;--card:#131b27;--ink:#eef3fa;--ink-2:#c2cee0;--muted:#94a3b8;--line:#233044;--brand-soft:#17233a;--good-soft:#10281f}
+    body{background:var(--bg);color:var(--ink)}
+    .card.featured{background:linear-gradient(180deg,#152033,#131b27 45%)}
+    .tags li{background:#1a2434;border-color:#26344a;color:var(--ink-2)}
+    .pr,.foot-box{background:var(--card);border-color:var(--line)}
+    .card .muted-go{background:#161f2c;border-color:var(--line)}
+    .card.soon .tool-icon,.next-list .dot{background:#1c2635;color:#8494ab}
+    .next-list li{border-color:#243147}
+    .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">본문으로 바로 가기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 생활 · 금융 계산기</p>
+    <h1>
+      궁금한 돈 계산, 여기서 바로
+      <span class="thin">설치도 회원가입도 없이 브라우저에서 끝납니다</span>
+    </h1>
+    <p class="lede">
+      연말정산처럼 막막한 계산부터 매달 확인하고 싶은 숫자까지, 한 문제씩 제대로 만든 계산기를 모으고 있습니다.
+      <strong>입력한 값은 어디로도 전송되지 않고</strong> 이 기기 안에서만 계산됩니다.
+    </p>
+    <div class="hero-cta">
+      <a class="cta" href="https://idzzbi.github.io/year-end-tax-calc/">
+        연말정산 계산기 열기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="cta ghost" href="#tools">도구 전체 보기</a>
+    </div>
+    <ul class="hero-facts">
+      <li>광고·추적 스크립트 없음</li>
+      <li>로그인 불필요</li>
+      <li>모바일에서도 편하게</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">지금 쓸 수 있는 도구</h2>
+      <p>바로 계산해 보세요</p>
+    </div>
+
+    <div class="cards">
+      <article class="card featured">
+        <span class="badge">공개</span>
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/year-end-tax-calc/">2026 연말정산 카드 공제 · 체감 환급 계산기</a></h3>
+        <p class="desc">
+          총급여의 25% 문턱을 넘었는지부터 신용카드 15%·체크카드 30%·대중교통·전통시장 40% 공제율과 자녀 수별 한도, 한계세율까지 반영해
+          <strong>실제로 돌려받는 금액</strong>을 계산합니다. 연금저축·IRP 세액공제 시뮬레이터와 12월 막판 절세 진단도 함께 들어 있습니다.
+        </p>
+        <ul class="tags">
+          <li>최저사용금액 문턱</li>
+          <li>결제수단별 공제율</li>
+          <li>체감 환급액</li>
+          <li>연금저축 · IRP</li>
+        </ul>
+        <a class="go" href="https://idzzbi.github.io/year-end-tax-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">2026년 귀속(2027년 1~2월 정산) 기준 · 국세청 계산식 반영</p>
+      </article>
+
+      <article class="card soon">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg>
+        </div>
+        <h3>곧 추가되는 도구</h3>
+        <p class="desc">생활에서 자주 막히는 계산부터 하나씩 만들고 있습니다.</p>
+        <ul class="next-list">
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M5 8h14"/></svg></span>
+            <div><p class="t">연봉 실수령액 계산기</p><p class="d">4대보험·소득세와 비과세 수당까지 반영한 월 실수령액</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17V9l6-4 6 4v8"/></svg></span>
+            <div><p class="t">대출 이자 · 중도상환 계산기</p><p class="d">상환 방식별 총 이자와 중도상환수수료 비교</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M5 17V8h6l4 6h4v3"/></svg></span>
+            <div><p class="t">자동차 유지비 계산기</p><p class="d">보험·세금·주유·정비를 1km당 실제 비용으로</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span>
+            <div><p class="t">전기요금 계산기</p><p class="d">계절·사용량별 누진 구간으로 예상 청구액</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span>
+            <div><p class="t">퇴직금 · 실업급여 계산기</p><p class="d">평균임금 기준 퇴직금과 수급액·수급 기간</p></div>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <h2 id="about-h">이 계산기들이 지키는 것</h2>
+    </div>
+    <div class="principles">
+      <div class="pr">
+        <h3>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          계산은 기기 안에서
+        </h3>
+        <p>입력한 연봉·사용액·대출 조건은 서버로 보내지 않습니다. 화면을 닫으면 남지 않고, 계정도 만들지 않습니다.</p>
+      </div>
+      <div class="pr">
+        <h3>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          광고·추적 없음
+        </h3>
+        <p>팝업 배너와 방문 기록을 모으는 스크립트는 넣지 않았습니다. 나중에 후원이나 제휴 링크를 넣게 되면 그 사실을 화면에 먼저 밝힙니다.</p>
+      </div>
+      <div class="pr">
+        <h3>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>
+          근거를 밝히는 계산
+        </h3>
+        <p>공제율·한도·세율은 적용한 기준연도와 계산식을 화면에 적어 둡니다. 숫자가 어떻게 나왔는지 확인할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="foot-box">
+    <strong>안내</strong> — 이곳의 계산기는 참고용 시뮬레이션이며, 법령·제도가 바뀌면 수치가 달라질 수 있습니다.
+    세금·보험·금융 관련 실제 신고와 납부는 국세청 홈택스, 건강보험공단, 금융기관의 공식 안내를 기준으로 하세요.
+    <div class="foot-links">
+      <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 계산기</a>
+      <a href="https://idzzbi.github.io/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/idzzbi/idzzbi.github.io">소스 보기</a>
+    </div>
+    <p class="foot-copy">© 2026 생활·금융 계산기 모음</p>
+  </div>
+</footer>
+
+</body>
+</html>
