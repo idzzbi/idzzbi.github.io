@@ -604,6 +604,8 @@
     function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
     function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
     function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
+    function(u){ return "https://test.cors.workers.dev/?" + u; },
+    function(u){ return "https://cors.eu.org/" + u; },
     function(u){ return "https://thingproxy.freeboard.io/fetch/" + u; }
   ];
 
@@ -743,7 +745,7 @@
       input.value = "";
       toast(s.name + " 추가 완료");
     }).catch(function(){
-      toast("'" + sym + "' 시세를 불러오지 못했습니다. 티커를 확인해 주세요.");
+      toast("지금은 외부 시세 조회가 막혀 '" + sym + "'를 추가하지 못했습니다. 잠시 후 다시 시도하거나 인터넷 환경을 확인해 주세요.");
     }).then(function(){
       btn.disabled = false; btn.textContent = "추가";
     });
