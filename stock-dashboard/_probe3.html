@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>probe3</title>
+<style>body{font:12px/1.4 monospace;white-space:pre-wrap}div{border-bottom:1px solid #ddd;padding:4px 0}</style>
+</head><body><h1>probe3</h1><div id="out">running…</div>
+<script>
+const J = u => "https://r.jina.ai/" + u;
+const out = document.getElementById("out");
+out.textContent = "";
+const lines = [];
+function log(s){ lines.push(s); out.textContent = lines.join("\n"); }
+async function jget(name, url, cut=200){
+  const t0 = performance.now();
+  try {
+    const r = await fetch(url);
+    const txt = await r.text();
+    log(`${name} | ${r.status} | ${Math.round(performance.now()-t0)}ms | ${txt.length}b | ${txt.slice(0,cut).replace(/\s+/g," ")}`);
+  } catch(e){ log(`${name} | ERR | ${Math.round(performance.now()-t0)}ms | ${String(e).slice(0,120)}`); }
+}
+(async () => {
+  // 1) TradingView scanner batch (POST, JSON)
+  const t0 = performance.now();
+  try {
+    const body = {symbols:{tickers:["KRX:005930","KRX:069500","KRX:000660","NASDAQ:NVDA","NYSE:JPM","AMEX:SPY","AAPL"],query:{types:[]}},
+      columns:["name","description","close","change","change_abs","currency","exchange","type","volume","market_cap_basic","sector","industry","country","update_mode","pricescale"]};
+    const r = await fetch("https://scanner.tradingview.com/global/scan", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const txt = await r.text();
+    log(`tv-scan | ${r.status} | ${Math.round(performance.now()-t0)}ms | ${txt.length}b | ${txt.slice(0,900)}`);
+  } catch(e){ log(`tv-scan | ERR | ${String(e).slice(0,150)}`); }
+  await jget("jina-naver-news-005930", J("https://m.stock.naver.com/api/news/stock/005930?pageSize=4"), 400);
+  await jget("jina-naver-news-066570", J("https://m.stock.naver.com/api/news/stock/066570?pageSize=4"), 400);
+  await jget("jina-naver-chart-069500", J("https://api.stock.naver.com/chart/domestic/item/069500?periodType=dayCandle"), 200);
+  await jget("jina-yahoo-chart-069500", J("https://query1.finance.yahoo.com/v8/finance/chart/069500.KS?range=1mo&interval=1d"), 200);
+  await jget("jina-yahoo-chart-000660KQ", J("https://query1.finance.yahoo.com/v8/finance/chart/000660.KQ?range=1mo&interval=1d"), 200);
+  await jget("jina-yahoo-news-SamsungElec", J("https://query1.finance.yahoo.com/v1/finance/search?q=Samsung%20Electronics&quotesCount=0&newsCount=5"), 300);
+  await jget("jina-naver-basic-005930", J("https://m.stock.naver.com/api/stock/005930/basic"), 300);
+  log("DONE");
+})();
+</script></body></html>
