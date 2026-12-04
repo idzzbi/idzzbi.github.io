@@ -293,12 +293,12 @@
     if (stock.currency === "KRW"){
       return nfmt(v, 0) + "원";
     }
-    return "$" + nfmt(v, 2);
+    return (v < 0 ? "-$" : "$") + nfmt(Math.abs(v), 2);
   }
   function moneyShort(stock, v){
     if (v === null || v === undefined || isNaN(v)) return "—";
     if (stock.currency === "KRW") return nfmt(v, 0);
-    return "$" + nfmt(v, 2);
+    return (v < 0 ? "-$" : "$") + nfmt(Math.abs(v), 2);
   }
   function pct(v){
     if (v === null || v === undefined || isNaN(v)) return "—";
