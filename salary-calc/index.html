@@ -507,6 +507,9 @@ var SALARY = (function () {
     ];
     var monthlyDeduction = 0;
     items.forEach(function (it) { it.year = it.month * 12; monthlyDeduction += it.month; });
+    /* 연간 세액은 월액×12가 아니라 연간 계산값을 그대로 보여 준다. */
+    items[4].year = decidedTax;
+    items[5].year = localTax;
 
     return {
       monthlyGross: monthlyGross,
@@ -590,7 +593,7 @@ var SALARY = (function () {
     var rows = '';
     r.items.forEach(function (it) {
       if (it.month <= 0) return;
-      rows += '<tr><td>' + it.key + '</td><td class="num">' + won(it.month) + '</td><td class="num">' + won(it.month * 12) +
+      rows += '<tr><td>' + it.key + '</td><td class="num">' + won(it.month) + '</td><td class="num">' + won(it.year) +
         '</td><td class="num">' + pct(r.monthlyGross > 0 ? it.month / r.monthlyGross : 0) + '</td></tr>';
     });
     rows += '<tr class="total"><td>공제 합계</td><td class="num">' + won(r.monthlyDeduction) + '</td><td class="num">' +

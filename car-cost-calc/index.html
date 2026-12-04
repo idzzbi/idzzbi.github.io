@@ -310,8 +310,8 @@
         <div class="field">
           <label for="tax">자동차세</label>
           <div class="input-wrap has-unit">
-            <input id="tax" type="text" inputmode="numeric" value="29" autocomplete="off" />
-            <span class="unit">만원/년</span>
+            <input id="tax" type="text" inputmode="numeric" value="290,820" autocomplete="off" />
+            <span class="unit">원/년</span>
           </div>
           <span class="help">지방교육세 포함 금액. 모르면 아래 자동차세 계산기를 쓰세요.</span>
         </div>
@@ -386,10 +386,10 @@
 
     <div class="result">
       <p class="r-label">월간 총 유지비</p>
-      <p class="r-main" id="perMonth">391,042<small>원</small></p>
-      <p class="r-sub" id="perMonthSub">연 4,692,500원 · 주행 15,000km 기준</p>
+      <p class="r-main" id="perMonth">391,110<small>원</small></p>
+      <p class="r-sub" id="perMonthSub">연 4,693,320원 · 주행 15,000km 기준</p>
       <div class="stats">
-        <div class="stat"><p class="k">연간 총 유지비</p><p class="v" id="perYear">4,692,500원</p></div>
+        <div class="stat"><p class="k">연간 총 유지비</p><p class="v" id="perYear">4,693,320원</p></div>
         <div class="stat"><p class="k">1km당 실제 비용</p><p class="v" id="perKm">313원</p></div>
         <div class="stat"><p class="k">유류·충전비</p><p class="v" id="fuelCost">2,062,500원</p></div>
       </div>
@@ -571,7 +571,7 @@ var CAR = (function () {
       distance: distance,
       efficiency: num('eff'),
       unitPrice: num('price'),
-      tax: num('tax') * 10000,
+      tax: num('tax'),
       insurance: num('insurance') * 10000,
       maintenance: num('maint') * 10000,
       wash: num('wash') * 10000,
@@ -636,7 +636,7 @@ var CAR = (function () {
     var cc = num('cc');
     var age = num('age');
     var t = CAR.carTax(cc, age, fuelType === 'ev');
-    el('tax').value = (t.total / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+    el('tax').value = fmt(t.total);
     el('taxOut').textContent = (fuelType === 'ev'
       ? '전기차 정액: 자동차세 ' + won(t.tax) + ' + 지방교육세 ' + won(t.edu) + ' = ' + won(t.total)
       : '자동차세 ' + won(t.tax) + ' + 지방교육세 ' + won(t.edu) + ' = ' + won(t.total) + ' (cc당 ' + t.rate + '원, 경감 ' + Math.round((t.reduction || 0) * 100) + '%)');

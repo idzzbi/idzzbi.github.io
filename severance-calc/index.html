@@ -683,7 +683,7 @@ var SEV = (function () {
     else renderBenefit();
   }
 
-  ['pay3m', 'days', 'bonus', 'leave', 'wage'].forEach(bindCommas);
+  ['pay3m', 'days', 'bonus', 'leave', 'wage'].forEach(function (id) { bindCommas(el(id)); });
 
   document.getElementById('tabSeg').addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-tab]');
