@@ -56,7 +56,9 @@
   .back-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2);
     background:#f3f6fb;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
   .back-btn:hover{background:#eef2f9;text-decoration:none}
-  .tb-title{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .tb-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+  .tb-inner .back-btn{flex:0 0 auto;white-space:nowrap}
+  .tb-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
   .hero{padding:28px 0 4px}
   .eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--brand-dark)}
