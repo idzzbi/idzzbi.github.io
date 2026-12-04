@@ -210,7 +210,47 @@
   }
   .card .meta{margin:0;font-size:12px;color:var(--muted)}
 
+  /* ── 카드 순서 변경(마우스 드래그) ── */
+  .card h3{-webkit-user-select:none;user-select:none}
+  .card a{-webkit-user-drag:none}
+  /* 잡기 손잡이: 마우스 환경에서 카드에 올렸을 때만 옅게 보인다 */
+  .card::after{
+    content:"";position:absolute;top:15px;right:15px;width:11px;height:16px;
+    background-image:radial-gradient(circle, var(--muted) 1.1px, transparent 1.4px);
+    background-size:5.5px 5.5px;background-repeat:repeat;
+    opacity:0;transition:opacity .18s ease;pointer-events:none;
+  }
+  @media (hover:hover){
+    /* 마우스 환경: 카드 어디를 잡아도 끌 수 있도록 카드 글자 선택은 끈다(링크 클릭은 그대로) */
+    .card{-webkit-user-select:none;user-select:none;cursor:grab}
+    .card:hover::after{opacity:.5}
+    .card.is-dragging{cursor:grabbing}
+  }
+  .card.is-dragging{
+    opacity:.45;border-style:dashed;box-shadow:none;
+    background:var(--card);transform:none !important;
+  }
+  .card.is-dragging:hover{box-shadow:none}
+  /* 드래그 중에는 카드 안 링크가 클릭을 가로채지 않도록 */
+  .cards.is-reordering a{pointer-events:none}
+  .tools-foot{display:flex;justify-content:flex-end;margin:12px 0 0}
+  .tools-foot[hidden]{display:none}
+  .order-reset{
+    font:inherit;font-size:12.5px;line-height:1;color:var(--muted);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    transition:color .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .order-reset:hover{color:var(--brand-dark);border-color:var(--card-hover-border);background:var(--brand-soft)}
+  .order-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
   .card p.desc{flex:0 0 auto}
+
+  /* 제목이 1줄인 카드와 2줄인 카드가 같은 행에서 같은 높이를 차지하도록
+     제목 영역에 2줄 높이를 미리 확보한다. 아이콘·제목 첫 줄·설명 첫 줄의 Y가 모두 맞는다. */
+  @media (min-width:620px){
+    .card h3{min-height:2.8em}
+  }
 
   /* ── principles ── */
   .principles{display:grid;gap:12px}
@@ -240,6 +280,8 @@
     .tags li{background:#1a2434;border-color:#26344a;color:var(--ink-2)}
     .pr,.foot-box{background:var(--card);border-color:var(--line)}
     .card .muted-go{background:#161f2c;border-color:var(--line)}
+    .order-reset{background:var(--card);border-color:var(--line)}
+    .order-reset:hover{background:#1b2740;border-color:var(--card-hover-border);color:#c9dcff}
     .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
   }
 </style>
@@ -265,7 +307,7 @@
 
   <section id="tools" aria-label="무료 도구">
     <div class="cards">
-      <article class="card">
+      <article class="card" data-id="stock">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4.5 3 2.5 5-7"/></svg>
         </div>
@@ -285,7 +327,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="year-end-tax">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
         </div>
@@ -309,7 +351,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="salary">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
         </div>
@@ -329,7 +371,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="loan">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10.5V18M10 10.5V18M14 10.5V18M18.5 10.5V18"/><path d="M3 20h18"/></svg>
         </div>
@@ -349,7 +391,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="car-cost">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H8c-.7 0-1.3.4-1.4 1.1L5 12c-1.1 0-2 .9-2 2v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
         </div>
@@ -369,7 +411,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="electric-bill">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
         </div>
@@ -389,7 +431,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-id="severance">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7"/><path d="M3 12.5h18"/></svg>
         </div>
@@ -408,6 +450,12 @@
           </a>
         </div>
       </article>
+    </div>
+    <div class="tools-foot" id="tools-foot" hidden>
+      <button type="button" class="order-reset" id="order-reset">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        순서 초기화
+      </button>
     </div>
   </section>
 
@@ -449,6 +497,145 @@
     <p class="foot-copy">© 2026 생활·금융 계산기 모음</p>
   </div>
 </footer>
+
+<script>
+/* 카드 순서 바꾸기(마우스 드래그) + localStorage 저장 */
+(function () {
+  var grid = document.querySelector('#tools .cards');
+  if (!grid) return;
+
+  var STORAGE_KEY = 'idzzbi.github.io:tool-order:v1';
+  var foot = document.getElementById('tools-foot');
+  var resetBtn = document.getElementById('order-reset');
+  var cards = [].slice.call(grid.querySelectorAll('.card'));
+
+  function orderOf() {
+    return [].map.call(grid.querySelectorAll('.card'), function (c) {
+      return c.getAttribute('data-id');
+    });
+  }
+
+  var defaultOrder = orderOf();
+
+  function applyOrder(order) {
+    if (!order || !order.length) return;
+    var byId = {};
+    cards.forEach(function (c) { byId[c.getAttribute('data-id')] = c; });
+    var seen = {};
+    order.forEach(function (id) {
+      if (byId[id] && !seen[id]) { grid.appendChild(byId[id]); seen[id] = true; }
+    });
+    cards.forEach(function (c) {
+      if (!seen[c.getAttribute('data-id')]) grid.appendChild(c);
+    });
+  }
+
+  function isDefault(order) {
+    if (order.length !== defaultOrder.length) return false;
+    for (var i = 0; i < order.length; i++) {
+      if (order[i] !== defaultOrder[i]) return false;
+    }
+    return true;
+  }
+
+  function syncFoot() {
+    if (!foot) return;
+    foot.hidden = isDefault(orderOf());
+  }
+
+  function saveOrder() {
+    var order = orderOf();
+    try {
+      if (isDefault(order)) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
+    } catch (e) {}
+    syncFoot();
+  }
+
+  /* 저장된 순서 복원 */
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && saved.length) applyOrder(saved);
+  } catch (e) {}
+  syncFoot();
+
+  /* 카드는 드래그 소스, 카드 안 링크는 클릭·이동을 그대로 유지하기 위해 드래그 소스에서 제외 */
+  [].forEach.call(grid.querySelectorAll('.card'), function (c) {
+    c.setAttribute('draggable', 'true');
+  });
+  [].forEach.call(grid.querySelectorAll('a'), function (a) {
+    a.setAttribute('draggable', 'false');
+  });
+
+  var dragEl = null;
+
+  grid.addEventListener('dragstart', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) { e.preventDefault(); return; }
+    dragEl = card;
+    card.classList.add('is-dragging');
+    grid.classList.add('is-reordering');
+    try {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', card.getAttribute('data-id') || 'card');
+    } catch (err) {}
+  });
+
+  grid.addEventListener('dragover', function (e) {
+    if (!dragEl) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+
+    var over = e.target.closest ? e.target.closest('.card') : null;
+    if (!over || over === dragEl) return;
+
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+    var r = over.getBoundingClientRect();
+    var before = cols > 1
+      ? (e.clientX < r.left + r.width / 2)
+      : (e.clientY < r.top + r.height / 2);
+
+    if (before) {
+      if (over.previousElementSibling === dragEl) return;
+      grid.insertBefore(dragEl, over);
+    } else {
+      if (over.nextElementSibling === dragEl) return;
+      grid.insertBefore(dragEl, over.nextSibling);
+    }
+  });
+
+  grid.addEventListener('drop', function (e) {
+    if (dragEl) e.preventDefault();
+  });
+
+  document.addEventListener('dragend', function () {
+    if (!dragEl) return;
+    dragEl.classList.remove('is-dragging');
+    grid.classList.remove('is-reordering');
+    dragEl = null;
+    saveOrder();
+
+    /* 드래그 직후 브라우저가 클릭을 한 번 흔려 보내는 경우 링크 이동을 막는다 */
+    var swallow = true;
+    setTimeout(function () { swallow = false; }, 150);
+    document.addEventListener('click', function block(ev) {
+      document.removeEventListener('click', block, true);
+      if (!swallow) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+    }, true);
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      applyOrder(defaultOrder);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      syncFoot();
+      resetBtn.blur();
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
