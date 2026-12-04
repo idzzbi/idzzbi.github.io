@@ -133,7 +133,8 @@
       radial-gradient(1100px 300px at 88% -70%, rgba(255,255,255,.22), transparent 62%),
       radial-gradient(600px 220px at 8% 120%, rgba(255,255,255,.12), transparent 70%),
       linear-gradient(135deg,#1b4fd8 0%,#2563eb 55%,#3b82f6 100%);
-    color:#fff;padding:36px 0 24px;
+    color:#fff;padding:40px 0 24px;
+    word-break:keep-all;overflow-wrap:break-word;
   }
   .eyebrow{
     margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.01em;
@@ -142,10 +143,11 @@
   }
   .hero h1{margin:0 0 12px;font-size:clamp(23px,4.8vw,34px);line-height:1.32;letter-spacing:-.025em;font-weight:800}
   .hero h1 .thin{display:block;font-weight:500;font-size:clamp(15px,2.6vw,18px);color:#d7e3ff;letter-spacing:0;margin-top:8px}
-  .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:60ch}
+  .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:none}
   .lede strong{color:#fff;font-weight:700}
 
-  main{padding:16px 0 10px}
+  /* .wrap의 padding이 우선하므로 main 선택자 대신 main.wrap으로 지정한다 */
+  main.wrap{padding:18px 18px 10px}
   section{margin:0 0 34px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .sec-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
