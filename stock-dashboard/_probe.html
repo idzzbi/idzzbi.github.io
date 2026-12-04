@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>probe</title>
+<style>body{font:13px/1.5 monospace;white-space:pre-wrap}div{border-bottom:1px solid #ddd;padding:4px 0}</style>
+</head><body>
+<h1>probe</h1>
+<div id="out">running…</div>
+<script>
+const enc = encodeURIComponent;
+const YCHART = "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=1mo&interval=1d";
+const YSEARCH = "https://query1.finance.yahoo.com/v1/finance/search?q=apple&quotesCount=3&newsCount=0";
+const tests = [
+ ["yahoo-chart-direct", YCHART],
+ ["yahoo-search-direct", YSEARCH],
+ ["naver-m-basic", "https://m.stock.naver.com/api/stock/005930/basic"],
+ ["naver-m-news", "https://m.stock.naver.com/api/news/stock/005930?pageSize=3"],
+ ["fchart-naver", "https://fchart.stock.naver.com/sise.nhn?symbol=005930&timeframe=day&count=22&requestType=0"],
+ ["daum-quote", "https://finance.daum.net/api/quotes/A005930?summary=false"],
+ ["allorigins-raw", "https://api.allorigins.win/raw?url=" + enc(YCHART)],
+ ["allorigins-get", "https://api.allorigins.win/get?url=" + enc(YCHART)],
+ ["corsproxy-io", "https://corsproxy.io/?url=" + enc(YCHART)],
+ ["codetabs", "https://api.codetabs.com/v1/proxy?quest=" + enc(YCHART)],
+ ["cors-workers-dev", "https://test.cors.workers.dev/?" + YCHART],
+ ["thingproxy", "https://thingproxy.freeboard.io/fetch/" + YCHART],
+ ["cors-eu-org", "https://cors.eu.org/" + YCHART],
+ ["cors-lol", "https://api.cors.lol/?url=" + enc(YCHART)],
+ ["corsfix", "https://proxy.corsfix.com/?" + YCHART],
+ ["whateverorigin", "https://whateverorigin.org/get?url=" + enc(YCHART)],
+ ["jina-reader", "https://r.jina.ai/" + YCHART],
+ ["yacdn", "https://yacdn.org/proxy/" + YCHART],
+ ["cors-anywhere-hf", "https://cors-anywhere.herokuapp.com/" + YCHART],
+ ["naver-mv-list", "https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=1&pageSize=3"]
+];
+const out = document.getElementById("out");
+out.textContent = "";
+(async () => {
+  const lines = [];
+  for (const [name, url] of tests) {
+    const t0 = performance.now();
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 12000);
+    let line;
+    try {
+      const r = await fetch(url, {signal: ctrl.signal});
+      const txt = await r.text();
+      line = `${name} | ${r.status} | ${Math.round(performance.now()-t0)}ms | ${txt.length}b | ${txt.slice(0,110).replace(/\s+/g," ")}`;
+    } catch (e) {
+      line = `${name} | ERR | ${Math.round(performance.now()-t0)}ms | ${String(e).slice(0,110)}`;
+    }
+    clearTimeout(to);
+    lines.push(line);
+    out.textContent = lines.join("\n");
+  }
+  out.textContent = "DONE\n" + lines.join("\n");
+})();
+</script>
+</body></html>
