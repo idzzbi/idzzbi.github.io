@@ -419,9 +419,34 @@ function fetchText(url, timeoutMs){
 }
 
 function extractJSON(txt){
-  var a = txt.indexOf("{"), b = txt.lastIndexOf("}");
-  if (a < 0 || b <= a) throw new Error("no-json");
-  return JSON.parse(txt.slice(a, b + 1));
+  function scan(start){
+    var open = txt.charAt(start), close = open === "[" ? "]" : "}";
+    var depth = 0, inStr = false, escp = false;
+    for (var i = start; i < txt.length; i++){
+      var ch = txt.charAt(i);
+      if (inStr){
+        if (escp) escp = false;
+        else if (ch === "\\") escp = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"'){ inStr = true; continue; }
+      if (ch === open) depth++;
+      else if (ch === close){ depth--; if (depth === 0) return txt.slice(start, i + 1); }
+    }
+    return null;
+  }
+  var iObj = txt.indexOf("{"), iArr = txt.indexOf("[");
+  var starts = [];
+  if (iArr >= 0 && (iObj < 0 || iArr < iObj)) starts.push(iArr);
+  if (iObj >= 0) starts.push(iObj);
+  if (iArr >= 0) starts.push(iArr);
+  for (var k = 0; k < starts.length; k++){
+    var body = scan(starts[k]);
+    if (!body) continue;
+    try{ return JSON.parse(body); }catch(e){}
+  }
+  throw new Error("no-json");
 }
 
 // jina reader를 거쳐 JSON API를 읽는다. 1회 재시도.
