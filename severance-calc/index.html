@@ -650,10 +650,10 @@ var SEV = (function () {
 
     var rows = '';
     rows += '<tr><td>1일 평균임금</td><td class="num">' + won(r.dailyAvg) + '</td><td>월 평균임금 ÷ 30</td></tr>';
-    rows += '<tr><td>기초일액</td><td class="num">' + won(r.baseDaily) + '</td><td>상한 113,500원 적용</td></tr>';
+    rows += '<tr><td>기초일액</td><td class="num">' + won(r.baseDaily) + '</td><td>' + (r.baseDaily >= 113500 ? '상한 113,500원 적용' : '상한 이하') + '</td></tr>';
     rows += '<tr><td>60% 계산액</td><td class="num">' + won(r.raw) + '</td><td>기초일액 × 60%</td></tr>';
     rows += '<tr><td>하한액</td><td class="num">' + won(r.floor) + '</td><td>10,320원 × ' + Math.min(8, cfg.hours) + '시간 × 80%</td></tr>';
-    rows += '<tr class="hl"><td>1일 구직급여</td><td class="num">' + won(r.daily) + '</td><td>' + (r.raw > 68100 ? '상한 적용' : (r.raw < r.floor ? '하한 적용' : '60% 그대로')) + '</td></tr>';
+    rows += '<tr class="hl"><td>1일 구직급여</td><td class="num">' + won(r.daily) + '</td><td>' + (r.raw >= 68100 ? '상한 적용' : (r.raw < r.floor ? '하한 적용' : '60% 그대로')) + '</td></tr>';
     rows += '<tr><td>소정급여일수</td><td class="num">' + r.days + '일</td><td>가입 ' + r.years.toFixed(1) + '년 · ' + (cfg.age >= 50 || cfg.disabled ? '50세 이상·장애인' : '50세 미만') + '</td></tr>';
     rows += '<tr class="total"><td>총 예상 수급액</td><td class="num">' + won(r.total) + '</td><td>1일 × ' + r.days + '일</td></tr>';
     el('benefitBody').innerHTML = rows;
