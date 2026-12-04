@@ -210,29 +210,56 @@
   }
   .card .meta{margin:0;font-size:12px;color:var(--muted)}
 
-  /* ── 카드 순서 변경(마우스 드래그) ── */
+  /* ── 카드 순서 변경(마우스·터치 드래그) ── */
   .card h3{-webkit-user-select:none;user-select:none}
   .card a{-webkit-user-drag:none}
-  /* 잡기 손잡이: 마우스 환경에서 카드에 올렸을 때만 옅게 보인다 */
-  .card::after{
-    content:"";position:absolute;top:15px;right:15px;width:11px;height:16px;
-    background-image:radial-gradient(circle, var(--muted) 1.1px, transparent 1.4px);
-    background-size:5.5px 5.5px;background-repeat:repeat;
-    opacity:0;transition:opacity .18s ease;pointer-events:none;
+  /* 잡기 손잡이 — 마우스에서는 카드에 올렸을 때, 터치에서는 늘 은은하게 보인다.
+     손가락이 닿는 즉시 끌 수 있도록 touch-action:none으로 스크롤과 분리한다. */
+  .drag-handle{
+    position:absolute;top:7px;right:7px;width:38px;height:38px;margin:0;padding:0;
+    display:grid;place-items:center;
+    color:var(--muted);background:transparent;border:0;border-radius:9px;
+    opacity:0;cursor:grab;touch-action:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:opacity .18s ease,background .18s ease,color .18s ease;
   }
+  .drag-handle svg{display:block;pointer-events:none}
+  .drag-handle:hover{color:var(--brand-dark);background:var(--brand-soft)}
+  .drag-handle:focus-visible{opacity:1;outline:2px solid var(--brand);outline-offset:2px}
   @media (hover:hover){
     /* 마우스 환경: 카드 어디를 잡아도 끌 수 있도록 카드 글자 선택은 끈다(링크 클릭은 그대로) */
     .card{-webkit-user-select:none;user-select:none;cursor:grab}
-    .card:hover::after{opacity:.5}
+    .card:hover .drag-handle,
+    .card:focus-within .drag-handle{opacity:.5}
+    .card:hover .drag-handle:hover{opacity:.95}
     .card.is-dragging{cursor:grabbing}
+  }
+  @media (hover:none), (pointer:coarse){
+    /* 터치 기기: 손잡이를 늘 옅게 보이게 해서 끄는 곳을 알 수 있게 한다 */
+    .card:hover .drag-handle{cursor:default}
+    .drag-handle{opacity:.4}
+    .card.is-dragging .drag-handle{opacity:.9}
+    .card.lp-arming{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   }
   .card.is-dragging{
     opacity:.45;border-style:dashed;box-shadow:none;
     background:var(--card);transform:none !important;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   }
   .card.is-dragging:hover{box-shadow:none}
   /* 드래그 중에는 카드 안 링크가 클릭을 가로채지 않도록 */
   .cards.is-reordering a{pointer-events:none}
+  /* 손가락을 따라다니는 들린 카드(고스트) */
+  .drag-ghost{
+    position:fixed;z-index:2147483000;margin:0;pointer-events:none;
+    border-color:var(--card-hover-border) !important;
+    background:var(--card);
+    box-shadow:0 20px 46px rgba(16,32,64,.28), 0 3px 10px rgba(16,32,64,.16), 0 0 0 2px var(--card-hover-border);
+    transform-origin:50% 50%;will-change:transform;
+    transition:none;
+  }
+  .drag-ghost .drag-handle{opacity:.85}
+  @media (prefers-reduced-motion: reduce){ .drag-ghost{transition:none} }
   .tools-foot{display:flex;justify-content:flex-end;margin:12px 0 0}
   .tools-foot[hidden]{display:none}
   .order-reset{
@@ -308,6 +335,7 @@
   <section id="tools" aria-label="무료 도구">
     <div class="cards">
       <article class="card" data-id="stock">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4.5 3 2.5 5-7"/></svg>
         </div>
@@ -328,6 +356,7 @@
       </article>
 
       <article class="card" data-id="year-end-tax">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
         </div>
@@ -352,6 +381,7 @@
       </article>
 
       <article class="card" data-id="salary">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
         </div>
@@ -372,6 +402,7 @@
       </article>
 
       <article class="card" data-id="loan">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10.5V18M10 10.5V18M14 10.5V18M18.5 10.5V18"/><path d="M3 20h18"/></svg>
         </div>
@@ -392,6 +423,7 @@
       </article>
 
       <article class="card" data-id="car-cost">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H8c-.7 0-1.3.4-1.4 1.1L5 12c-1.1 0-2 .9-2 2v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
         </div>
@@ -412,6 +444,7 @@
       </article>
 
       <article class="card" data-id="electric-bill">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
         </div>
@@ -432,6 +465,7 @@
       </article>
 
       <article class="card" data-id="severance">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7"/><path d="M3 12.5h18"/></svg>
         </div>
@@ -499,7 +533,7 @@
 </footer>
 
 <script>
-/* 카드 순서 바꾸기(마우스 드래그) + localStorage 저장 */
+/* 카드 순서 바꾸기 — 마우스·터치 공용(포인터 이벤트) + localStorage 저장 */
 (function () {
   var grid = document.querySelector('#tools .cards');
   if (!grid) return;
@@ -559,71 +593,262 @@
   } catch (e) {}
   syncFoot();
 
-  /* 카드는 드래그 소스, 카드 안 링크는 클릭·이동을 그대로 유지하기 위해 드래그 소스에서 제외 */
-  [].forEach.call(grid.querySelectorAll('.card'), function (c) {
-    c.setAttribute('draggable', 'true');
-  });
-  [].forEach.call(grid.querySelectorAll('a'), function (a) {
-    a.setAttribute('draggable', 'false');
-  });
+  /* ── 드래그 공통 상태 ──
+     마우스와 터치를 같은 포인터 이벤트로 처리한다.
+     · 손잡이(.drag-handle): 누르는 즉시 끌기 (터치에서는 touch-action:none으로 스크롤과 분리)
+     · 카드 빈 영역: 350ms 길게 누르면 끌기, 그 전에 움직이면 평소처럼 스크롤 */
+  var LONG_PRESS_MS = 350;
+  var TOUCH_SLOP = 10;   /* 길게 누르기 전 이만큼 움직이면 스크롤로 본다 */
+  var MOUSE_SLOP = 5;    /* 마우스는 이만큼 끌면 드래그 시작(그냥 클릭은 그대로) */
 
-  var dragEl = null;
+  var drag = null;       /* 진행 중인 드래그 */
+  var pending = null;    /* 누르고 있는 동안의 후보(길게 누르기 대기 포함) */
+  var suppressClickUntil = 0;
+  var autoScrollRaf = null;
 
-  grid.addEventListener('dragstart', function (e) {
-    var card = e.target.closest ? e.target.closest('.card') : null;
-    if (!card) { e.preventDefault(); return; }
-    dragEl = card;
+  function columnCount() {
+    var tpl = getComputedStyle(grid).gridTemplateColumns || '';
+    var n = tpl.split(' ').filter(function (v) { return v && v !== 'none'; }).length;
+    return n || 1;
+  }
+
+  function cardUnder(x, y, ignore) {
+    /* 끌고 있는 카드(자리 표시)는 잠시 숨겨 그 아래 카드를 찾는다 */
+    var prev = ignore.style.visibility;
+    ignore.style.visibility = 'hidden';
+    var el = document.elementFromPoint(x, y);
+    ignore.style.visibility = prev;
+    return el && el.closest ? el.closest('#tools .card') : null;
+  }
+
+  function startDrag(card, pointerId, pointerType, x, y) {
+    if (drag) return;
+    var rect = card.getBoundingClientRect();
+    var ghost = card.cloneNode(true);
+    ghost.className = card.className + ' drag-ghost';
+    ghost.classList.remove('is-dragging', 'lp-arming');
+    ghost.setAttribute('aria-hidden', 'true');
+    [].forEach.call(ghost.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    [].forEach.call(ghost.querySelectorAll('a,button'), function (n) {
+      n.setAttribute('tabindex', '-1');
+      n.setAttribute('aria-hidden', 'true');
+    });
+    ghost.style.left = rect.left + 'px';
+    ghost.style.top = rect.top + 'px';
+    ghost.style.width = rect.width + 'px';
+    ghost.style.height = rect.height + 'px';
+    document.body.appendChild(ghost);
+
+    drag = {
+      card: card,
+      ghost: ghost,
+      pointerId: pointerId,
+      pointerType: pointerType,
+      rect: rect,
+      grabX: x - rect.left,
+      grabY: y - rect.top,
+      x: x,
+      y: y,
+      startOrder: orderOf()
+    };
     card.classList.add('is-dragging');
     grid.classList.add('is-reordering');
-    try {
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', card.getAttribute('data-id') || 'card');
-    } catch (err) {}
-  });
+    moveGhost(x, y);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    autoScrollRaf = requestAnimationFrame(autoScrollTick);
+  }
 
-  grid.addEventListener('dragover', function (e) {
-    if (!dragEl) return;
-    e.preventDefault();
-    try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+  function moveGhost(x, y) {
+    if (!drag) return;
+    drag.x = x;
+    drag.y = y;
+    var base = drag.rect;
+    var dx = (x - drag.grabX) - base.left;
+    var dy = (y - drag.grabY) - base.top;
+    drag.ghost.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(1.035)';
 
-    var over = e.target.closest ? e.target.closest('.card') : null;
-    if (!over || over === dragEl) return;
+    var over = cardUnder(x, y, drag.card);
+    if (!over || over === drag.card) return;
 
-    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
     var r = over.getBoundingClientRect();
+    var cols = columnCount();
     var before = cols > 1
-      ? (e.clientX < r.left + r.width / 2)
-      : (e.clientY < r.top + r.height / 2);
+      ? (x < r.left + r.width / 2)
+      : (y < r.top + r.height / 2);
 
     if (before) {
-      if (over.previousElementSibling === dragEl) return;
-      grid.insertBefore(dragEl, over);
+      if (over.previousElementSibling !== drag.card) grid.insertBefore(drag.card, over);
     } else {
-      if (over.nextElementSibling === dragEl) return;
-      grid.insertBefore(dragEl, over.nextSibling);
+      if (over.nextElementSibling !== drag.card) grid.insertBefore(drag.card, over.nextElementSibling);
+    }
+  }
+
+  /* 화면 위·아래 가장자리에서 끌고 있으면 자동으로 스크롤한다 */
+  function autoScrollTick() {
+    if (!drag) { autoScrollRaf = null; return; }
+    var vh = window.innerHeight || 800;
+    var edge = Math.min(90, vh * 0.18);
+    var speed = 0;
+    if (drag.y < edge) speed = -Math.min(14, (edge - drag.y) / 3 + 4);
+    else if (drag.y > vh - edge) speed = Math.min(14, (drag.y - (vh - edge)) / 3 + 4);
+    if (speed) {
+      window.scrollBy(0, speed);
+      moveGhost(drag.x, drag.y);
+    }
+    autoScrollRaf = requestAnimationFrame(autoScrollTick);
+  }
+
+  function endDrag(revert) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+    if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+    d.card.classList.remove('is-dragging');
+    grid.classList.remove('is-reordering');
+    if (revert && d.startOrder && d.startOrder.length) applyOrder(d.startOrder);
+    /* 드래그 직후 브라우저가 한 번 보내는 클릭/링크 이동을 막는다 */
+    suppressClickUntil = Date.now() + 350;
+    try { if (navigator.vibrate) navigator.vibrate(revert ? 0 : 8); } catch (e) {}
+    saveOrder();
+  }
+
+  function clearPending() {
+    if (!pending) return;
+    if (pending.timer) clearTimeout(pending.timer);
+    if (pending.card) pending.card.classList.remove('lp-arming');
+    pending = null;
+  }
+
+  function armLongPress() {
+    if (!pending || pending.kind !== 'touch') return;
+    var p = pending;
+    pending = null;
+    p.card.classList.remove('lp-arming');
+    startDrag(p.card, p.pointerId, p.pointerType || 'touch', p.x, p.y);
+  }
+
+  var CONTROL_SEL = 'a,button,input,select,textarea,label,summary';
+
+  grid.addEventListener('pointerdown', function (e) {
+    if (drag) return;
+    if (e.button != null && e.button !== 0) return;          /* 오른쪽·가운데 버튼 무시 */
+    var target = e.target;
+    var card = target.closest ? target.closest('.card') : null;
+    if (!card) return;
+    var onHandle = !!(target.closest && target.closest('.drag-handle'));
+    /* 링크(제목·열기 버튼)와 폼 요소의 탭은 절대 가로채지 않는다 */
+    if (!onHandle && target.closest && target.closest(CONTROL_SEL)) return;
+
+    if (e.pointerType === 'mouse') {
+      if (onHandle) {
+        e.preventDefault();
+        startDrag(card, e.pointerId, 'mouse', e.clientX, e.clientY);
+        return;
+      }
+      pending = {
+        kind: 'mouse', card: card, pointerId: e.pointerId, pointerType: 'mouse',
+        x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY
+      };
+      return;
+    }
+
+    if (onHandle) {
+      e.preventDefault();
+      startDrag(card, e.pointerId, e.pointerType || 'touch', e.clientX, e.clientY);
+      return;
+    }
+
+    /* 터치: 350ms 길게 누르면 드래그, 그 전에 스크롤하면 후보 취소(이벤트는 막지 않는다) */
+    pending = {
+      kind: 'touch', card: card, pointerId: e.pointerId, pointerType: e.pointerType || 'touch',
+      x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
+      timer: setTimeout(armLongPress, LONG_PRESS_MS)
+    };
+    card.classList.add('lp-arming');
+  }, { passive: false });
+
+  document.addEventListener('pointermove', function (e) {
+    if (drag) {
+      if (e.pointerId !== drag.pointerId) return;
+      if (e.cancelable) e.preventDefault();
+      moveGhost(e.clientX, e.clientY);
+      return;
+    }
+    if (!pending || e.pointerId !== pending.pointerId) return;
+
+    var dx = e.clientX - pending.x0;
+    var dy = e.clientY - pending.y0;
+    if (pending.kind === 'touch') {
+      pending.x = e.clientX;
+      pending.y = e.clientY;
+      if (Math.abs(dx) > TOUCH_SLOP || Math.abs(dy) > TOUCH_SLOP) clearPending();
+      return;
+    }
+    if (Math.abs(dx) > MOUSE_SLOP || Math.abs(dy) > MOUSE_SLOP) {
+      var p = pending;
+      clearPending();
+      startDrag(p.card, p.pointerId, 'mouse', e.clientX, e.clientY);
+    }
+  }, { passive: false });
+
+  document.addEventListener('pointerup', function (e) {
+    if (pending && e.pointerId === pending.pointerId) { clearPending(); return; }
+    if (drag && e.pointerId === drag.pointerId) {
+      if (e.cancelable) e.preventDefault();
+      endDrag(false);
     }
   });
 
-  grid.addEventListener('drop', function (e) {
-    if (dragEl) e.preventDefault();
+  document.addEventListener('pointercancel', function (e) {
+    if (pending && e.pointerId === pending.pointerId) { clearPending(); return; }
+    if (drag && e.pointerId === drag.pointerId) endDrag(true);
   });
 
-  document.addEventListener('dragend', function () {
-    if (!dragEl) return;
-    dragEl.classList.remove('is-dragging');
-    grid.classList.remove('is-reordering');
-    dragEl = null;
-    saveOrder();
+  /* 드래그 중에는 손가락 이동이 스크롤로 새지 않게 막는다(드래그 전에는 막지 않음) */
+  document.addEventListener('touchmove', function (e) {
+    if (drag && e.cancelable) e.preventDefault();
+  }, { passive: false });
 
-    /* 드래그 직후 브라우저가 클릭을 한 번 흔려 보내는 경우 링크 이동을 막는다 */
-    var swallow = true;
-    setTimeout(function () { swallow = false; }, 150);
-    document.addEventListener('click', function block(ev) {
-      document.removeEventListener('click', block, true);
-      if (!swallow) return;
-      ev.preventDefault();
-      ev.stopPropagation();
-    }, true);
+  window.addEventListener('scroll', function () {
+    if (pending && pending.kind === 'touch') clearPending();
+  }, { passive: true });
+
+  grid.addEventListener('contextmenu', function (e) {
+    if (drag || (pending && pending.kind === 'touch')) e.preventDefault();
+  });
+
+  grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('click', function (e) {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  window.addEventListener('blur', function () {
+    clearPending();
+    if (drag) endDrag(true);
+  });
+
+  /* 키보드: 손잡이에 포커스를 두고 화살표로 순서를 옮긴다 */
+  grid.addEventListener('keydown', function (e) {
+    var h = e.target.closest ? e.target.closest('.drag-handle') : null;
+    if (!h) return;
+    var card = h.closest('.card');
+    if (!card) return;
+    var up = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
+    var down = e.key === 'ArrowDown' || e.key === 'ArrowRight';
+    if (!up && !down) return;
+    e.preventDefault();
+    var sib = up ? card.previousElementSibling : card.nextElementSibling;
+    if (!sib) return;
+    if (up) grid.insertBefore(card, sib);
+    else grid.insertBefore(card, sib.nextElementSibling);
+    h.focus();
+    saveOrder();
   });
 
   if (resetBtn) {
