@@ -586,7 +586,8 @@ function refreshItem(item, force){
   if (needNews) jobs.push((item.m === "KR"
       ? fetchKrNews(item.code || item.s.split(".")[0])
       : fetchUsNews(item.s, (CURATED[item.s] && CURATED[item.s].n) || c.chart && c.chart.name || item.s)
-    ).then(function(list){ c.news = list; c.newsAt = Date.now(); }).catch(function(){}));
+    ).then(function(list){ c.news = list; c.newsAt = Date.now(); delete c.newsErr; })
+     .catch(function(e){ c.newsErr = (e && (e.message || e.status)) || "error"; }));
 
   if (!needChart) delete c.chartErr;
   return Promise.all(jobs).then(function(){ c.loading = false; saveStore(); return item; },
@@ -783,7 +784,9 @@ function cardShell(item){
   var news = cur.news;
   var newsHtml;
   if (!news){
-    newsHtml = '<p class="empty-txt">뉴스를 불러오는 중…</p>';
+    newsHtml = cur.newsErr
+      ? '<p class="empty-txt">뉴스를 불러오지 못했습니다 (' + esc(cur.newsErr) + ')</p>'
+      : '<p class="empty-txt">뉴스를 불러오는 중…</p>';
   } else if (!news.length){
     newsHtml = '<p class="empty-txt">표시할 관련 뉴스가 없습니다.</p>';
   } else {
