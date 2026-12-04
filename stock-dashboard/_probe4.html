@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>probe4</title>
+<style>body{font:12px/1.4 monospace;white-space:pre-wrap}#out div{border-bottom:1px solid #ddd;padding:4px 0}</style>
+</head><body><h1>probe4</h1><div id="out">running…</div>
+<script>
+var out=document.getElementById("out"), lines=[];
+function log(s){lines.push(s);out.textContent=lines.join("\n");}
+var tests=[
+ ["kr-news-6","https://r.jina.ai/https://m.stock.naver.com/api/news/stock/066570?pageSize=6"],
+ ["kr-news-noq","https://r.jina.ai/https://m.stock.naver.com/api/news/stock/066570"],
+ ["us-news","https://r.jina.ai/https://query1.finance.yahoo.com/v1/finance/search?q=LG%20Electronics&quotesCount=1&newsCount=6&enableFuzzyQuery=false"],
+ ["kr-integration","https://r.jina.ai/https://m.stock.naver.com/api/stock/066570/integration"],
+ ["kr-news-6-again","https://r.jina.ai/https://m.stock.naver.com/api/news/stock/066570?pageSize=6"]
+];
+(async function(){
+  for (var i=0;i<tests.length;i++){
+    var name=tests[i][0], url=tests[i][1], t0=performance.now();
+    try{
+      var r=await fetch(url,{cache:"no-store"});
+      var txt=await r.text();
+      log(name+" | "+r.status+" | "+Math.round(performance.now()-t0)+"ms | "+txt.length+"b | "+JSON.stringify(txt.slice(0,260)));
+    }catch(e){ log(name+" | ERR | "+Math.round(performance.now()-t0)+"ms | "+String(e)); }
+  }
+  log("DONE");
+})();
+</script></body></html>
