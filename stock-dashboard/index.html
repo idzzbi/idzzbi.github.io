@@ -135,7 +135,7 @@
     font-variant-numeric:tabular-nums}
   .badges .b .k{font-size:11px;font-weight:800;color:#8b98ad;margin-right:5px}
   .chart-wrap{position:relative;margin:8px 0 2px}
-  .chart-wrap svg{display:block;width:100%;height:136px;touch-action:pan-y}
+  .chart-wrap svg{display:block;width:100%;height:158px;touch-action:pan-y}
   .chart-wrap .tip{position:absolute;transform:translate(-50%,-100%);background:#101828;color:#fff;border-radius:8px;
     padding:4px 8px;font-size:11.5px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s;z-index:5}
   .chart-wrap .tip.show{opacity:1}
@@ -807,10 +807,14 @@ function cardShell(item){
   }
 
   var news = cur.news;
+  var nq = (CURATED[item.s] && CURATED[item.s].n) || item.n;
+  var newsLinks = '<div class="nmeta" style="margin-top:8px">더 보기: ' +
+      '<a href="https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(nq) + '" target="_blank" rel="noopener noreferrer">네이버 뉴스</a> · ' +
+      '<a href="https://news.google.com/search?q=' + encodeURIComponent(nq) + '&hl=ko&gl=KR&ceid=KR:ko" target="_blank" rel="noopener noreferrer">Google 뉴스</a></div>';
   var newsHtml;
   if (!news){
     newsHtml = cur.newsErr
-      ? '<p class="empty-txt">뉴스를 불러오지 못했습니다 (' + esc(cur.newsErr) + ')</p>'
+      ? '<p class="empty-txt">뉴스를 지금 불러오지 못했습니다. 아래에서 바로 검색해 볼 수 있습니다.</p>'
       : '<p class="empty-txt">뉴스를 불러오는 중…</p>';
   } else if (!news.length){
     newsHtml = '<p class="empty-txt">표시할 관련 뉴스가 없습니다.</p>';
@@ -821,7 +825,6 @@ function cardShell(item){
       return "<li>" + t + '<div class="nmeta">' + esc(meta) + "</div></li>";
     }).join("") + "</ul>";
   }
-
   return '<article class="card" data-sym="' + esc(item.s) + '" id="c-' + esc(item.s) + '">' +
     head +
     '<div class="price-row">' +
@@ -836,14 +839,13 @@ function cardShell(item){
       '<span class="b ' + trend(ch.monthReturn) + '"><span class="k">1개월</span>' + esc(pct(ch.monthReturn)) + '</span>' +
     '</div>' +
     '<div class="chart-wrap"><svg role="img" aria-label="' + esc(item.n) + ' 1개월 종가 추이"></svg><div class="tip"></div></div>' +
-    '<div class="chart-x"><span>' + esc(mmdd(ch.series[0].d)) + '</span><span>' + esc(mmdd(ch.series[ch.series.length-1].d)) + '</span></div>' +
     '<section class="desc"><h3 class="sec-h">종목 정보</h3><p>' + esc(descText) + '</p>' +
       (pts.length ? "<ul>" + pts.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") +
       (stats.length ? '<div class="stats">' + stats.map(function(s){
         return '<div><span class="k">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span></div>';
       }).join("") + '</div>' : "") +
     '</section>' +
-    '<section class="news"><h3 class="sec-h">관련 뉴스</h3>' + newsHtml + '</section>' +
+    '<section class="news"><h3 class="sec-h">관련 뉴스</h3>' + newsHtml + newsLinks + '</section>' +
     '</article>';
 }
 
@@ -886,7 +888,7 @@ function drawChart(box, item){
   if (!svg) return;
   var s = item.cache.chart;
   var data = (s.series || []).slice();
-  var W = Math.max(240, box.clientWidth || 320), H = 136;
+  var W = Math.max(240, box.clientWidth || 320), H = 158;
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   svg.setAttribute("width", W); svg.setAttribute("height", H);
   if (data.length < 2){
@@ -897,7 +899,7 @@ function drawChart(box, item){
   var rawMin = Math.min.apply(null, vals), rawMax = Math.max.apply(null, vals);
   var span = rawMax - rawMin || Math.max(1, rawMax * 0.02);
   var min = rawMin - span * 0.18, max = rawMax + span * 0.12;
-  var padT = 14, padB = 10, padL = 2, padR = 4;
+  var padT = 14, padB = 28, padL = 2, padR = 4;
   var iw = W - padL - padR, ih = H - padT - padB;
   function X(i){ return padL + iw * (i / (data.length - 1)); }
   function Y(v){ return padT + ih * (1 - (v - min) / (max - min)); }
@@ -914,6 +916,24 @@ function drawChart(box, item){
   }
   var lastY = Y(data[data.length-1].c);
   var guide = '<line x1="' + padL + '" y1="' + lastY + '" x2="' + (W-padR) + '" y2="' + lastY + '" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>';
+
+  // X축 날짜 눈금 — 폭에 맞춰 5~7개(라벨이 겹치지 않는 범위)
+  var n = data.length;
+  var ticks = "";
+  var count = Math.max(2, Math.min(7, Math.floor(iw / 58) + 1));
+  if (count > n) count = n;
+  var used = {};
+  for (var t = 0; t < count; t++){
+    var idx = Math.round(t * (n - 1) / (count - 1));
+    if (used[idx]) continue;
+    used[idx] = 1;
+    var tx = X(idx);
+    var anchor = (t === 0) ? "start" : (t === count - 1 ? "end" : "middle");
+    if (t === 0 && tx < padL + 1) tx = padL + 1;
+    if (t === count - 1 && tx > W - padR) tx = W - padR;
+    ticks += '<line x1="' + X(idx) + '" y1="' + (padT + ih) + '" x2="' + X(idx) + '" y2="' + (padT + ih + 4) + '" stroke="#d7dfec" stroke-width="1"/>';
+    ticks += '<text x="' + tx + '" y="' + (H - 9) + '" text-anchor="' + anchor + '" font-size="10.5" fill="#93a0b5" font-family="-apple-system,BlinkMacSystemFont,sans-serif">' + esc(mmdd(data[idx].d)) + '</text>';
+  }
   svg.innerHTML =
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0%" stop-color="' + color + '" stop-opacity=".26"/>' +
@@ -922,6 +942,7 @@ function drawChart(box, item){
     '<path d="' + areaPath + '" fill="url(#' + gid + ')"/>' +
     '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
     '<circle cx="' + X(data.length-1) + '" cy="' + lastY + '" r="3.2" fill="' + color + '"/>' +
+    ticks +
     '<g class="hover" style="display:none">' +
       '<line class="hv" x1="0" y1="' + padT + '" x2="0" y2="' + (padT+ih) + '" stroke="#9aa7bd" stroke-width="1" stroke-dasharray="3 3"/>' +
       '<circle class="hd" r="4" fill="#fff" stroke="' + color + '" stroke-width="2"/>' +
