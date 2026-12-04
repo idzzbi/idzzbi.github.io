@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>생활·금융 계산기 모음 | 무료로 바로 쓰는 계산기</title>
-<meta name="description" content="연말정산 카드 소득공제·체감 환급 계산기부터 연봉 실수령액, 대출 이자, 자동차 유지비까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 계산기 모음입니다. 입력한 숫자는 서버로 전송되지 않고 기기 안에서만 계산됩니다." />
-<meta name="keywords" content="연말정산 계산기, 카드 소득공제, 체감 환급, 연봉 실수령액, 대출 이자 계산기, 생활 계산기, 금융 계산기, 무료 계산기" />
+<meta name="description" content="연말정산 카드 소득공제부터 연봉 실수령액, 대출 이자·중도상환, 자동차 유지비, 전기요금, 퇴직금·실업급여까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 계산기 6종입니다. 입력한 숫자는 서버로 전송되지 않고 기기 안에서만 계산됩니다." />
+<meta name="keywords" content="연말정산 계산기, 카드 소득공제, 체감 환급, 연봉 실수령액, 대출 이자 계산기, 중도상환수수료, 자동차 유지비, 전기요금 계산기, 퇴직금 계산기, 실업급여 계산기, 생활 계산기, 금융 계산기, 무료 계산기" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#1b4fd8" />
 <meta name="author" content="idzzbi" />
@@ -45,6 +45,46 @@
       "@type": "WebApplication",
       "name": "2026 연말정산 카드 공제 · 체감 환급 계산기",
       "url": "https://idzzbi.github.io/year-end-tax-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "연봉 실수령액 계산기",
+      "url": "https://idzzbi.github.io/salary-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "대출 이자 · 중도상환 계산기",
+      "url": "https://idzzbi.github.io/loan-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "자동차 유지비 계산기",
+      "url": "https://idzzbi.github.io/car-cost-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "전기요금 계산기",
+      "url": "https://idzzbi.github.io/electric-bill-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "퇴직금 · 실업급여 계산기",
+      "url": "https://idzzbi.github.io/severance-calc/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
@@ -119,8 +159,9 @@
   .sec-head p{margin:0;font-size:13px;color:var(--muted)}
 
   /* ── tool cards ── */
-  .cards{display:grid;gap:14px}
-  @media(min-width:760px){ .cards{grid-template-columns:1.08fr .92fr;align-items:start} }
+  .cards{display:grid;gap:14px;align-items:stretch}
+  @media(min-width:620px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:940px){ .cards{grid-template-columns:repeat(3,1fr)} }
   .card{
     position:relative;display:flex;flex-direction:column;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -155,18 +196,8 @@
   }
   .card .meta{margin:12px 0 0;font-size:12px;color:var(--muted)}
 
-  /* ── 곧 추가되는 도구 (오른쪽 카드) ── */
-  .next-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-  .next-list li{
-    display:flex;gap:11px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #edf1f8;
-  }
-  .next-list li:last-child{border-bottom:0}
-  .next-list .dot{
-    flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#f0f3f9;
-    display:grid;place-items:center;color:#8494ab;margin-top:1px;
-  }
-  .next-list .t{margin:0;font-weight:700;font-size:14px;line-height:1.4}
-  .next-list .d{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .card h3{min-height:0}
+  .card p.desc{flex:0 0 auto}
 
   /* ── principles ── */
   .principles{display:grid;gap:12px}
@@ -184,7 +215,6 @@
     font-size:12.5px;color:var(--muted);line-height:1.75;
   }
   .foot-box strong{color:var(--ink-2)}
-  .foot-links{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;font-size:12.5px}
   .foot-copy{margin:14px 0 0;font-size:12px;color:#8a99ad}
 
   @media (prefers-color-scheme: dark){
@@ -194,8 +224,6 @@
     .tags li{background:#1a2434;border-color:#26344a;color:var(--ink-2)}
     .pr,.foot-box{background:var(--card);border-color:var(--line)}
     .card .muted-go{background:#161f2c;border-color:var(--line)}
-    .card.soon .tool-icon,.next-list .dot{background:#1c2635;color:#8494ab}
-    .next-list li{border-color:#243147}
     .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
   }
 </style>
@@ -233,8 +261,8 @@
 
   <section id="tools" aria-labelledby="tools-h">
     <div class="sec-head">
-      <h2 id="tools-h">지금 쓸 수 있는 도구</h2>
-      <p>바로 계산해 보세요</p>
+      <h2 id="tools-h">지금 쓸 수 있는 도구 6가지</h2>
+      <p>설치·회원가입 없이 바로 계산</p>
     </div>
 
     <div class="cards">
@@ -261,34 +289,94 @@
         <p class="meta">2026년 귀속(2027년 1~2월 정산) 기준 · 국세청 계산식 반영</p>
       </article>
 
-      <article class="card soon">
+      <article class="card">
         <div class="tool-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8h14"/></svg>
         </div>
-        <h3>곧 추가되는 도구</h3>
-        <p class="desc">생활에서 자주 막히는 계산부터 하나씩 만들고 있습니다.</p>
-        <ul class="next-list">
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M5 8h14"/></svg></span>
-            <div><p class="t">연봉 실수령액 계산기</p><p class="d">4대보험·소득세와 비과세 수당까지 반영한 월 실수령액</p></div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17V9l6-4 6 4v8"/></svg></span>
-            <div><p class="t">대출 이자 · 중도상환 계산기</p><p class="d">상환 방식별 총 이자와 중도상환수수료 비교</p></div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M5 17V8h6l4 6h4v3"/></svg></span>
-            <div><p class="t">자동차 유지비 계산기</p><p class="d">보험·세금·주유·정비를 1km당 실제 비용으로</p></div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span>
-            <div><p class="t">전기요금 계산기</p><p class="d">계절·사용량별 누진 구간으로 예상 청구액</p></div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span>
-            <div><p class="t">퇴직금 · 실업급여 계산기</p><p class="d">평균임금 기준 퇴직금과 수급액·수급 기간</p></div>
-          </li>
+        <h3><a href="https://idzzbi.github.io/salary-calc/">연봉 실수령액 계산기</a></h3>
+        <p class="desc">4대보험(국민연금·건강·장기요양·고용)과 소득세, 비과세 식대, 부양가족 수를 반영해 <strong>월·연 실수령액</strong>과 항목별 공제 내역을 보여 줍니다.</p>
+        <ul class="tags">
+          <li>4대보험</li>
+          <li>소득세·지방세</li>
+          <li>비과세 식대</li>
         </ul>
+        <a class="go" href="https://idzzbi.github.io/salary-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">2026년 근로자 부담 요율 기준</p>
+      </article>
+
+      <article class="card">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17V9l6-4 6 4v8"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/loan-calc/">대출 이자 · 중도상환 계산기</a></h3>
+        <p class="desc">원리금균등·원금균등·만기일시의 <strong>총 이자를 나란히 비교</strong>하고, 중도상환할 때 남은 이자 절감액이 수수료보다 큰지 손익을 계산합니다.</p>
+        <ul class="tags">
+          <li>상환방식 3종</li>
+          <li>중도상환수수료</li>
+          <li>연도별 스케줄</li>
+        </ul>
+        <a class="go" href="https://idzzbi.github.io/loan-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">중도상환수수료 3년 기준 반영</p>
+      </article>
+
+      <article class="card">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M5 17V8h6l4 6h4v3"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/car-cost-calc/">자동차 유지비 계산기</a></h3>
+        <p class="desc">주유·충전, 자동차세, 보험료, 정비·세차·주차비를 모아 <strong>월·연 총 유지비와 1km당 실제 비용</strong>을 항목별 비중으로 보여 줍니다.</p>
+        <ul class="tags">
+          <li>1km당 비용</li>
+          <li>자동차세 자동계산</li>
+          <li>전기차 전비</li>
+        </ul>
+        <a class="go" href="https://idzzbi.github.io/car-cost-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">비영업용 승용차 세율 기준</p>
+      </article>
+
+      <article class="card">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/electric-bill-calc/">전기요금 계산기</a></h3>
+        <p class="desc">주택용 저압·고압, 하계(7~8월) 구간 완화, 누진 3단계와 기후환경·연료비조정·부가세·전력기금, 복지·대가족 할인까지 반영한 <strong>예상 청구액</strong>.</p>
+        <ul class="tags">
+          <li>누진 3단계</li>
+          <li>하계 구간</li>
+          <li>복지할인</li>
+        </ul>
+        <a class="go" href="https://idzzbi.github.io/electric-bill-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">2026년 4분기 한전 요금표 기준</p>
+      </article>
+
+      <article class="card">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/severance-calc/">퇴직금 · 실업급여 계산기</a></h3>
+        <p class="desc">재직일수와 최근 3개월 급여로 <strong>세전 퇴직금</strong>을, 나이·고용보험 가입기간·평균임금으로 <strong>구직급여 120~270일</strong>과 총 수급액을 계산합니다.</p>
+        <ul class="tags">
+          <li>평균임금</li>
+          <li>소정급여일수</li>
+          <li>상한 68,100원</li>
+        </ul>
+        <a class="go" href="https://idzzbi.github.io/severance-calc/">
+          계산기 열기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="meta">2026년 1월 1일 이후 이직자 기준</p>
       </article>
     </div>
   </section>
@@ -328,11 +416,6 @@
   <div class="foot-box">
     <strong>안내</strong> — 이곳의 계산기는 참고용 시뮬레이션이며, 법령·제도가 바뀌면 수치가 달라질 수 있습니다.
     세금·보험·금융 관련 실제 신고와 납부는 국세청 홈택스, 건강보험공단, 금융기관의 공식 안내를 기준으로 하세요.
-    <div class="foot-links">
-      <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 계산기</a>
-      <a href="https://idzzbi.github.io/sitemap.xml">사이트맵</a>
-      <a href="https://github.com/idzzbi/idzzbi.github.io">소스 보기</a>
-    </div>
     <p class="foot-copy">© 2026 생활·금융 계산기 모음</p>
   </div>
 </footer>
