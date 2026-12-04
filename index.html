@@ -137,18 +137,9 @@
   }
   .hero h1{margin:0 0 12px;font-size:clamp(23px,4.8vw,34px);line-height:1.32;letter-spacing:-.025em;font-weight:800}
   .hero h1 .thin{display:block;font-weight:500;font-size:clamp(15px,2.6vw,18px);color:#d7e3ff;letter-spacing:0;margin-top:8px}
-  .lede{margin:0 0 20px;color:#dbe6ff;font-size:14.5px;max-width:60ch}
+  .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:60ch}
   .lede strong{color:#fff;font-weight:700}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .cta{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;
-    background:#fff;color:var(--brand-dark);box-shadow:0 6px 18px rgba(6,20,60,.18);
-  }
-  .cta:hover{text-decoration:none;transform:translateY(-1px)}
-  .cta.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.34)}
-  .cta svg{flex:0 0 auto}
-  .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:20px 0 0;padding:0;font-size:12.5px;color:#c9d8ff}
+  .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:0;font-size:12.5px;color:#c9d8ff}
   .hero-facts li{display:flex;align-items:center;gap:6px}
   .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:#8fb4ff}
 
@@ -163,7 +154,7 @@
   @media(min-width:620px){ .cards{grid-template-columns:repeat(2,1fr)} }
   @media(min-width:940px){ .cards{grid-template-columns:repeat(3,1fr)} }
   .card{
-    position:relative;display:flex;flex-direction:column;
+    position:relative;display:flex;flex-direction:column;height:100%;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);padding:22px;
   }
@@ -183,8 +174,10 @@
   .card p.desc{margin:0 0 16px;font-size:14px;color:var(--ink-2)}
   .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0}
   .tags li{font-size:12px;font-weight:600;color:var(--ink-2);background:#f1f5fb;border:1px solid #e6edf7;border-radius:8px;padding:3px 9px}
+  /* 하단 그룹(기준 문구 + 열기 버튼)을 카드 바닥에 붙여, 같은 행 카드들의 버튼 높이를 맞춘다 */
+  .card-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
   .card .go{
-    margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
     padding:12px 16px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700;font-size:14.5px;
     box-shadow:0 4px 14px rgba(37,99,235,.28);
   }
@@ -194,9 +187,8 @@
     padding:12px 16px;border-radius:11px;border:1px dashed var(--line);
     color:var(--muted);font-weight:600;font-size:14px;background:#fbfcfe;
   }
-  .card .meta{margin:12px 0 0;font-size:12px;color:var(--muted)}
+  .card .meta{margin:0;font-size:12px;color:var(--muted)}
 
-  .card h3{min-height:0}
   .card p.desc{flex:0 0 auto}
 
   /* ── principles ── */
@@ -242,13 +234,6 @@
       연말정산처럼 막막한 계산부터 매달 확인하고 싶은 숫자까지, 한 문제씩 제대로 만든 계산기를 모으고 있습니다.
       <strong>입력한 값은 어디로도 전송되지 않고</strong> 이 기기 안에서만 계산됩니다.
     </p>
-    <div class="hero-cta">
-      <a class="cta" href="https://idzzbi.github.io/year-end-tax-calc/">
-        연말정산 계산기 열기
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="cta ghost" href="#tools">도구 전체 보기</a>
-    </div>
     <ul class="hero-facts">
       <li>팝업·회원가입 강요 없음</li>
       <li>로그인 불필요</li>
@@ -282,11 +267,13 @@
           <li>체감 환급액</li>
           <li>연금저축 · IRP</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/year-end-tax-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">2026년 귀속(2027년 1~2월 정산) 기준 · 국세청 계산식 반영</p>
+        <div class="card-foot">
+          <p class="meta">2026년 귀속(2027년 1~2월 정산) 기준 · 국세청 계산식 반영</p>
+          <a class="go" href="https://idzzbi.github.io/year-end-tax-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -300,11 +287,13 @@
           <li>소득세·지방세</li>
           <li>비과세 식대</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/salary-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">2026년 근로자 부담 요율 기준</p>
+        <div class="card-foot">
+          <p class="meta">2026년 근로자 부담 요율 기준</p>
+          <a class="go" href="https://idzzbi.github.io/salary-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -318,11 +307,13 @@
           <li>중도상환수수료</li>
           <li>연도별 스케줄</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/loan-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">중도상환수수료 3년 기준 반영</p>
+        <div class="card-foot">
+          <p class="meta">중도상환수수료 3년 기준 반영</p>
+          <a class="go" href="https://idzzbi.github.io/loan-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -336,11 +327,13 @@
           <li>자동차세 자동계산</li>
           <li>전기차 전비</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/car-cost-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">비영업용 승용차 세율 기준</p>
+        <div class="card-foot">
+          <p class="meta">비영업용 승용차 세율 기준</p>
+          <a class="go" href="https://idzzbi.github.io/car-cost-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -354,11 +347,13 @@
           <li>하계 구간</li>
           <li>복지할인</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/electric-bill-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">2026년 4분기 한전 요금표 기준</p>
+        <div class="card-foot">
+          <p class="meta">2026년 4분기 한전 요금표 기준</p>
+          <a class="go" href="https://idzzbi.github.io/electric-bill-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -372,11 +367,13 @@
           <li>소정급여일수</li>
           <li>상한 68,100원</li>
         </ul>
-        <a class="go" href="https://idzzbi.github.io/severance-calc/">
-          계산기 열기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="meta">2026년 1월 1일 이후 이직자 기준</p>
+        <div class="card-foot">
+          <p class="meta">2026년 1월 1일 이후 이직자 기준</p>
+          <a class="go" href="https://idzzbi.github.io/severance-calc/">
+            계산기 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </article>
     </div>
   </section>
