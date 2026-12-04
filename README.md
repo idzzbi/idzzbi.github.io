@@ -11,13 +11,13 @@ GitHub Pages의 사용자 사이트(User Site)로, `main` 브랜치 루트(`/`)�
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 도구 포털 홈페이지. 외부 CDN·폰트 없이 이 파일 하나로 동작(반응형, `lang="ko"`) |
-| `salary-calc/`, `loan-calc/`, `car-cost-calc/`, `electric-bill-calc/`, `severance-calc/` | 각 도구의 단일 `index.html` (하위 폴더 배포) |
+| `year-end-tax-calc/`, `salary-calc/`, `loan-calc/`, `car-cost-calc/`, `electric-bill-calc/`, `severance-calc/` | 각 도구의 단일 `index.html` (하위 폴더 배포) |
 | `sitemap.xml` | 홈과 각 도구 페이지의 URL 목록 |
 | `robots.txt` | 전체 크롤링 허용 + 사이트맵 위치 |
 | `ads.txt` | 구글 애드센스 게시자 확인 |
 | `.nojekyll` | GitHub Pages가 Jekyll 처리를 하지 않도록 함(정적 파일 그대로 배포) |
 
-연말정산 계산기는 별도 저장소(`idzzbi/year-end-tax-calc`)의 Pages 주소(`/year-end-tax-calc/`)로 연결됩니다.
+연말정산 계산기(`year-end-tax-calc/`)는 이 저장소로 통합되어 사용자 사이트(`https://idzzbi.github.io/year-end-tax-calc/`)에서 함께 배포됩니다.
 
 ## 새 도구 추가하기
 
