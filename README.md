@@ -4,6 +4,7 @@
 GitHub Pages의 사용자 사이트(User Site)로, `main` 브랜치 루트(`/`)가 그대로 배포됩니다.
 
 - 홈: <https://idzzbi.github.io/>
+- 관심종목 대시보드: `/stock-dashboard/` — 국내·미국 관심 종목 현재가·등락·1개월 차트·관련 뉴스
 - 도구 6종: 연말정산 카드 공제(`/year-end-tax-calc/`) · 연봉 실수령액(`/salary-calc/`) · 대출 이자·중도상환(`/loan-calc/`) · 자동차 유지비(`/car-cost-calc/`) · 전기요금(`/electric-bill-calc/`) · 퇴직금·실업급여(`/severance-calc/`)
 
 ## 구성
@@ -11,6 +12,7 @@ GitHub Pages의 사용자 사이트(User Site)로, `main` 브랜치 루트(`/`)�
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 도구 포털 홈페이지. 외부 CDN·폰트 없이 이 파일 하나로 동작(반응형, `lang="ko"`) |
+| `stock-dashboard/` | 관심 종목 주식 대시보드 (`index.html` + 시세·차트·뉴스 데이터 `data.json`) |
 | `year-end-tax-calc/`, `salary-calc/`, `loan-calc/`, `car-cost-calc/`, `electric-bill-calc/`, `severance-calc/` | 각 도구의 단일 `index.html` (하위 폴더 배포) |
 | `sitemap.xml` | 홈과 각 도구 페이지의 URL 목록 |
 | `robots.txt` | 전체 크롤링 허용 + 사이트맵 위치 |

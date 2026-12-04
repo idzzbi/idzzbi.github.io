@@ -43,6 +43,14 @@
   "hasPart": [
     {
       "@type": "WebApplication",
+      "name": "관심 종목 주식 대시보드",
+      "url": "https://idzzbi.github.io/stock-dashboard/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
       "name": "2026 연말정산 카드 공제 · 체감 환급 계산기",
       "url": "https://idzzbi.github.io/year-end-tax-calc/",
       "applicationCategory": "FinanceApplication",
@@ -255,8 +263,28 @@
 
 <main class="wrap">
 
-  <section id="tools" aria-label="무료 계산기 도구">
+  <section id="tools" aria-label="무료 도구">
     <div class="cards">
+      <article class="card">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4.5 3 2.5 5-7"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/stock-dashboard/">관심종목 · 뉴스 대시보드</a></h3>
+        <p class="desc">국내·미국 관심 종목을 여러 개 골라 두면 <strong>현재가·전일 대비 등락과 1개월 추이 차트</strong>, 종목 상세 설명, 최신 관련 뉴스를 한 화면에서 봅니다. 고른 종목은 브라우저에 저장되어 다시 열어도 그대로 남습니다.</p>
+        <ul class="tags">
+          <li>국내 · 미국 종목</li>
+          <li>1개월 추이 차트</li>
+          <li>관련 뉴스</li>
+        </ul>
+        <div class="card-foot">
+          <p class="meta">야후 파이낸스 공개 데이터 기준 · 지연 시세</p>
+          <a class="go" href="https://idzzbi.github.io/stock-dashboard/">
+            대시보드 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
       <article class="card">
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
