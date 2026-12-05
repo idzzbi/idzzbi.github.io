@@ -201,6 +201,33 @@
     article.card{padding:16px}
     .stats{grid-template-columns:1fr}
   }
+  /* ── 제휴 추천 카드 (쿠팡 파트너스) ── */
+  .promo{margin:0 0 16px;padding:20px;border:1px solid #cfe0ff;border-radius:var(--radius);box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#f7faff,#fff)}
+  .promo h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .promo .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .promo .p-kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  .promo-grid{display:grid;gap:12px;margin-top:4px}
+  @media(min-width:700px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
+  .promo-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+  .promo-item .p-tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .promo-item h3{margin:0 0 6px;font-size:15px;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+  .promo-item .p-desc{margin:0 0 14px;font-size:13px;color:var(--ink-2);flex:1 1 auto;line-height:1.65;word-break:keep-all}
+  .promo-item .p-price{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .promo-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:13.5px;font-weight:700;
+    padding:11px 12px;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;transition:background .15s,border-color .15s}
+  .promo-btn:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;text-decoration:none}
+  .promo-btn:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
+  .promo-ad{margin:0 0 14px;padding:10px 13px;border:1px solid #cfe0ff;border-radius:10px;background:#f2f7ff;
+    font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .promo-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .promo{background:var(--card);border-color:#24406b}
+    .promo-item{background:var(--card);border-color:var(--line)}
+    .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
+    .promo .p-kicker{background:#17233a;color:#bfd4ff}
+  }
 </style>
 </head>
 <body>
@@ -254,6 +281,33 @@
     <span class="badge-live" id="live-badge"><i></i>실시간 조회</span>
     <span class="txt" id="status-txt">—</span>
   </div>
+
+  <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
+  <section class="promo" id="promo" aria-labelledby="promo-h">
+    <p class="p-kicker">투자 공부</p>
+    <h2 id="promo-h">주식 투자 필독서 &amp; 추천</h2>
+    <p class="hint">시세를 보는 일과 투자 원칙을 세우는 일은 다릅니다. 오래 읽히는 두 권을 골랐습니다.</p>
+
+    <p class="promo-ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="promo-grid">
+        <div class="promo-item">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>전설로 떠나는 월가의 영웅 (개정판)</h3>
+          <p class="p-desc">월가의 영웅 피터 린치가 말하는 주식투자에서 상식으로<br>피터 린치 · 국일증권경제연구소<br><span class="p-price">32,400원</span></p>
+          <a class="promo-btn" href="https://link.coupang.com/a/jdR9yzY9Aa" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+        </div>
+
+        <div class="promo-item">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>2026 주식투자 무작정 따라하기 (개정판)</h3>
+          <p class="p-desc">왕초보부터 시작하는 실전 주식투자 입문서, 2026년 개정판<br>윤재수 · 길벗<br><span class="p-price">22,500원</span></p>
+          <a class="promo-btn" href="https://link.coupang.com/a/jdSaCjf92q" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+        </div>
+    </div>
+
+    <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 계산 결과와는 무관합니다.</p>
+  </section>
 
   <div class="cards" id="cards"></div>
 

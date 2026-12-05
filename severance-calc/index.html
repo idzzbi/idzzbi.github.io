@@ -247,6 +247,33 @@
     .chips a{background:var(--card);border-color:var(--line)}
     .basis code{background:#1a2434;border-color:#26344a}
   }
+  /* ── 제휴 추천 카드 (쿠팡 파트너스) ── */
+  .promo{margin:0 0 16px;padding:20px;border:1px solid #cfe0ff;border-radius:var(--radius);box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#f7faff,#fff)}
+  .promo h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .promo .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .promo .p-kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  .promo-grid{display:grid;gap:12px;margin-top:4px}
+  @media(min-width:700px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
+  .promo-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+  .promo-item .p-tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .promo-item h3{margin:0 0 6px;font-size:15px;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+  .promo-item .p-desc{margin:0 0 14px;font-size:13px;color:var(--ink-2);flex:1 1 auto;line-height:1.65;word-break:keep-all}
+  .promo-item .p-price{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .promo-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:13.5px;font-weight:700;
+    padding:11px 12px;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;transition:background .15s,border-color .15s}
+  .promo-btn:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;text-decoration:none}
+  .promo-btn:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
+  .promo-ad{margin:0 0 14px;padding:10px 13px;border:1px solid #cfe0ff;border-radius:10px;background:#f2f7ff;
+    font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .promo-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .promo{background:var(--card);border-color:#24406b}
+    .promo-item{background:var(--card);border-color:var(--line)}
+    .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
+    .promo .p-kicker{background:#17233a;color:#bfd4ff}
+  }
 </style>
 </head>
 <body>
@@ -481,6 +508,33 @@
     </ul>
   </section>
 
+
+  <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
+  <section class="card promo" id="promo" aria-labelledby="promo-h">
+    <p class="p-kicker">퇴직 후 설계</p>
+    <h2 id="promo-h">퇴직·은퇴 준비에 도움되는 책</h2>
+    <p class="hint">퇴직금과 실업급여는 한 번뿐인 목돈입니다. 그 돈을 평생 소득으로 바꾸는 방법을 다룬 두 권입니다.</p>
+
+    <p class="promo-ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="promo-grid">
+        <div class="promo-item">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>준비된 퇴직</h3>
+          <p class="p-desc">평생 소득을 만드는 자산설계부터 1인 법인까지, 퇴직 전에 짜 두는 설계<br>오성주 · 북스톤<br><span class="p-price">20,700원</span></p>
+          <a class="promo-btn" href="https://link.coupang.com/a/jdR61rSglU" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+        </div>
+
+        <div class="promo-item">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>120세 투자법</h3>
+          <p class="p-desc">오래 살수록 부자되는, 길어진 노후를 전제로 한 투자 설계<br>한태봉 · 클라우드나인<br><span class="p-price">18,900원</span></p>
+          <a class="promo-btn" href="https://link.coupang.com/a/jdR78Gz0rA" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+        </div>
+    </div>
+
+    <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 계산 결과와는 무관합니다.</p>
+  </section>
 
   <section class="more" aria-labelledby="more-h">
     <h2 id="more-h">다른 계산기도 함께</h2>
