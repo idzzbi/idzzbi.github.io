@@ -245,6 +245,9 @@
   .promo-btn:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
   .promo-btn.soon{border-color:var(--line);background:#f3f6fb;color:var(--muted);font-weight:600}
   .promo-btn.soon:hover{background:#eef2f9;border-color:#d8e2f1;color:var(--ink-2)}
+  .promo-item .p-price{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .promo-ad{margin:0 0 14px;padding:10px 13px;border:1px solid #cfe0ff;border-radius:10px;background:#f2f7ff;
+    font-size:12.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
   .promo-status{margin:12px 0 0;font-size:12.5px;color:var(--brand-dark);line-height:1.6}
   .promo-status:empty{display:none}
   .promo-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65}
@@ -434,7 +437,9 @@
     <div class="card promo" id="promo">
       <p class="p-kicker">환급액 더 챙기기</p>
       <h2>환급액 더 챙기는 실전 체크 &amp; 추천</h2>
-      <p class="hint">계산 결과를 실제 환급으로 바꾸는 마지막 단계입니다. 위 숫자를 확인한 뒤 아래 세 가지를 점검해 보세요.</p>
+      <p class="hint">계산 결과를 실제 환급으로 바꾸는 마지막 단계입니다. 위 숫자를 확인한 뒤 아래 항목까지 점검해 보세요.</p>
+
+      <p class="promo-ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
       <div class="promo-grid">
         <div class="promo-item official">
@@ -444,23 +449,23 @@
           <a class="promo-btn" id="promo-hometax" href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">홈택스에서 확인하기</a>
         </div>
 
-        <div class="promo-item" data-affiliate="pension">
-          <p class="p-tag">추천 · 제휴</p>
-          <h3>연금저축 · IRP 계좌 혜택 비교</h3>
-          <p class="p-desc">연금저축·IRP 합산 900만원까지 세액공제. 계좌 수수료·운용보수·이벤트를 비교해 유리한 곳을 고르세요.</p>
-          <div class="promo-action" data-slot="pension"></div>
+        <div class="promo-item" data-affiliate="book1">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>2025 직장인 연말정산 공략집</h3>
+          <p class="p-desc">연봉 6000만 원 소득세 0원 내는 사람들 · 바른북스<br><span class="p-price">15,570원</span></p>
+          <div class="promo-action" data-slot="book1"></div>
         </div>
 
-        <div class="promo-item" data-affiliate="card">
-          <p class="p-tag">추천 · 제휴</p>
-          <h3>연말정산에 유리한 체크카드 · 결제 혜택</h3>
-          <p class="p-desc">공제율 30% 체크카드와 12월 결제 혜택을 함께 비교하면 같은 지출로 더 많이 돌려받습니다.</p>
-          <div class="promo-action" data-slot="card"></div>
+        <div class="promo-item" data-affiliate="book2">
+          <p class="p-tag">도서 · 쿠팡</p>
+          <h3>연금 절세 공식</h3>
+          <p class="p-desc">김규현 · 알에이치코리아<br><span class="p-price">20,700원</span></p>
+          <div class="promo-action" data-slot="book2"></div>
         </div>
       </div>
 
       <p class="promo-status" id="promo-status" role="status" aria-live="polite"></p>
-      <p class="promo-disclosure">이 영역에는 제휴 링크가 포함될 수 있으며, 링크를 통한 가입·구매 시 이 사이트가 일정 수수료를 받을 수 있습니다. 혜택과 조건은 해당 서비스 기준이고, 계산 결과와는 무관합니다.</p>
+      <p class="promo-disclosure">도서 가격은 작성 시점 기준이며 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 가격은 쿠팡에서 직접 확인해 주세요. 홈택스는 국세청이 무료로 제공하는 공식 서비스입니다.</p>
     </div>
 
     <div class="card">
@@ -639,19 +644,19 @@
      label 은 버튼 문구이며, 바꾸지 않으면 기본 문구가 쓰입니다.
      임의의 타인 링크나 작동하지 않는 주소는 넣지 마세요. */
   var AFFILIATE_LINKS = {
-    pension: {
-      url: '',
-      label: '연금저축 · IRP 혜택 비교하기'
+    book1: {
+      url: 'https://link.coupang.com/a/jdP8sgTEAe',
+      label: '쿠팡에서 보기'
     },
-    card: {
-      url: '',
-      label: '체크카드 · 결제 혜택 보기'
+    book2: {
+      url: 'https://link.coupang.com/a/jdP9Jieabc',
+      label: '쿠팡에서 보기'
     }
   };
   var HOMETAX_URL = 'https://www.hometax.go.kr';
   var AFFILIATE_NAMES = {
-    pension: '연금저축·IRP 계좌 혜택 비교',
-    card: '체크카드·결제 혜택'
+    book1: '2025 직장인 연말정산 공략집',
+    book2: '연금 절세 공식'
   };
 
   /* ---------- 제휴 버튼 렌더 ---------- */
