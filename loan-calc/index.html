@@ -25,10 +25,15 @@
 <meta property="og:title" content="대출 이자 · 중도상환 계산기" />
 <meta property="og:description" content="대출금액·연이율·기간을 넣고 원리금균등·원금균등·만기일시 상환 방식의 총 이자를 한 번에 비교합니다. 중도상환금액과 수수료율, 경과 개월을 넣으면 남은 이자 절감액과 중도상환수수료를 비교해 손익을 보여 드립니다. 입력값은 기기 안에서만 계산됩니다." />
 <meta property="og:url" content="https://idzzbi.github.io/loan-calc/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 7종" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="대출 이자 · 중도상환 계산기" />
 <meta name="twitter:description" content="대출금액·연이율·기간을 넣고 원리금균등·원금균등·만기일시 상환 방식의 총 이자를 한 번에 비교합니다. 중도상환금액과 수수료율, 경과 개월을 넣으면 남은 이자 절감액과 중도상환수수료를 비교해 손익을 보여 드립니다. 입력값은 기기 안에서만 계산됩니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
 
 <script type="application/ld+json">
 {
@@ -41,6 +46,63 @@
   "inLanguage": "ko",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "description": "대출금액·연이율·기간을 넣고 원리금균등·원금균등·만기일시 상환 방식의 총 이자를 한 번에 비교합니다. 중도상환금액과 수수료율, 경과 개월을 넣으면 남은 이자 절감액과 중도상환수수료를 비교해 손익을 보여 드립니다. 입력값은 기기 안에서만 계산됩니다."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "원리금균등·원금균등·만기일시 중 무엇이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 이자는 원금균등이 가장 적고 만기일시가 가장 많습니다. 대신 원금균등은 초기 월 납입액이 크고, 만기일시는 매달 부담이 가장 적습니다. 월 상환 여력과 자금 계획으로 고르는 문제이며, 위 비교 표에서 세 방식의 총 이자를 한 번에 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중도상환금액 × 수수료율 × (잔여기간 ÷ 수수료 부과기간)입니다. 은행은 대개 대출 실행일부터 3년을 부과기간으로 보고, 그 이후 상환분에는 수수료를 매기지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환을 하면 이득인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이자 절감액이 수수료보다 커야 이득입니다. 이 계산기는 상환 시점 이후의 남은 이자와 수수료를 함께 보여 주므로 두 숫자를 비교하면 판단할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "변동금리 대출도 계산할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 입력한 금리를 기간 내내 그대로 적용합니다. 변동금리는 금리가 바뀌는 시점마다 조건을 넣어 다시 계산해 비교하는 편이 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "거치기간(이자만 내는 기간)이 있는 대출은 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거치기간은 반영하지 않습니다. 거치기간이 길면 실제 총 이자가 더 커지므로 은행의 상환계획표와 함께 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출이 유리한지도 알 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기존 대출과 새 대출을 같은 조건으로 각각 계산해 총 이자와 중도상환수수료를 비교하면 됩니다. 인지세·근저당 설정비 같은 부대비용은 직접 더해야 합니다."
+      }
+    }
+  ]
 }
 </script>
 
@@ -274,6 +336,23 @@
     .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
     .promo .p-kicker{background:#17233a;color:#bfd4ff}
   }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+  /* ── 푸터 정책 링크 ── */
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .foot-box strong{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -480,6 +559,38 @@
   </section>
 
 
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">상환 방식과 중도상환 판단에서 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>원리금균등·원금균등·만기일시 중 무엇이 유리한가요?</h3>
+      <p>총 이자는 원금균등이 가장 적고 만기일시가 가장 많습니다. 대신 원금균등은 초기 월 납입액이 크고, 만기일시는 매달 부담이 가장 적습니다. 월 상환 여력과 자금 계획으로 고르는 문제이며, 위 비교 표에서 세 방식의 총 이자를 한 번에 볼 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>중도상환수수료는 어떻게 계산되나요?</h3>
+      <p>중도상환금액 × 수수료율 × (잔여기간 ÷ 수수료 부과기간)입니다. 은행은 대개 대출 실행일부터 3년을 부과기간으로 보고, 그 이후 상환분에는 수수료를 매기지 않습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>중도상환을 하면 이득인가요?</h3>
+      <p>이자 절감액이 수수료보다 커야 이득입니다. 이 계산기는 상환 시점 이후의 남은 이자와 수수료를 함께 보여 주므로 두 숫자를 비교하면 판단할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>변동금리 대출도 계산할 수 있나요?</h3>
+      <p>이 계산기는 입력한 금리를 기간 내내 그대로 적용합니다. 변동금리는 금리가 바뀌는 시점마다 조건을 넣어 다시 계산해 비교하는 편이 정확합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>거치기간(이자만 내는 기간)이 있는 대출은 어떻게 넣나요?</h3>
+      <p>거치기간은 반영하지 않습니다. 거치기간이 길면 실제 총 이자가 더 커지므로 은행의 상환계획표와 함께 확인해 주세요.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>대환대출이 유리한지도 알 수 있나요?</h3>
+      <p>기존 대출과 새 대출을 같은 조건으로 각각 계산해 총 이자와 중도상환수수료를 비교하면 됩니다. 인지세·근저당 설정비 같은 부대비용은 직접 더해야 합니다.</p>
+    </div>
+    </div>
+  </section>
+
   <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
   <section class="card promo" id="promo" aria-labelledby="promo-h">
     <p class="p-kicker">금리 · 자산 관리</p>
@@ -528,6 +639,11 @@
     신고·납부·계약 전에는 국세청 홈택스, 국민건강보험공단, 한국전력, 금융기관의 공식 안내를 확인하세요.
     이 페이지는 페이지 운영을 위해 구글 애드센스 광고를 게재하며, 계산에 입력한 값은 광고와 무관하게 서버로 전송되지 않고 기기 안에서만 처리됩니다.
   </div>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
   <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 계산 결과는 참고용입니다.</p>
 </footer>
 

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>문의 | 생활·금융 계산기 모음</title>
+<meta name="description" content="계산 오류 제보와 기능 제안은 GitHub 저장소 Issues로 받습니다. 신고할 때 함께 적으면 좋은 내용과, 이곳에서 답하지 않는 세무·법률 상담·쿠팡 주문 문의를 안내합니다." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1b4fd8" />
+<meta name="author" content="idzzbi" />
+<meta name="naver-site-verification" content="4dd5fff75de5961dfa260f6c372ce0776a5f0d63" />
+<meta name="google-site-verification" content="7j7GBQ6kWlRTX9gzgyRJOqNUwGOugcSBU9hmT2HOAqs" />
+
+<!-- Google AdSense 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2715004743940857" crossorigin="anonymous"></script>
+
+<link rel="canonical" href="https://idzzbi.github.io/contact.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="생활·금융 계산기 모음" />
+<meta property="og:title" content="문의 — 생활·금융 계산기 모음" />
+<meta property="og:description" content="계산 오류 제보·기능 제안은 GitHub Issues로 받습니다. 함께 적어 주면 좋은 내용을 정리했습니다." />
+<meta property="og:url" content="https://idzzbi.github.io/contact.html" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="문의 — 생활·금융 계산기 모음" />
+<meta name="twitter:description" content="계산 오류 제보·기능 제안은 GitHub Issues로 받습니다. 함께 적어 주면 좋은 내용을 정리했습니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
+
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#0e1726; --ink-2:#33415c; --muted:#66758c;
+    --line:#e4eaf3; --brand:#2563eb; --brand-dark:#1b4fd8; --brand-soft:#eaf1ff;
+    --radius:18px; --shadow:0 1px 2px rgba(16,32,64,.04), 0 10px 30px rgba(16,32,64,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:20}
+  .skip:focus{left:0}
+
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+  .tb-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+  .back-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+    background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:14px;
+    border:1px solid #d6e4ff;white-space:nowrap}
+  .back-btn:hover{background:#dfeaff;text-decoration:none}
+  .tb-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
+    white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  .hero{
+    background:
+      radial-gradient(1100px 300px at 88% -70%, rgba(255,255,255,.22), transparent 62%),
+      radial-gradient(600px 220px at 8% 120%, rgba(255,255,255,.12), transparent 70%),
+      linear-gradient(135deg,#1b4fd8 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff;padding:30px 0 26px;
+  }
+  .eyebrow{margin:0 0 12px;font-size:12.5px;font-weight:600;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    display:inline-block;padding:4px 11px;border-radius:999px}
+  .hero h1{margin:0 0 10px;font-size:clamp(21px,4.4vw,30px);line-height:1.3;letter-spacing:-.025em;font-weight:800}
+  .hero .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:720px}
+  .hero .lede strong{color:#fff;font-weight:700}
+
+  main{padding:26px 0 8px}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;margin:0 0 16px}
+  .doc h2{margin:26px 0 8px;font-size:17px;letter-spacing:-.02em}
+  .doc h2:first-child{margin-top:0}
+  .doc h3{margin:18px 0 6px;font-size:14.5px;letter-spacing:-.01em}
+  .doc p{margin:0 0 10px;font-size:14px;color:var(--ink-2);line-height:1.78}
+  .doc ul,.doc ol{margin:6px 0 12px;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.78}
+  .doc li{margin:0 0 6px}
+  .doc strong{color:var(--ink)}
+  .doc a{font-weight:600}
+  .stamp{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:700;
+    color:var(--brand-dark);background:var(--brand-soft);border-radius:8px;padding:3px 9px}
+  .note{background:var(--brand-soft);border:1px solid #cfe0ff;border-radius:12px;
+    padding:14px 16px;margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+  .note strong{color:var(--brand-dark)}
+  .note ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.75}
+  .note li{margin:0 0 3px}
+  .tools{display:grid;gap:10px;margin:8px 0 4px}
+  @media(min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+  .tools a{display:block;border:1px solid var(--line);border-radius:13px;padding:13px 15px;
+    background:#fff;font-size:14px;font-weight:700;color:var(--ink);word-break:keep-all}
+  .tools a:hover{border-color:#b9d0ff;background:#f7faff;text-decoration:none}
+  .tools a span{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.55}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 12px;
+    border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+  th{background:#f7f9fd;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+
+  footer{padding:4px 0 44px}
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0 0 14px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:#fff;
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .foot-box strong{color:var(--ink-2)}
+  .foot-copy{margin:12px 0 0;font-size:12px;color:#8a99ad;text-align:center}
+  .back-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 18px;margin:0 0 12px;border-radius:13px;background:var(--brand);color:#fff;
+    font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+  .back-wide:hover{background:var(--brand-dark);text-decoration:none}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0d131d;--card:#131b27;--ink:#eef3fa;--ink-2:#c2cee0;--muted:#94a3b8;--line:#233044;--brand-soft:#17233a}
+    body{background:var(--bg);color:var(--ink)}
+    .topbar{background:rgba(13,19,29,.92);border-color:var(--line)}
+    .back-btn{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .back-btn:hover{background:#1d2c49}
+    .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
+    .doc,.foot-box,.tools a{background:var(--card);border-color:var(--line)}
+    .note{background:#17233a;border-color:#24406b}
+    .note strong{color:#bfd4ff}
+    th{background:#182233}
+    .tbl-wrap{background:var(--card);border-color:var(--line)}
+    .tools a:hover{background:#17233a}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="wrap tb-inner">
+    <a class="back-btn" href="https://idzzbi.github.io/">&larr; 도구 전체보기</a>
+    <div class="tb-title">문의</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">알려 주세요</p>
+    <h1>문의</h1>
+    <p class="lede">계산 오류 제보, 기능 제안, 광고·제휴 문의를 받습니다. <strong>GitHub 저장소 Issues</strong>로 남겨 주세요.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="doc">
+    <p class="stamp">2026년 12월 기준</p>
+    <p>계산 결과가 이상하거나, 오류를 발견했거나, 다뤘으면 하는 도구가 있다면 아래 채널로 알려 주세요. 확인되는 대로 반영하겠습니다.</p>
+
+    <h2>문의 채널</h2>
+    <div class="note">
+      <strong>GitHub 저장소 Issues</strong><br>
+      <a href="https://github.com/idzzbi/idzzbi.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/idzzbi/idzzbi.github.io/issues</a><br>
+      GitHub 계정이 있으면 누구나 새 이슈로 글을 남길 수 있습니다.
+    </div>
+    <p>이 사이트는 개인 운영자가 관리하며, 공개된 사이트에 개인 이메일·전화번호를 두지 않습니다. 문의는 위 Issues로 받습니다.</p>
+
+    <h2>이런 내용을 함께 적어 주세요</h2>
+    <ul>
+      <li><strong>어느 페이지인지</strong> — 예: 연봉 실수령액 계산기(https://idzzbi.github.io/salary-calc/)</li>
+      <li><strong>입력한 값</strong> — 금액·기간·선택한 옵션</li>
+      <li><strong>화면에 나온 값과 기대한 값</strong>, 그렇게 생각한 근거(급여명세서, 고지서, 공식 안내 링크 등)</li>
+      <li>사용한 기기와 브라우저(휴대폰/PC, 크롬·사파리 등) — 화면이 깨지는 문제일 때 도움이 됩니다</li>
+    </ul>
+
+    <h2>답변까지 걸리는 시간</h2>
+    <p>개인이 운영하는 무료 사이트라 답변이 늦어질 수 있습니다. 계산 오류처럼 영향이 큰 문제부터 확인합니다.</p>
+
+    <h2>이곳에서 답하지 않는 것</h2>
+    <ul>
+      <li><strong>개별 세무·법률 상담</strong> — 세금 신고, 퇴직금 분쟁, 실업급여 자격 판정은 국세청·고용노동부·고용센터 등 공식 기관에 문의하세요.</li>
+      <li><strong>쿠팡 구매·배송·환불</strong> — 제휴 카드로 이동한 상품의 주문·배송·교환은 쿠팡 고객센터에서 처리합니다.</li>
+      <li><strong>광고 게재 결과</strong> — 애드센스 광고는 구글이 관리하며, 이 사이트가 광고 내용을 정하지 않습니다.</li>
+    </ul>
+
+    <h2>함께 보면 좋은 안내</h2>
+    <p>사이트 소개는 <a href="https://idzzbi.github.io/about.html">사이트 소개</a>, 개인정보 처리 방식은 <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>에 있습니다.</p>
+  </article>
+
+</main>
+
+<footer class="wrap">
+  <a class="back-wide" href="https://idzzbi.github.io/"><span aria-hidden="true">&larr;</span> 도구 전체보기</a>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
+  <div class="foot-box">
+    <strong>안내</strong> — 이 사이트의 계산기는 공개된 법령·요금표를 바탕으로 한 참고용 시뮬레이터입니다.
+    실제 신고·납부·계약 전에는 국세청 홈택스, 국민건강보험공단, 한국전력, 금융기관의 공식 안내를 확인하세요.
+  </div>
+  <p class="foot-copy">© 2026 생활·금융 계산기 모음</p>
+</footer>
+</body>
+</html>

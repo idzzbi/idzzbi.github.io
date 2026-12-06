@@ -25,10 +25,15 @@
 <meta property="og:title" content="전기요금 계산기 (주택용 누진제)" />
 <meta property="og:description" content="2026년 한전 주택용 전력 요금표로 월 사용량(kWh)의 예상 청구액을 계산합니다. 저압·고압, 하계(7~8월) 구간 완화, 누진 3단계 기본요금·전력량요금, 기후환경요금·연료비조정요금, 부가세·전력기금, 복지·대가족 할인까지 반영합니다." />
 <meta property="og:url" content="https://idzzbi.github.io/electric-bill-calc/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 7종" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="전기요금 계산기 (주택용 누진제)" />
 <meta name="twitter:description" content="2026년 한전 주택용 전력 요금표로 월 사용량(kWh)의 예상 청구액을 계산합니다. 저압·고압, 하계(7~8월) 구간 완화, 누진 3단계 기본요금·전력량요금, 기후환경요금·연료비조정요금, 부가세·전력기금, 복지·대가족 할인까지 반영합니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
 
 <script type="application/ld+json">
 {
@@ -41,6 +46,63 @@
   "inLanguage": "ko",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "description": "2026년 한전 주택용 전력 요금표로 월 사용량(kWh)의 예상 청구액을 계산합니다. 저압·고압, 하계(7~8월) 구간 완화, 누진 3단계 기본요금·전력량요금, 기후환경요금·연료비조정요금, 부가세·전력기금, 복지·대가족 할인까지 반영합니다."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "주택용 누진제는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사용량이 속한 구간의 기본요금 하나와, 구간별로 나눠 곱한 전력량요금을 더합니다. 3단계 구간(기타 계절 200·400kWh, 하계 300·450kWh)을 넘으면 넘는 부분에 높은 단가가 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하계(7~8월)에는 왜 금액이 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하계에는 구간 경계가 200·400kWh에서 300·450kWh로 올라가 같은 사용량이라도 낮은 단가 구간이 넓어집니다. 7~8월 사용분을 계산할 때 하계를 선택하면 실제에 가깝습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기본요금은 왜 한 번만 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본요금은 사용량이 속한 구간의 금액 하나만 붙고, 누진은 전력량요금에만 적용됩니다. 이 계산기도 같은 방식으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "복지할인은 자동으로 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 대가족·출산가구, 장애인, 기초생활수급자 등은 한전에 신청해야 적용됩니다. 한전ON이나 고객센터(123), 행정복지센터에서 접수할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 고지서와 금액이 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "검침일이 월 중간이면 7~8월이 걸친 달은 일할 계산되고, TV 수신료·아파트 공용 전기료·연체료·자동이체 할인 등이 더해지거나 빠집니다. 이 계산기는 주택용 전력 요금만 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "슈퍼유저 요금도 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "반영하지 않습니다. 하계·동계에 1,000kWh를 넘는 사용분에는 별도로 높은 단가가 적용되므로 그 구간에서는 실제 청구액이 계산값보다 커질 수 있습니다."
+      }
+    }
+  ]
 }
 </script>
 
@@ -274,6 +336,23 @@
     .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
     .promo .p-kicker{background:#17233a;color:#bfd4ff}
   }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+  /* ── 푸터 정책 링크 ── */
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .foot-box strong{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -446,6 +525,38 @@
   </section>
 
 
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">누진제 구조와 고지서 차이에서 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>주택용 누진제는 어떻게 계산되나요?</h3>
+      <p>사용량이 속한 구간의 기본요금 하나와, 구간별로 나눠 곱한 전력량요금을 더합니다. 3단계 구간(기타 계절 200·400kWh, 하계 300·450kWh)을 넘으면 넘는 부분에 높은 단가가 붙습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>하계(7~8월)에는 왜 금액이 달라지나요?</h3>
+      <p>하계에는 구간 경계가 200·400kWh에서 300·450kWh로 올라가 같은 사용량이라도 낮은 단가 구간이 넓어집니다. 7~8월 사용분을 계산할 때 하계를 선택하면 실제에 가깝습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>기본요금은 왜 한 번만 붙나요?</h3>
+      <p>기본요금은 사용량이 속한 구간의 금액 하나만 붙고, 누진은 전력량요금에만 적용됩니다. 이 계산기도 같은 방식으로 계산합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>복지할인은 자동으로 적용되나요?</h3>
+      <p>아닙니다. 대가족·출산가구, 장애인, 기초생활수급자 등은 한전에 신청해야 적용됩니다. 한전ON이나 고객센터(123), 행정복지센터에서 접수할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>실제 고지서와 금액이 다른 이유는 무엇인가요?</h3>
+      <p>검침일이 월 중간이면 7~8월이 걸친 달은 일할 계산되고, TV 수신료·아파트 공용 전기료·연체료·자동이체 할인 등이 더해지거나 빠집니다. 이 계산기는 주택용 전력 요금만 계산합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>슈퍼유저 요금도 반영되나요?</h3>
+      <p>반영하지 않습니다. 하계·동계에 1,000kWh를 넘는 사용분에는 별도로 높은 단가가 적용되므로 그 구간에서는 실제 청구액이 계산값보다 커질 수 있습니다.</p>
+    </div>
+    </div>
+  </section>
+
   <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
   <section class="card promo" id="promo" aria-labelledby="promo-h">
     <p class="p-kicker">전기요금 줄이기</p>
@@ -494,6 +605,11 @@
     신고·납부·계약 전에는 국세청 홈택스, 국민건강보험공단, 한국전력, 금융기관의 공식 안내를 확인하세요.
     이 페이지는 페이지 운영을 위해 구글 애드센스 광고를 게재하며, 계산에 입력한 값은 광고와 무관하게 서버로 전송되지 않고 기기 안에서만 처리됩니다.
   </div>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
   <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 계산 결과는 참고용입니다.</p>
 </footer>
 

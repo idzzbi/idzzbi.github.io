@@ -25,10 +25,15 @@
 <meta property="og:title" content="자동차 유지비 계산기" />
 <meta property="og:description" content="연간 주행거리·연비(전비)·유가·자동차세·보험료·정비·세차·주차비를 넣으면 월간·연간 총 유지비와 1km당 실제 비용, 항목별 비중을 계산합니다. 배기량과 차령으로 자동차세를 자동 계산하는 기능도 있습니다. 입력값은 기기 안에서만 처리됩니다." />
 <meta property="og:url" content="https://idzzbi.github.io/car-cost-calc/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 7종" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="자동차 유지비 계산기" />
 <meta name="twitter:description" content="연간 주행거리·연비(전비)·유가·자동차세·보험료·정비·세차·주차비를 넣으면 월간·연간 총 유지비와 1km당 실제 비용, 항목별 비중을 계산합니다. 배기량과 차령으로 자동차세를 자동 계산하는 기능도 있습니다. 입력값은 기기 안에서만 처리됩니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
 
 <script type="application/ld+json">
 {
@@ -41,6 +46,63 @@
   "inLanguage": "ko",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "description": "연간 주행거리·연비(전비)·유가·자동차세·보험료·정비·세차·주차비를 넣으면 월간·연간 총 유지비와 1km당 실제 비용, 항목별 비중을 계산합니다. 배기량과 차령으로 자동차세를 자동 계산하는 기능도 있습니다. 입력값은 기기 안에서만 처리됩니다."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1km당 비용은 어떻게 활용하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보험·세금처럼 주행거리와 무관한 고정비까지 모두 나눈 값입니다. 1km당 250원이면 왕복 40km 출퇴근에 하루 1만원 수준으로, 대중교통이나 택시와 비교하는 기준이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동차세는 어떤 기준으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비영업용 승용차는 배기량 × cc당 세액(1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원)에 차령 경감(3년차부터 매년 5%, 12년차 이상 50%)과 지방교육세 30%를 적용합니다. 전기·수소차는 연 10만원 정액에 교육세를 더해 13만원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "감가상각은 왜 빠져 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "차량 가격 하락은 실제로 가장 큰 비용이지만 시세에 따라 달라 계산에서 제외했습니다. 차를 팔 계획이 있다면 연간 감가상각을 따로 더해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연비는 어떤 값을 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실제 주행 연비를 넣어야 합니다. 공인연비보다 10~20% 낮게 나오는 경우가 많으니 최근 3개월 평균(주유량 ÷ 주행거리)을 쓰는 것이 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차도 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. 유가 대신 충전 단가와 전비(km/kWh)를 넣고, 자동차세는 전기차 기준(13만원)으로 계산됩니다. 완속·급속 요금 차이는 직접 반영해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보험료는 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연간 보험료 총액(자동차보험과 운전자보험 등)을 넣습니다. 무사고 할인·주행거리 특약 환급은 다음 갱신 때 반영되므로 지난해 납입액을 기준으로 삼는 편이 좋습니다."
+      }
+    }
+  ]
 }
 </script>
 
@@ -274,6 +336,23 @@
     .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
     .promo .p-kicker{background:#17233a;color:#bfd4ff}
   }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+  /* ── 푸터 정책 링크 ── */
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .foot-box strong{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -478,6 +557,38 @@
   </section>
 
 
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">유지비 항목과 자동차세 계산에서 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>1km당 비용은 어떻게 활용하나요?</h3>
+      <p>보험·세금처럼 주행거리와 무관한 고정비까지 모두 나눈 값입니다. 1km당 250원이면 왕복 40km 출퇴근에 하루 1만원 수준으로, 대중교통이나 택시와 비교하는 기준이 됩니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>자동차세는 어떤 기준으로 계산하나요?</h3>
+      <p>비영업용 승용차는 배기량 × cc당 세액(1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원)에 차령 경감(3년차부터 매년 5%, 12년차 이상 50%)과 지방교육세 30%를 적용합니다. 전기·수소차는 연 10만원 정액에 교육세를 더해 13만원입니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>감가상각은 왜 빠져 있나요?</h3>
+      <p>차량 가격 하락은 실제로 가장 큰 비용이지만 시세에 따라 달라 계산에서 제외했습니다. 차를 팔 계획이 있다면 연간 감가상각을 따로 더해 보세요.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>연비는 어떤 값을 넣어야 하나요?</h3>
+      <p>실제 주행 연비를 넣어야 합니다. 공인연비보다 10~20% 낮게 나오는 경우가 많으니 최근 3개월 평균(주유량 ÷ 주행거리)을 쓰는 것이 정확합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>전기차도 계산되나요?</h3>
+      <p>됩니다. 유가 대신 충전 단가와 전비(km/kWh)를 넣고, 자동차세는 전기차 기준(13만원)으로 계산됩니다. 완속·급속 요금 차이는 직접 반영해야 합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>보험료는 어떻게 넣나요?</h3>
+      <p>연간 보험료 총액(자동차보험과 운전자보험 등)을 넣습니다. 무사고 할인·주행거리 특약 환급은 다음 갱신 때 반영되므로 지난해 납입액을 기준으로 삼는 편이 좋습니다.</p>
+    </div>
+    </div>
+  </section>
+
   <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
   <section class="card promo" id="promo" aria-labelledby="promo-h">
     <p class="p-kicker">유지비 아끼기</p>
@@ -526,6 +637,11 @@
     신고·납부·계약 전에는 국세청 홈택스, 국민건강보험공단, 한국전력, 금융기관의 공식 안내를 확인하세요.
     이 페이지는 페이지 운영을 위해 구글 애드센스 광고를 게재하며, 계산에 입력한 값은 광고와 무관하게 서버로 전송되지 않고 기기 안에서만 처리됩니다.
   </div>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
   <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 계산 결과는 참고용입니다.</p>
 </footer>
 

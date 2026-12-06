@@ -17,10 +17,15 @@
 <meta property="og:title" content="관심 종목 주식 대시보드 — 내가 고른 종목만, 실시간으로" />
 <meta property="og:description" content="종목을 검색해 추가하면 현재가·1개월 차트·종목 정보·최신 뉴스를 실시간으로 조회합니다. 추가한 종목은 저장되고, 삭제하면 사라집니다." />
 <meta property="og:url" content="https://idzzbi.github.io/stock-dashboard/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 7종" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="관심 종목 주식 대시보드" />
 <meta name="twitter:description" content="내가 고른 종목만 실시간 조회 — 현재가·1개월 차트·종목 정보·뉴스." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +39,63 @@
   "description": "국내·미국 종목을 검색해 직접 추가하면 현재가, 전일 대비 등락, 1개월 추이 차트, 종목 정보와 최신 뉴스를 실시간으로 조회하는 무료 대시보드."
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실시간 시세인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "야후 파이낸스와 네이버 금융의 공개 데이터를 조회해 표시합니다. 거래소·종목에 따라 지연되거나 실제 체결가와 다를 수 있고, 정규장 밖에서는 직전 종가가 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "추가한 종목은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "방문자 브라우저(localStorage)에만 저장됩니다. 서버에 계정이 없어 다른 기기와 공유되지 않고, 종목을 삭제하거나 브라우저 데이터를 지우면 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종목 정보와 뉴스는 어디서 가져오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 종목 정보와 뉴스는 네이버 금융, 시세와 차트는 야후 파이낸스에서 조회합니다. 모두 공개 데이터이고, 뉴스는 원문 링크로 이동합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조회에 실패하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마지막으로 불러온 데이터를 유지하고 실패를 표시합니다. 카드의 '다시 시도' 버튼으로 재조회할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "투자 권유인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 정보를 조회하는 도구일 뿐 매수·매도 추천이 아닙니다. 투자 판단과 그 결과는 이용자에게 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "검색해도 종목이 나오지 않으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종목명이나 6자리 종목코드, 미국 종목은 티커(예: NVDA)로 검색해 보세요. 상장폐지·합병된 종목은 목록에 없을 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --ink:#0d1726; --ink-2:#33415c; --muted:#68778f;
@@ -191,6 +253,7 @@
 
   .notice{font-size:11.5px;color:#93a0b5;margin:26px 0 0;line-height:1.7}
   .foot{font-size:12px;color:#9aa7bd;margin-top:8px}
+  .foot-copy{margin:12px 0 0;font-size:12px;color:#8a99ad;text-align:center}
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#101828;color:#fff;
     padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
@@ -228,6 +291,23 @@
     .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
     .promo .p-kicker{background:#17233a;color:#bfd4ff}
   }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+  /* ── 푸터 정책 링크 ── */
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .foot-box strong{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -288,6 +368,38 @@
   <p class="notice">
     <strong>안내</strong> — 이 페이지는 정보 제공용이며 투자 권유가 아닙니다. 시세·차트는 Yahoo Finance, 국내 종목 정보·뉴스는 네이버 금융 공개 데이터를 조회해 표시하며, 거래소·종목에 따라 지연되거나 실제 체결가와 다를 수 있습니다. 조회에 실패하면 저장된 마지막 데이터를 유지하고 실패를 표시합니다. 투자 판단과 그 결과는 본인에게 있습니다.
   </p>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">시세 데이터와 종목 저장 방식에 대해 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>실시간 시세인가요?</h3>
+      <p>야후 파이낸스와 네이버 금융의 공개 데이터를 조회해 표시합니다. 거래소·종목에 따라 지연되거나 실제 체결가와 다를 수 있고, 정규장 밖에서는 직전 종가가 표시됩니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>추가한 종목은 어디에 저장되나요?</h3>
+      <p>방문자 브라우저(localStorage)에만 저장됩니다. 서버에 계정이 없어 다른 기기와 공유되지 않고, 종목을 삭제하거나 브라우저 데이터를 지우면 사라집니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>종목 정보와 뉴스는 어디서 가져오나요?</h3>
+      <p>국내 종목 정보와 뉴스는 네이버 금융, 시세와 차트는 야후 파이낸스에서 조회합니다. 모두 공개 데이터이고, 뉴스는 원문 링크로 이동합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>조회에 실패하면 어떻게 되나요?</h3>
+      <p>마지막으로 불러온 데이터를 유지하고 실패를 표시합니다. 카드의 '다시 시도' 버튼으로 재조회할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>투자 권유인가요?</h3>
+      <p>아닙니다. 정보를 조회하는 도구일 뿐 매수·매도 추천이 아닙니다. 투자 판단과 그 결과는 이용자에게 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3><span class="faq-q" aria-hidden="true">Q</span>검색해도 종목이 나오지 않으면 어떻게 하나요?</h3>
+      <p>종목명이나 6자리 종목코드, 미국 종목은 티커(예: NVDA)로 검색해 보세요. 상장폐지·합병된 종목은 목록에 없을 수 있습니다.</p>
+    </div>
+    </div>
+  </section>
+
   <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
   <section class="promo" id="promo" aria-labelledby="promo-h">
     <p class="p-kicker">투자 공부</p>
@@ -315,7 +427,18 @@
     <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 계산 결과와는 무관합니다.</p>
   </section>
 
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
   <p class="foot">관심 종목 대시보드 · idzzbi.github.io/stock-dashboard/</p>
+  <div class="foot-box">
+    <strong>안내</strong> — 이 페이지는 정보 제공용이며 투자 권유가 아닙니다.
+    시세·차트는 야후 파이낸스, 국내 종목 정보·뉴스는 네이버 금융 공개 데이터를 조회해 표시하며, 거래소·종목에 따라 지연되거나 실제 체결가와 다를 수 있습니다.
+    이 페이지는 운영을 위해 구글 애드센스 광고를 게재하며, 검색어와 관심 종목은 서버로 전송되지 않고 기기 안에서만 처리됩니다.
+  </div>
+  <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 계산 결과는 참고용입니다.</p>
 </div>
 
 <div class="toast" id="toast"></div>
