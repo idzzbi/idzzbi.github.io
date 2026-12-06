@@ -316,6 +316,14 @@
   .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
   .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
 
+  /* ── 도구 전체보기 버튼 (하단) ── */
+  .back-wide{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 18px;margin:0 0 12px;border-radius:13px;background:var(--brand);color:#fff;
+    font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,99,235,.25);text-decoration:none;
+  }
+  .back-wide:hover{background:var(--brand-dark);color:#fff;text-decoration:none}
+
   /* ── 다른 도구 바로가기 (하단) ── */
   .more{margin:0 0 8px}
   .more h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
@@ -338,7 +346,7 @@
 <div class="topbar">
   <div class="wrap tb-inner">
     <a class="back-btn" href="https://idzzbi.github.io/">← 도구 전체보기</a>
-    <div class="tb-title">관심 종목 대시보드</div>
+    <div class="tb-title">증권 대시보드</div>
   </div>
 </div>
 
@@ -452,7 +460,7 @@
   </section>
 
   <section class="more" aria-labelledby="more-h">
-    <h2 id="more-h">다른 계산기도 함께</h2>
+    <h2 id="more-h">다른 도구도 함께</h2>
     <div class="chips">
       <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 카드 공제</a>
       <a href="https://idzzbi.github.io/salary-calc/">연봉 실수령액</a>
@@ -464,12 +472,14 @@
     </div>
   </section>
 
+  <a class="back-wide" href="https://idzzbi.github.io/"><span aria-hidden="true">←</span> 도구 전체보기</a>
+
   <nav class="foot-nav" aria-label="사이트 안내">
     <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
     <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
     <a href="https://idzzbi.github.io/contact.html">문의</a>
   </nav>
-  <p class="foot">관심 종목 대시보드 · idzzbi.github.io/stock-dashboard/</p>
+  <p class="foot">증권 대시보드 · idzzbi.github.io/stock-dashboard/</p>
   <div class="foot-box">
     <strong>안내</strong> — 이 페이지는 정보 제공용이며 투자 권유가 아닙니다.
     시세·차트는 야후 파이낸스, 국내 종목 정보·뉴스는 네이버 금융 공개 데이터를 조회해 표시하며, 거래소·종목에 따라 지연되거나 실제 체결가와 다를 수 있습니다.
