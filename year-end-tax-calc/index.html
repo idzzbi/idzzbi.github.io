@@ -349,8 +349,10 @@
   .chips a{
     display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;
     background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);
+    text-decoration:none;
   }
-  .chips a:hover{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
+  .chips a:link,.chips a:visited{text-decoration:none}
+  .chips a:hover,.chips a:focus{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
   .chips a.cur{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
 
   /* ── 자주 묻는 질문 (FAQ) ── */
