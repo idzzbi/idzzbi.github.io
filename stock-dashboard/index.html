@@ -315,6 +315,21 @@
   .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
   .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
   .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+
+  /* ── 다른 도구 바로가기 (하단) ── */
+  .more{margin:0 0 8px}
+  .more h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);
+  }
+  .chips a:hover{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
+  .chips a.cur{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
+
+  @media (prefers-color-scheme: dark){
+    .chips a{background:var(--card);border-color:var(--line)}
+  }
   .foot-box{font-size:12.5px;color:var(--muted);line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .foot-box strong{color:var(--ink-2)}
 </style>
@@ -434,6 +449,19 @@
     </div>
 
     <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 계산 결과와는 무관합니다.</p>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">다른 계산기도 함께</h2>
+    <div class="chips">
+      <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 카드 공제</a>
+      <a href="https://idzzbi.github.io/salary-calc/">연봉 실수령액</a>
+      <a href="https://idzzbi.github.io/loan-calc/">대출 이자·중도상환</a>
+      <a href="https://idzzbi.github.io/car-cost-calc/">자동차 유지비</a>
+      <a href="https://idzzbi.github.io/electric-bill-calc/">전기요금</a>
+      <a href="https://idzzbi.github.io/severance-calc/">퇴직금·실업급여</a>
+      <a href="https://idzzbi.github.io/stock-dashboard/" class="cur" aria-current="page">증권 대시보드</a>
+    </div>
   </section>
 
   <nav class="foot-nav" aria-label="사이트 안내">
