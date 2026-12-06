@@ -14,6 +14,15 @@
 <!-- Google AdSense 사이트 코드 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2715004743940857" crossorigin="anonymous"></script>
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4YXMM15PP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4YXMM15PP');
+</script>
+
 <link rel="canonical" href="https://idzzbi.github.io/privacy.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
 
@@ -165,13 +174,14 @@
         <li>사이트가 직접 모으는 개인정보는 <strong>없습니다</strong> (이름·전화번호·이메일·주소·계정 정보·계산 입력값 수집 없음).</li>
         <li>방문자 기기에는 <strong>도구 카드 순서</strong>와 <strong>관심 종목 목록</strong> 두 가지만 저장됩니다(서버 전송 없음).</li>
         <li>광고(구글 애드센스)는 구글과 제3자 광고 사업자의 쿠키를 사용합니다.</li>
+        <li>방문자 수·유입 경로 같은 이용 통계는 <strong>구글 애널리틱스</strong>로 집계하며, 개인을 식별하는 정보는 보내지 않습니다.</li>
         <li>주식 대시보드 조회 시 데이터 제공처(야후 파이낸스·네이버 금융)와 공개 프록시로 접속 정보가 전달될 수 있습니다.</li>
       </ul>
     </div>
 
     <h2>1. 사이트가 직접 수집하는 개인정보</h2>
     <p>이 사이트는 <strong>어떤 개인정보도 직접 수집·저장하지 않습니다.</strong> 회원가입, 로그인, 댓글, 게시판, 뉴스레터, 설문 기능이 없고, 이름·주민등록번호·전화번호·이메일·주소를 입력받는 칸도 없습니다.</p>
-    <p>계산기(연말정산, 연봉 실수령액, 대출 이자, 자동차 유지비, 전기요금, 퇴직금·실업급여)에 넣는 금액과 조건은 <strong>방문자 브라우저 안에서만</strong> 계산에 쓰입니다. 서버로 전송되지 않고, 페이지를 새로고침하면 초기화되며, 어디에도 기록되지 않습니다. 방문 기록을 분석하는 도구(구글 애널리틱스 등)도 설치하지 않았습니다.</p>
+    <p>계산기(연말정산, 연봉 실수령액, 대출 이자, 자동차 유지비, 전기요금, 퇴직금·실업급여)에 넣는 금액과 조건은 <strong>방문자 브라우저 안에서만</strong> 계산에 쓰입니다. 서버로 전송되지 않고, 페이지를 새로고침하면 초기화되며, 어디에도 기록되지 않습니다. 다만 방문자 수와 유입 경로를 살펴보기 위해 구글 애널리틱스(Google Analytics 4)를 사용하며, 계산기에 입력한 값은 여기로도 전송되지 않습니다(자세한 내용은 3항).</p>
 
     <h2>2. 방문자 기기에 저장되는 정보(localStorage)</h2>
     <p>편의를 위해 아래 두 가지만 방문자 브라우저의 <strong>localStorage</strong>에 저장합니다. 쿠키가 아니며 서버로 전송되지 않습니다.</p>
@@ -188,8 +198,15 @@
       <li>메인 화면의 '순서 초기화' 버튼이나, 대시보드에서 종목 삭제로 직접 지울 수 있습니다.</li>
     </ul>
 
-    <h2>3. 쿠키와 광고(구글 애드센스)</h2>
-    <p>이 사이트는 자체적으로 쿠키를 만들지 않습니다. 다만 페이지 운영을 위해 모든 페이지에 <strong>구글 애드센스</strong> 스크립트가 들어 있습니다.</p>
+    <h2>3. 쿠키·광고(구글 애드센스)와 방문 통계(구글 애널리틱스)</h2>
+    <p>이 사이트는 자체적으로 쿠키를 만들지 않습니다. 다만 페이지 운영을 위해 모든 페이지에 <strong>구글 애드센스</strong>와 <strong>구글 애널리틱스</strong> 스크립트가 들어 있습니다.</p>
+    <h3>방문 통계(구글 애널리틱스)</h3>
+    <ul>
+      <li>어떤 페이지를 몇 명이 보았는지, 어디에서 들어왔는지, 기기·브라우저 종류와 대략적인 지역(도시 수준) 같은 이용 통계를 집계합니다.</li>
+      <li>이름·전화번호·이메일 같은 개인정보와 계산기에 입력한 값은 전송하지 않으며, 사이트 운영자도 개별 방문자를 알아볼 수 없습니다.</li>
+      <li>구글 애널리틱스는 쿠키(예: <span>_ga</span>)로 방문을 구분합니다. <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">구글 애널리틱스 차단 브라우저 부가기능</a>을 설치하거나 브라우저에서 쿠키를 막으면 집계 대상에서 빠집니다.</li>
+    </ul>
+    <h3>광고(구글 애드센스)</h3>
     <ul>
       <li>구글과 제3자 광고 사업자는 쿠키를 사용해 이 사이트와 다른 사이트의 이전 방문 기록을 바탕으로 광고를 게재할 수 있습니다.</li>
       <li>이러한 맞춤 광고 쿠키는 구글의 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">광고 설정</a>에서 끌 수 있고, 제3자 광고 사업자의 쿠키는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>에서 거부할 수 있습니다.</li>
