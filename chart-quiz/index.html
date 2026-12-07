@@ -224,7 +224,7 @@
   .choice.up:hover{background:#c91136}
   .choice.down{background:var(--down);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.24)}
   .choice.down:hover{background:#185ec9}
-  .choice:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+  .choice:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
   .q-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
 
   /* ── 정답·해설 ── */
@@ -1159,7 +1159,11 @@
     var labels = [[0, '20일 전'], [10, '10일 전'], [19, '오늘']];
     if (state.answeredNow) labels.push([24, '5일 후']);
     labels.forEach(function (lb) {
-      ctx.fillText(lb[1], xc(lb[0]), plotTop + plotH + gap + volH + 4);
+      var lx = xc(lb[0]);
+      ctx.textAlign = 'center';
+      if (lb[0] === 0) { lx = padL; ctx.textAlign = 'left'; }
+      if (lb[0] === 24) { lx = w - padR; ctx.textAlign = 'right'; }
+      ctx.fillText(lb[1], lx, plotTop + plotH + gap + volH + 4);
     });
 
     /* 예측 구간 캡션 */
@@ -1279,6 +1283,15 @@
     updateHud();
     setAria();
     animateReveal();
+
+    /* 해설이 화면 밖에 있으면 드러내기 — 차트는 최대한 남긴다 */
+    window.setTimeout(function () {
+      var rect = v.getBoundingClientRect();
+      if (rect.top > window.innerHeight - 60) {
+        var top = v.getBoundingClientRect().bottom + window.pageYOffset - window.innerHeight + 18;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }, 620);
   }
 
   function animateReveal() {
