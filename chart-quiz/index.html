@@ -1322,7 +1322,7 @@
     if (state.answered >= TOTAL_ROUNDS) { showResult(); return; }
     state.idx += 1;
     renderRound();
-    var top = el('playCard').getBoundingClientRect().top + window.pageYOffset - 12;
+    var top = el('playCard').getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
   }
 
@@ -1356,7 +1356,7 @@
     });
     el('roundList').innerHTML = html;
 
-    var top = el('resultCard').getBoundingClientRect().top + window.pageYOffset - 12;
+    var top = el('resultCard').getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
   }
 
@@ -1433,7 +1433,7 @@
   el('pickDown').addEventListener('click', function () { answer('down'); });
   el('retryBtn').addEventListener('click', function () {
     startGame();
-    var top = el('playCard').getBoundingClientRect().top + window.pageYOffset - 12;
+    var top = el('playCard').getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
   });
 
