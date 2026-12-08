@@ -284,6 +284,15 @@
   }
   .chips a:hover{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
   .chips a.cur{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
+  /* ── 제조사 바로가기 ── */
+  .mkpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+  .mkpick button{
+    appearance:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;
+  }
+  .mkpick button:hover{border-color:#b9d0ff;color:var(--brand-dark)}
+  .mkpick button b{font-weight:800;color:var(--muted);font-size:11.5px;margin-left:4px;font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){ .mkpick button{background:var(--card);border-color:var(--line)} }
 
   /* ── 푸터 ── */
   footer{padding:4px 0 44px}
@@ -628,15 +637,24 @@
   function render() {
     var f = state.filtered;
     el.cnt.textContent = fmt(f.length);
+    var noFilter = !el.q.value.trim() && !el.maker.value && !el.body.value && !el.power.value && !el.grade.value;
     var note = '';
-    if (f.length && !el.q.value.trim() && !el.maker.value && !el.body.value && !el.power.value && !el.grade.value) {
-      note = '전체 데이터 ' + fmt(state.models.length) + '개 트림 · 모델을 눌러 상세와 리콜을 확인하세요';
+    if (noFilter) {
+      note = '전체 ' + fmt(state.models.length) + '개 트림 · 모델명을 입력하거나 제조사를 골라 보세요';
     } else if (f.length) {
       note = '조건에 맞는 트림입니다. 모델을 누르면 연비 상세와 리콜 이력이 열립니다';
     } else {
       note = '조건을 바꾸거나 모델명을 짧게 입력해 보세요';
     }
     el.note.textContent = note;
+
+    if (noFilter) {
+      el.cnt.textContent = fmt(state.models.length);
+      el.list.innerHTML = '<div class="empty"><b>찾고 싶은 차를 검색하거나 제조사를 골라 주세요.</b><br>모델명 일부(예: 그랜저, X5)나 아래 제조사 버튼으로 바로 볼 수 있습니다.' +
+        '<div class="mkpick">' + state.mkChips + '</div></div>';
+      el.moreWrap.hidden = true;
+      return;
+    }
 
     if (!f.length) {
       el.list.innerHTML = '<p class="empty">조건에 맞는 모델이 없습니다. 모델명을 일부만(예: 스포티지) 넣거나 필터를 전체로 바꿔 보세요.</p>';
@@ -759,6 +777,12 @@
   }
 
   el.list.addEventListener('click', function (e) {
+    var mk = e.target.closest('button[data-maker]');
+    if (mk) {
+      el.maker.value = mk.getAttribute('data-maker');
+      apply();
+      return;
+    }
     var btn = e.target.closest('button[data-i]');
     if (!btn) return;
     var i = Number(btn.getAttribute('data-i'));
@@ -805,6 +829,9 @@
       var opt = '';
       list.forEach(function (mk) { opt += '<option value="' + esc(mk) + '">' + esc(mk) + ' (' + makers[mk] + ')</option>'; });
       el.maker.insertAdjacentHTML('beforeend', opt);
+      state.mkChips = list.slice(0, 10).map(function (mk) {
+        return '<button type="button" data-maker="' + esc(mk) + '">' + esc(mk) + '<b>' + makers[mk] + '</b></button>';
+      }).join('');
       apply();
     })
     .catch(function (err) {
