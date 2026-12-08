@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>생활·금융 계산기 모음 | 무료로 바로 쓰는 계산기</title>
-<meta name="description" content="연말정산 카드 소득공제부터 연봉 실수령액, 대출 이자·중도상환, 자동차 유지비, 전기요금, 퇴직금·실업급여, 관심 종목 대시보드, 중고거래 순수익, 차트 캔들 예측 퀴즈까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 도구 9종입니다. 입력한 숫자는 서버로 전송되지 않고 기기 안에서만 계산됩니다." />
-<meta name="keywords" content="연말정산 계산기, 카드 소득공제, 체감 환급, 연봉 실수령액, 대출 이자 계산기, 중도상환수수료, 자동차 유지비, 전기요금 계산기, 퇴직금 계산기, 실업급여 계산기, 중고거래 수익 계산기, 네고 방어, 차트 캔들 예측 퀴즈, 주식 차트 퀴즈, 모의 단타, 생활 계산기, 금융 계산기, 무료 계산기" />
+<meta name="description" content="연말정산 카드 소득공제부터 연봉 실수령액, 대출 이자·중도상환, 전국 주차장 검색, 자동차 표시연비·리콜 조회, 전기요금, 퇴직금·실업급여, 관심 종목 대시보드, 중고거래 순수익, 차트 캔들 예측 퀴즈까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 생활·금융 도구 10종입니다. 입력한 숫자는 서버로 전송되지 않고 기기 안에서만 계산됩니다." />
+<meta name="keywords" content="연말정산 계산기, 카드 소득공제, 체감 환급, 연봉 실수령액, 대출 이자 계산기, 중도상환수수료, 자동차 연비 조회, 자동차 리콜 조회, 전국 주차장 검색, 공영주차장 요금, 전기요금 계산기, 퇴직금 계산기, 실업급여 계산기, 중고거래 수익 계산기, 네고 방어, 차트 캔들 예측 퀴즈, 주식 차트 퀴즈, 모의 단타, 생활 계산기, 금융 계산기, 무료 계산기" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#1b4fd8" />
 <meta name="author" content="idzzbi" />
@@ -39,7 +39,7 @@
 <meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 9종" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 10종" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="생활·금융 계산기 모음 — 무료로 바로 쓰는 계산기" />
@@ -89,9 +89,17 @@
     },
     {
       "@type": "WebApplication",
-      "name": "자동차 유지비 계산기",
-      "url": "https://idzzbi.github.io/car-cost-calc/",
-      "applicationCategory": "FinanceApplication",
+      "name": "자동차 모델 연비·제원·리콜 조회",
+      "url": "https://idzzbi.github.io/car-info/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "전국 주차장 검색",
+      "url": "https://idzzbi.github.io/parking-finder/",
+      "applicationCategory": "TravelApplication",
       "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
     },
@@ -141,7 +149,7 @@
       "name": "회원가입이나 앱 설치가 필요한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "필요 없습니다. 도구 9종 모두 웹 페이지 하나로 동작해서 주소만 열면 바로 계산됩니다. 로그인·결제·개인정보 입력 단계가 없습니다."
+        "text": "필요 없습니다. 도구 10종 모두 웹 페이지 하나로 동작해서 주소만 열면 바로 계산됩니다. 로그인·결제·개인정보 입력 단계가 없습니다."
       }
     },
     {
@@ -526,22 +534,43 @@
         </div>
       </article>
 
-      <article class="card" data-id="car-cost">
+      <article class="card" data-id="car-info">
         <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
         <div class="tool-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H8c-.7 0-1.3.4-1.4 1.1L5 12c-1.1 0-2 .9-2 2v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
         </div>
-        <h3><a href="https://idzzbi.github.io/car-cost-calc/">자동차 유지비 계산기</a></h3>
-        <p class="desc">주유·충전, 자동차세, 보험료, 정비·세차·주차비를 모아 <strong>월·연 총 유지비와 1km당 실제 비용</strong>을 항목별 비중으로 보여 줍니다.</p>
+        <h3><a href="https://idzzbi.github.io/car-info/">자동차 모델 연비·제원·리콜 조회</a></h3>
+        <p class="desc">차 이름을 넣으면 <strong>복합·도심·고속도로 표시연비</strong>(전기차는 전비·1회 충전 주행거리)와 효율 등급, 주행거리를 넣은 연간 연료비, 해당 모델의 <strong>리콜 이력</strong>을 한 화면에서 보여 줍니다.</p>
         <ul class="tags">
-          <li>1km당 비용</li>
-          <li>자동차세 자동계산</li>
-          <li>전기차 전비</li>
+          <li>4,203개 트림</li>
+          <li>연간 연료비</li>
+          <li>리콜 이력</li>
         </ul>
         <div class="card-foot">
-          <p class="meta">비영업용 승용차 세율 기준</p>
-          <a class="go" href="https://idzzbi.github.io/car-cost-calc/">
-            계산기 열기
+          <p class="meta">에너지공단 표시연비 · 교통안전공단 리콜현황</p>
+          <a class="go" href="https://idzzbi.github.io/car-info/">
+            모델 조회하기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-id="parking">
+        <button type="button" class="drag-handle" aria-label="순서 바꾸기 — 길게 누르거나 끌어서 카드를 이동" title="끌어서 순서 바꾸기"><svg width="12" height="17" viewBox="0 0 12 17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.35"/><circle cx="9" cy="3" r="1.35"/><circle cx="3" cy="8.5" r="1.35"/><circle cx="9" cy="8.5" r="1.35"/><circle cx="3" cy="14" r="1.35"/><circle cx="9" cy="14" r="1.35"/></svg></button>
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3.4a3.3 3.3 0 0 1 0 6.6H10"/></svg>
+        </div>
+        <h3><a href="https://idzzbi.github.io/parking-finder/">전국 주차장 검색</a></h3>
+        <p class="desc">전국 <strong>19,699곳</strong> 공영·민영 주차장을 지역과 이름으로 찾아 주차구획수, 운영시간, <strong>기본요금·1일권·월정기권</strong>을 보여 주고 카카오맵·네이버지도 길찾기로 연결합니다.</p>
+        <ul class="tags">
+          <li>무료 · 유료 필터</li>
+          <li>요금 · 운영시간</li>
+          <li>지도 길찾기</li>
+        </ul>
+        <div class="card-foot">
+          <p class="meta">전국주차장정보표준데이터 · 지자체 2026년 10~11월 기준</p>
+          <a class="go" href="https://idzzbi.github.io/parking-finder/">
+            주차장 찾기
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -675,7 +704,7 @@
     <div class="faq-list">
     <div class="faq-item">
       <h3><span class="faq-q" aria-hidden="true">Q</span>회원가입이나 앱 설치가 필요한가요?</h3>
-      <p>필요 없습니다. 도구 9종 모두 웹 페이지 하나로 동작해서 주소만 열면 바로 계산됩니다. 로그인·결제·개인정보 입력 단계가 없습니다.</p>
+      <p>필요 없습니다. 도구 10종 모두 웹 페이지 하나로 동작해서 주소만 열면 바로 계산됩니다. 로그인·결제·개인정보 입력 단계가 없습니다.</p>
     </div>
     <div class="faq-item">
       <h3><span class="faq-q" aria-hidden="true">Q</span>계산기에 입력한 금액이 서버에 저장되나요?</h3>

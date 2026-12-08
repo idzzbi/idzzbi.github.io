@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>자동차 모델 연비·제원·리콜 조회 2026 | 4,203개 모델 표시연비와 리콜 이력</title>
+<meta name="description" content="제조사·차종·동력으로 차량 모델을 찾으면 복합·도심·고속도로 표시연비(전기차는 전비와 1회 충전 주행거리), 효율 등급, 연간 예상 연료비와 해당 모델의 리콜 이력을 한 번에 보여줍니다. 한국에너지공단 표시연비 정보 4,203개 모델·한국교통안전공단 리콜현황 1,045건을 내려받아 API 키 없이 바로 검색합니다." />
+<meta name="keywords" content="자동차 연비 조회, 차량 제원, 자동차 리콜 조회, 표시연비, 전기차 전비, 1회충전 주행거리, 자동차 모델 정보, 연비 등급, 자동차 연료비 계산" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1b4fd8" />
+<meta name="author" content="idzzbi" />
+
+<!-- 검색엔진 소유권 확인 메타태그 (네이버 서치어드바이저 · 구글 서치콘솔) -->
+<meta name="naver-site-verification" content="4dd5fff75de5961dfa260f6c372ce0776a5f0d63" />
+<meta name="google-site-verification" content="7j7GBQ6kWlRTX9gzgyRJOqNUwGOugcSBU9hmT2HOAqs" />
+
+<!-- Google AdSense 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2715004743940857" crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4YXMM15PP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4YXMM15PP');
+</script>
+
+<link rel="canonical" href="https://idzzbi.github.io/car-info/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="생활·금융 계산기 모음" />
+<meta property="og:title" content="자동차 모델 연비·제원·리콜 조회" />
+<meta property="og:description" content="제조사·차종·동력으로 모델을 찾아 복합·도심·고속도로 표시연비(전기차는 전비·1회 충전 주행거리)와 효율 등급, 연간 예상 연료비, 리콜 이력을 한 번에 확인합니다." />
+<meta property="og:url" content="https://idzzbi.github.io/car-info/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 10종" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="자동차 모델 연비·제원·리콜 조회" />
+<meta name="twitter:description" content="제조사·차종·동력으로 모델을 찾아 복합·도심·고속도로 표시연비(전기차는 전비·1회 충전 주행거리)와 효율 등급, 연간 예상 연료비, 리콜 이력을 한 번에 확인합니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "자동차 모델 연비·제원·리콜 조회",
+  "url": "https://idzzbi.github.io/car-info/",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "제조사·차종·동력으로 차량 모델을 찾으면 복합·도심·고속도로 표시연비(전기차는 전비와 1회 충전 주행거리), 효율 등급, 연간 예상 연료비와 해당 모델의 리콜 이력을 보여 줍니다.",
+  "featureList": [
+    "한국에너지공단 자동차 표시연비 정보 기반 모델 검색",
+    "복합·도심·고속도로 연비와 1회 충전 주행거리",
+    "주행거리·유가를 넣은 연간 예상 유류비 계산",
+    "한국교통안전공단 자동차결함 리콜현황 기반 리콜 이력 조회"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "자동차 표시연비·리콜 조회용 가공 데이터",
+  "description": "한국에너지공단 자동차 표시연비 정보(2026-04-24 기준, 4,203개 모델)와 한국교통안전공단 자동차결함 리콜현황(2025-12-31 기준, 1,045건)을 검색용으로 가공해 사이트에 포함했습니다.",
+  "url": "https://idzzbi.github.io/car-info/",
+  "isAccessibleForFree": true,
+  "creator": { "@type": "Organization", "name": "idzzbi.github.io" },
+  "license": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+  "temporalCoverage": "2025/2026"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "연비는 어떤 기준의 값인가요?", "acceptedAnswer": { "@type": "Answer", "text": "한국에너지공단이 공개한 '자동차 표시연비 정보'의 값입니다. 제작사가 표시한 공인연비이며, 실제 도로 주행 연비는 공인연비보다 10~20% 낮게 나오는 경우가 많습니다." } },
+    { "@type": "Question", "name": "전기차는 복합연비가 왜 낮게 보이나요?", "acceptedAnswer": { "@type": "Answer", "text": "전기차의 복합연비는 리터당 주행거리가 아니라 1kWh로 갈 수 있는 거리(km/kWh, 전비)입니다. 같은 칸에 다른 단위가 들어 있어 숫자가 작아 보일 뿐이고, 옆에 함께 보여 주는 1회 충전 주행거리와 함께 보시면 됩니다." } },
+    { "@type": "Question", "name": "리콜 이력은 얼마나 최신인가요?", "acceptedAnswer": { "@type": "Answer", "text": "한국교통안전공단이 공개한 '자동차결함 리콜현황'의 2025년 1월~12월 리콜 개시 건 1,045건입니다. 차명이 비슷한 모델을 참고용으로 연결한 것이라, 내 차가 실제 리콜 대상인지는 제작사나 자동차리콜센터에 차대번호로 확인해야 합니다." } },
+    { "@type": "Question", "name": "배기량이나 신차 가격은 볼 수 없나요?", "acceptedAnswer": { "@type": "Answer", "text": "표시연비 데이터에는 배기량·가격 항목이 없어 표시하지 않습니다. 배기량이 필요한 자동차세 계산은 별도 도구가 필요하고, 이 페이지는 연비·등급·리콜을 기준으로 모델을 비교하는 데 맞춰져 있습니다." } },
+    { "@type": "Question", "name": "연간 유류비는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "연간 주행거리 ÷ 복합연비 × 유가로 계산합니다. 전기차는 연간 주행거리 ÷ 전비 × 충전 단가를 씁니다. 급속·완속 충전 단가 차이, 고속도로 통행료, 보험료는 포함되지 않은 순수 연료비입니다." } },
+    { "@type": "Question", "name": "같은 모델 이름이 여러 줄 나오는 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "표시연비는 트림·타이어 크기·구동 방식(2WD/4WD)·연식 단위로 따로 인증됩니다. 그래서 같은 차라도 18인치와 19인치, 2WD와 4WD가 각각 한 줄씩 등록되어 있습니다. 타이어 크기가 큰 쪽이 연비가 조금 낮은 것을 비교해 볼 수 있습니다." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#0e1726; --ink-2:#33415c; --muted:#66758c;
+    --line:#e4eaf3; --brand:#2563eb; --brand-dark:#1b4fd8; --brand-soft:#eaf1ff;
+    --good:#0e9f6e; --good-soft:#e6f7f1; --warn:#b45309; --warn-soft:#fef3c7;
+    --radius:18px; --shadow:0 1px 2px rgba(16,32,64,.04), 0 10px 30px rgba(16,32,64,.06);
+  }
+  *{box-sizing:border-box}
+  p,li{text-wrap:pretty}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:20}
+  .skip:focus{left:0}
+
+  /* ── 상단 내비게이션 ── */
+  .topbar{
+    position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .tb-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+    background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:14px;
+    border:1px solid #d6e4ff;
+  }
+  .back-btn:hover{background:#dfeaff;text-decoration:none}
+  .back-btn svg{flex:0 0 auto}
+  .tb-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+  .tb-inner .back-btn{flex:0 0 auto;white-space:nowrap}
+  .tb-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  /* ── 히어로 ── */
+  .hero{
+    background:
+      radial-gradient(1100px 300px at 88% -70%, rgba(255,255,255,.22), transparent 62%),
+      radial-gradient(600px 220px at 8% 120%, rgba(255,255,255,.12), transparent 70%),
+      linear-gradient(135deg,#1b4fd8 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff;padding:32px 0 28px;
+  }
+  .eyebrow{
+    margin:0 0 12px;font-size:12.5px;font-weight:600;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    display:inline-block;padding:4px 11px;border-radius:999px;
+  }
+  .hero h1{margin:0 0 10px;font-size:clamp(22px,4.6vw,32px);line-height:1.3;letter-spacing:-.025em;font-weight:800}
+  .hero .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:760px;text-wrap:balance}
+  .hero .lede strong{color:#fff;font-weight:700}
+
+  main{padding:26px 0 8px}
+  section{margin:0 0 26px}
+
+  /* ── 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin:0 0 16px;
+  }
+  .card h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .card .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+
+  /* ── 입력 ── */
+  .fields{display:grid;gap:14px}
+  @media(min-width:680px){ .fields{grid-template-columns:1fr 1fr} .fields .wide{grid-column:1 / -1} }
+  .field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin:0 0 6px}
+  .field label .req{color:var(--brand);font-size:11.5px;font-weight:700;margin-left:4px}
+  .field .help{display:block;margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  .input-wrap input,.input-wrap select{
+    width:100%;appearance:none;border:1px solid #d7e0ee;background:#fff;border-radius:11px;
+    padding:12px 13px;font:inherit;font-size:15.5px;color:var(--ink);font-weight:600;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .input-wrap input[type=number]{-moz-appearance:textfield}
+  .input-wrap input::-webkit-outer-spin-button,.input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-wrap input:focus,.input-wrap select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .input-wrap .unit{
+    position:absolute;right:13px;font-size:12.5px;font-weight:700;color:var(--muted);pointer-events:none;
+  }
+  .input-wrap.has-unit input{padding-right:52px}
+  .input-wrap select{
+    padding-right:38px;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;
+    background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;
+    font:inherit;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:11px;cursor:pointer;
+  }
+  .btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  .btn.ghost{background:#fff;color:var(--brand-dark);border-color:#cfe0ff}
+  .btn.ghost:hover{background:var(--brand-soft)}
+  .btn.wide{width:100%}
+  .btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* ── 결과 요약 ── */
+  .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 12px}
+  .sum .n{font-size:15px;font-weight:800;color:var(--brand-dark)}
+  .sum .n b{font-variant-numeric:tabular-nums;font-size:18px}
+  .sum .note{font-size:12.5px;color:var(--muted)}
+
+  /* ── 모델 행 ── */
+  .mlist{display:grid;gap:10px}
+  .mrow{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .mrow > button{
+    display:block;width:100%;text-align:left;appearance:none;border:0;background:transparent;
+    font:inherit;color:inherit;cursor:pointer;padding:14px 16px;
+  }
+  .mrow > button:hover{background:#f8fbff}
+  .mrow > button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .mrow .m-top{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .mrow .m-name{margin:0;font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.4}
+  .mrow .m-maker{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+  .mrow .m-spec{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    background:#f1f5fb;border:1px solid #e6edf7;color:var(--ink-2);border-radius:999px;padding:2px 9px;
+    white-space:nowrap;
+  }
+  .pill.g1{background:var(--good-soft);border-color:#bfeedd;color:#0b6b4b}
+  .pill.g2{background:#e8f1ff;border-color:#cfe0ff;color:#1b4fd8}
+  .pill.gs{background:#fff4e5;border-color:#ffe0b2;color:#8a4b09}
+  .pill.rec{background:#fdeef0;border-color:#f8d2d8;color:#a4232f}
+  .pill .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+  .chev{flex:0 0 auto;color:#a9b6c8;transition:transform .2s;margin-top:2px}
+  .mrow[data-open="1"] .chev{transform:rotate(180deg)}
+
+  /* ── 모델 상세 ── */
+  .mbody{border-top:1px dashed var(--line);padding:16px;background:linear-gradient(180deg,#f9fbff,#fff)}
+  .mbody h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+  .spectbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .spectbl th,.spectbl td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .spectbl th{width:38%;font-weight:600;color:var(--muted);font-size:12.5px}
+  .spectbl td{font-weight:700;font-variant-numeric:tabular-nums}
+  .spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:0}
+  .costbox{margin:14px 0 0;border:1px solid #cfe0ff;background:#f4f9ff;border-radius:13px;padding:14px}
+  .costbox .cgrid{display:grid;gap:10px;margin:0 0 10px}
+  @media(min-width:520px){.costbox .cgrid{grid-template-columns:1fr 1fr}}
+  .costbox label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
+  .costbox input{
+    width:100%;border:1px solid #d7e0ee;border-radius:9px;padding:9px 11px;font:inherit;
+    font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;
+  }
+  .costbox input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .cost-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+  .cost-out .v{font-size:22px;font-weight:800;color:var(--brand-dark);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .cost-out .u{font-size:12.5px;color:var(--muted);font-weight:600}
+  .recbox{margin:14px 0 0}
+  .recbox ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .recbox li{border:1px solid #f8d2d8;background:#fff7f8;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .recbox li b{display:block;font-size:13px;color:#a4232f;margin:0 0 3px}
+  .recbox .none{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .m-note{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* ── 표 ── */
+  .tbl-wrap{-webkit-overflow-scrolling:touch;overflow-x:auto;margin:2px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
+  caption{caption-side:top;text-align:left;padding:10px 12px 0;font-size:12px;color:var(--muted)}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{background:#f7f9fd;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums}
+
+  /* ── 안내 ── */
+  .basis{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .basis h2{margin:0 0 6px;font-size:17px;letter-spacing:-.02em}
+  .basis h3{margin:18px 0 6px;font-size:14px;color:var(--ink);letter-spacing:-.01em}
+  .basis p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+  .basis ul{margin:6px 0 8px;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+  .basis li{margin:0 0 4px}
+  .basis .stamp{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:8px;padding:3px 9px}
+  .basis code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f5fb;border:1px solid #e6edf7;border-radius:6px;padding:1px 5px}
+
+  .more{margin:0 0 8px}
+  .more h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;
+  }
+  .chips a:hover{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
+  .chips a.cur{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
+
+  /* ── 푸터 ── */
+  footer{padding:4px 0 44px}
+  .disclaimer{
+    font-size:12.5px;color:var(--muted);line-height:1.75;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;
+  }
+  .disclaimer strong{color:var(--ink-2)}
+  .back-wide{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 18px;margin:0 0 12px;border-radius:13px;background:var(--brand);color:#fff;
+    font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,99,235,.25);
+  }
+  .back-wide:hover{background:var(--brand-dark);text-decoration:none}
+  .foot-copy{margin:12px 0 0;font-size:12px;color:#8a99ad;text-align:center}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0d131d;--card:#131b27;--ink:#eef3fa;--ink-2:#c2cee0;--muted:#94a3b8;--line:#233044;--brand-soft:#17233a;--good-soft:#10281f;--warn-soft:#3a2c12}
+    body{background:var(--bg);color:var(--ink)}
+    .topbar{background:rgba(13,19,29,.92);border-color:var(--line)}
+    .back-btn{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .back-btn:hover{background:#1d2c49}
+    .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
+    .card,.basis,.disclaimer,.tbl-wrap,.mrow{background:var(--card);border-color:var(--line)}
+    .mrow > button:hover{background:#17233a}
+    .mbody{background:linear-gradient(180deg,#152033,#131b27)}
+    .input-wrap input,.input-wrap select,.costbox input{background:#0f1725;border-color:#2a3a52;color:var(--ink)}
+    .costbox{background:#152033;border-color:#24406b}
+    .recbox li{background:#2a1b20;border-color:#4a2a31;color:#e7c9ce}
+    .recbox li b{color:#ff9aa6}
+    .pill{background:#1a2434;border-color:#26344a;color:var(--ink-2)}
+    .pill.g1{background:#10281f;border-color:#1c4a3a;color:#7ee2b8}
+    .pill.g2{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .pill.gs{background:#33240f;border-color:#5a3f16;color:#f6c780}
+    .pill.rec{background:#331a1e;border-color:#5a2b33;color:#ff9aa6}
+    th{background:#182233}
+    .chips a{background:var(--card);border-color:var(--line)}
+    .btn.ghost{background:var(--card);border-color:#24406b;color:#bfd4ff}
+    .basis code{background:#1a2434;border-color:#26344a}
+  }
+  /* ── 제휴 추천 카드 (쿠팡 파트너스) ── */
+  .promo{margin:0 0 16px;padding:20px;border:1px solid #cfe0ff;border-radius:var(--radius);box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#f7faff,#fff)}
+  .promo h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .promo .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .promo .p-kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  .promo-grid{display:grid;gap:12px;margin-top:4px}
+  @media(min-width:700px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
+  .promo-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+  .promo-item .p-tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .promo-item h3{margin:0 0 6px;font-size:15px;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+  .promo-item .p-desc{margin:0 0 14px;font-size:13px;color:var(--ink-2);flex:1 1 auto;line-height:1.65;word-break:keep-all}
+  .promo-item .p-price{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .promo-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:13.5px;font-weight:700;
+    padding:11px 12px;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;transition:background .15s,border-color .15s}
+  .promo-btn:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;text-decoration:none}
+  .promo-btn:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
+  .promo-ad{margin:0 0 14px;padding:10px 13px;border:1px solid #cfe0ff;border-radius:10px;background:#f2f7ff;
+    font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .promo-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .promo{background:var(--card);border-color:#24406b}
+    .promo-item{background:var(--card);border-color:var(--line)}
+    .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
+    .promo .p-kicker{background:#17233a;color:#bfd4ff}
+  }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+  /* ── 푸터 정책 링크 ── */
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-copy{margin:12px 0 0;font-size:12px;color:#8a99ad;text-align:center}
+  .loading{padding:26px 16px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .empty{padding:26px 16px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#search">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="wrap tb-inner">
+    <a class="back-btn" href="https://idzzbi.github.io/"><span aria-hidden="true">←</span> 도구 전체보기</a>
+    <span class="tb-title">자동차 모델 정보·리콜 조회</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">공공데이터 · 표시연비 · 리콜</p>
+    <h1>차 이름 넣고 연비·등급·리콜 한 번에</h1>
+    <p class="lede">제조사와 차종을 고르면 <strong>복합·도심·고속도로 표시연비</strong>(전기차는 전비와 1회 충전 주행거리)와 효율 등급, 주행거리를 넣은 <strong>연간 예상 연료비</strong>, 해당 모델의 <strong>리콜 이력</strong>까지 한 화면에서 보여 줍니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="search" aria-labelledby="search-h">
+    <h2 id="search-h">모델 찾기</h2>
+    <p class="hint">모델명 일부만 넣어도 됩니다. 예: <code>그랜저</code>, <code>쏘나타</code>, <code>X5</code>, <code>아이오닉</code>, <code>포터</code></p>
+    <div class="fields">
+      <div class="field wide">
+        <label for="q">모델명 검색</label>
+        <div class="input-wrap">
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="모델명 또는 제조사 (예: 스포티지, BMW)" style="padding-right:13px" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="maker">제조사</label>
+        <div class="input-wrap"><select id="maker"><option value="">전체 제조사</option></select></div>
+      </div>
+      <div class="field">
+        <label for="body">차종</label>
+        <div class="input-wrap"><select id="body">
+          <option value="">전체 차종</option>
+          <option value="승용차">승용차</option>
+          <option value="승합차">승합차</option>
+          <option value="화물차">화물차</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="power">동력 구분</label>
+        <div class="input-wrap"><select id="power">
+          <option value="">전체</option>
+          <option value="전기">전기</option>
+          <option value="플러그인하이브리드">플러그인 하이브리드</option>
+          <option value="하이브리드">하이브리드</option>
+          <option value="수소">수소</option>
+          <option value="디젤">디젤</option>
+          <option value="LPG">LPG</option>
+          <option value="가솔린·기타">가솔린·기타</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="grade">효율 등급</label>
+        <div class="input-wrap"><select id="grade">
+          <option value="">전체 등급</option>
+          <option value="1등급">1등급</option>
+          <option value="2등급">2등급</option>
+          <option value="3등급">3등급</option>
+          <option value="4등급">4등급</option>
+          <option value="5등급">5등급</option>
+          <option value="PHEV">PHEV</option>
+          <option value="FCEV">FCEV(수소)</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="sort">정렬</label>
+        <div class="input-wrap"><select id="sort">
+          <option value="relevance">관련도·이름순</option>
+          <option value="eff-desc">복합연비 높은 순</option>
+          <option value="eff-asc">복합연비 낮은 순</option>
+          <option value="recall">리콜 많은 순</option>
+          <option value="maker">제조사별</option>
+        </select></div>
+      </div>
+      <div class="field wide" id="reset-wrap">
+        <button type="button" class="btn ghost wide" id="reset">조건 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="result-h">
+    <div class="sum">
+      <p class="n" id="result-h">검색 결과 <b id="cnt">–</b>개 모델</p>
+      <p class="note" id="sum-note"></p>
+    </div>
+    <div id="list" class="mlist"><p class="loading">모델 데이터를 불러오는 중입니다…</p></div>
+    <div id="more-wrap" style="margin-top:14px" hidden>
+      <button type="button" class="btn ghost wide" id="more">결과 더 보기</button>
+    </div>
+  </section>
+
+  <section class="basis" aria-labelledby="basis-h">
+    <h2 id="basis-h">데이터 출처와 계산 기준</h2>
+    <span class="stamp">데이터 기준일 2026-04-24 · 리콜 2025-12-31</span>
+    <p>이 페이지는 공공데이터포털에서 누구나 내려받을 수 있는 두 가지 공개 파일을 검색용으로 가공해 사이트에 담아 두었습니다. 접속하면 API 키나 회원가입 없이 바로 검색됩니다.</p>
+    <ul>
+      <li><strong>표시연비·제원</strong> — 한국에너지공단 「자동차 표시연비 정보」(공공데이터포털 15083023, 2026-04-24 기준) <span class="pill">승용·승합·화물 4,203개 트림</span></li>
+      <li><strong>리콜 이력</strong> — 한국교통안전공단 「자동차결함 리콜현황」(공공데이터포털 3048950, 2025-12-31 기준) <span class="pill">1,045건</span></li>
+    </ul>
+    <h3>표시된 값 읽는 법</h3>
+    <ul>
+      <li>복합·도심·고속도로 연비는 <strong>km/L</strong>입니다. 전기차 칸의 복합연비는 <strong>km/kWh(전비)</strong>이고, 1회 충전 주행거리를 함께 표시합니다.</li>
+      <li>효율 등급은 1~5등급이며, 플러그인 하이브리드는 <code>PHEV</code>, 수소차는 <code>FCEV</code>, 경형·초소형은 해당 표기로 나옵니다.</li>
+      <li>연간 연료비는 <strong>연간 주행거리 ÷ 복합연비 × 단가</strong>입니다. 실제 연비는 공인연비보다 10~20% 낮은 경우가 많아 참고용으로 보세요.</li>
+      <li>리콜은 차명이 비슷한 건을 참고용으로 연결했습니다. 내 차의 실제 대상 여부는 제작사나 자동차리콜센터(car.go.kr)에서 차대번호로 확인해야 합니다.</li>
+    </ul>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">연비·등급·리콜을 읽을 때 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>연비는 어떤 기준의 값인가요?</h3>
+        <p>한국에너지공단이 공개한 「자동차 표시연비 정보」의 값입니다. 제작사가 표시한 공인연비이며, 실제 도로 주행 연비는 공인연비보다 10~20% 낮게 나오는 경우가 많습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>전기차는 복합연비가 왜 낮게 보이나요?</h3>
+        <p>전기차의 복합연비는 리터당 주행거리가 아니라 1kWh로 갈 수 있는 거리(km/kWh, 전비)입니다. 같은 칸에 다른 단위가 들어 있어 숫자가 작아 보일 뿐이고, 옆에 함께 보여 주는 1회 충전 주행거리와 같이 보시면 됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>리콜 이력은 얼마나 최신인가요?</h3>
+        <p>한국교통안전공단이 공개한 「자동차결함 리콜현황」의 2025년 1월~12월 리콜 개시 1,045건입니다. 차명이 비슷한 모델을 참고용으로 연결한 것이라, 내 차가 실제 리콜 대상인지는 제작사나 자동차리콜센터에 차대번호로 확인해야 합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>배기량이나 신차 가격은 볼 수 없나요?</h3>
+        <p>표시연비 데이터에는 배기량·가격 항목이 없어 표시하지 않습니다. 배기량이 필요한 자동차세 계산은 별도 도구가 필요하고, 이 페이지는 연비·등급·리콜을 기준으로 모델을 비교하는 데 맞춰져 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>연간 유류비는 어떻게 계산하나요?</h3>
+        <p>연간 주행거리 ÷ 복합연비 × 유가입니다. 전기차는 연간 주행거리 ÷ 전비 × 충전 단가를 씁니다. 급속·완속 충전 단가 차이, 통행료, 보험료는 포함되지 않은 순수 연료비입니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>같은 모델 이름이 여러 줄 나오는 이유는 무엇인가요?</h3>
+        <p>표시연비는 트림·타이어 크기·구동 방식(2WD/4WD)·연식 단위로 따로 인증됩니다. 그래서 같은 차라도 18인치와 19인치, 2WD와 4WD가 각각 한 줄씩 등록되어 있습니다. 타이어가 큰 쪽이 연비가 조금 낮은 것을 비교해 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
+  <section class="card promo" id="promo" aria-labelledby="promo-h">
+    <p class="p-kicker">차 관리</p>
+    <h2 id="promo-h">표시연비와 실제 연비 차이를 줄이는 준비물</h2>
+    <p class="hint">같은 차라도 타이어 공기압과 연료 관리에 따라 실제 연비가 달라집니다. 조회한 모델의 공인연비와 내 실제 연비를 비교해 볼 때 함께 쓰는 두 가지입니다.</p>
+
+    <p class="promo-ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="promo-grid">
+      <div class="promo-item">
+        <p class="p-tag">차량용품 · 쿠팡</p>
+        <h3>불스원샷 시그니처 연료첨가제 500ml (가솔린/휘발유, 3개)</h3>
+        <p class="p-desc">주행거리·연비 관리에 쓰는 대표 연료첨가제, 500ml 3개 묶음<br>불스원<br><span class="p-price">40,830원</span></p>
+        <a class="promo-btn" href="https://link.coupang.com/a/jdR2bxVr9E" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+      </div>
+
+      <div class="promo-item">
+        <p class="p-tag">차량용품 · 쿠팡</p>
+        <h3>신지모루 오그랩엑스 15W 차량용 무선충전 거치대</h3>
+        <p class="p-desc">송풍구에 고정하는 고속 무선충전 거치대. 차 안 충전 케이블을 줄여 줍니다<br>신지모루<br><span class="p-price">26,900원</span></p>
+        <a class="promo-btn" href="https://link.coupang.com/a/jdR3nGVbGu" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+      </div>
+    </div>
+
+    <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 조회 결과와는 무관합니다.</p>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">다른 도구도 함께</h2>
+    <div class="chips">
+      <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 카드 공제</a>
+      <a href="https://idzzbi.github.io/salary-calc/">연봉 실수령액</a>
+      <a href="https://idzzbi.github.io/loan-calc/">대출 이자·중도상환</a>
+      <a href="https://idzzbi.github.io/car-info/" class="cur" aria-current="page">자동차 정보·리콜</a>
+      <a href="https://idzzbi.github.io/parking-finder/">주차장 찾기</a>
+      <a href="https://idzzbi.github.io/electric-bill-calc/">전기요금</a>
+      <a href="https://idzzbi.github.io/severance-calc/">퇴직금·실업급여</a>
+      <a href="https://idzzbi.github.io/stock-dashboard/">증권 대시보드</a>
+      <a href="https://idzzbi.github.io/resale-calc/">중고거래 순수익</a>
+      <a href="https://idzzbi.github.io/chart-quiz/">차트 예측 퀴즈</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="back-wide" href="https://idzzbi.github.io/"><span aria-hidden="true">←</span> 도구 전체보기</a>
+  <div class="disclaimer">
+    <strong>참고 안내</strong> — 이 페이지의 연비·등급·리콜 정보는 한국에너지공단과 한국교통안전공단이 공개한 파일을 그대로 옮겨 온 참고 자료입니다.
+    실제 인증 연비, 판매 중인 트림, 리콜 대상 여부는 제작사와 자동차리콜센터의 공식 안내로 확인하세요.
+    연간 연료비는 입력한 주행거리와 단가로 계산한 추정치이며, 실제 청구액·주유비와 다를 수 있습니다.
+    이 페이지는 운영을 위해 구글 애드센스 광고를 게재하며, 검색어와 입력값은 서버로 전송되지 않고 기기 안에서만 처리됩니다.
+  </div>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
+  <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 조회 결과는 참고용입니다.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var DATA_URL = '../data/cars.json';
+  var PAGE = 30;
+
+  var state = { models: [], recalls: [], match: {}, filtered: [], shown: PAGE, open: -1 };
+
+  var el = {
+    q: document.getElementById('q'),
+    maker: document.getElementById('maker'),
+    body: document.getElementById('body'),
+    power: document.getElementById('power'),
+    grade: document.getElementById('grade'),
+    sort: document.getElementById('sort'),
+    list: document.getElementById('list'),
+    cnt: document.getElementById('cnt'),
+    note: document.getElementById('sum-note'),
+    moreWrap: document.getElementById('more-wrap'),
+    more: document.getElementById('more'),
+    reset: document.getElementById('reset')
+  };
+
+  /* 연료 단가 기본값 */
+  var PRICE = { fuel: 1680, diesel: 1520, elec: 320, lpg: 1050 };
+
+  function fmt(n) {
+    return (n == null || isNaN(n)) ? '–' : Number(n).toLocaleString('ko-KR');
+  }
+  function one(n) {
+    return (n == null || isNaN(n)) ? '–' : (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function gradeClass(g) {
+    if (g === '1등급') return 'g1';
+    if (g === '2등급' || g === '3등급') return 'g2';
+    if (g === 'PHEV' || g === 'FCEV' || g === '경형' || g === '초소형') return 'gs';
+    return '';
+  }
+  function isEv(m) { return m[9] === '전기'; }
+  function recList(i) {
+    var ids = state.match[String(i)] || [];
+    return ids.map(function (j) { return state.recalls[j]; });
+  }
+
+  function render() {
+    var f = state.filtered;
+    el.cnt.textContent = fmt(f.length);
+    var note = '';
+    if (f.length && !el.q.value.trim() && !el.maker.value && !el.body.value && !el.power.value && !el.grade.value) {
+      note = '전체 데이터 ' + fmt(state.models.length) + '개 트림 · 모델을 눌러 상세와 리콜을 확인하세요';
+    } else if (f.length) {
+      note = '조건에 맞는 트림입니다. 모델을 누르면 연비 상세와 리콜 이력이 열립니다';
+    } else {
+      note = '조건을 바꾸거나 모델명을 짧게 입력해 보세요';
+    }
+    el.note.textContent = note;
+
+    if (!f.length) {
+      el.list.innerHTML = '<p class="empty">조건에 맞는 모델이 없습니다. 모델명을 일부만(예: 스포티지) 넣거나 필터를 전체로 바꿔 보세요.</p>';
+      el.moreWrap.hidden = true;
+      return;
+    }
+
+    var html = '';
+    var max = Math.min(state.shown, f.length);
+    for (var k = 0; k < max; k++) {
+      var item = f[k];
+      var i = item.i, m = state.models[i];
+      var recs = recList(i);
+      var isOpen = state.open === i;
+      var effLabel = isEv(m) ? '전비' : '복합';
+      var effUnit = isEv(m) ? 'km/kWh' : 'km/L';
+      html += '<article class="mrow" data-open="' + (isOpen ? '1' : '0') + '">' +
+        '<button type="button" data-i="' + i + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(m[0]) + ' 상세 보기">' +
+          '<div class="m-top">' +
+            '<div>' +
+              '<p class="m-name">' + esc(m[0]) + '</p>' +
+              '<p class="m-maker">' + esc(m[1]) + ' · ' + esc(m[2]) + ' · ' + esc(m[3]) + '</p>' +
+            '</div>' +
+            '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+          '</div>' +
+          '<div class="m-spec">' +
+            '<span class="pill"><span class="dot"></span>' + effLabel + ' ' + one(m[4]) + ' ' + effUnit + '</span>' +
+            (isEv(m) && m[7] ? '<span class="pill">1회 충전 ' + fmt(m[7]) + 'km</span>' : '') +
+            '<span class="pill ' + gradeClass(m[8]) + '">' + esc(m[8] || '등급 없음') + '</span>' +
+            (m[9] && m[9] !== '가솔린·기타' ? '<span class="pill">' + esc(m[9]) + '</span>' : '') +
+            (recs.length ? '<span class="pill rec">리콜 ' + recs.length + '건</span>' : '') +
+          '</div>' +
+        '</button>' +
+        (isOpen ? detailHtml(i, m, recs) : '') +
+      '</article>';
+    }
+    el.list.innerHTML = html;
+    el.moreWrap.hidden = f.length <= state.shown;
+    el.more.textContent = '결과 더 보기 (' + fmt(Math.min(PAGE, f.length - state.shown)) + '개)';
+  }
+
+  function detailHtml(i, m, recs) {
+    var ev = isEv(m);
+    var price = ev ? PRICE.elec : (m[9] === '디젤' ? PRICE.diesel : (m[9] === 'LPG' ? PRICE.lpg : PRICE.fuel));
+    var h = '<div class="mbody">' +
+      '<h4>제원 · 표시연비</h4>' +
+      '<table class="spectbl"><tbody>' +
+        '<tr><th>제조사</th><td>' + esc(m[1]) + '</td></tr>' +
+        '<tr><th>차종 · 유형</th><td>' + esc(m[2]) + ' · ' + esc(m[3]) + '</td></tr>' +
+        '<tr><th>' + (ev ? '복합 전비' : '복합 연비') + '</th><td>' + one(m[4]) + (ev ? ' km/kWh' : ' km/L') + '</td></tr>' +
+        '<tr><th>도심 ' + (ev ? '전비' : '연비') + '</th><td>' + one(m[5]) + (ev ? ' km/kWh' : ' km/L') + '</td></tr>' +
+        '<tr><th>고속도로 ' + (ev ? '전비' : '연비') + '</th><td>' + one(m[6]) + (ev ? ' km/kWh' : ' km/L') + '</td></tr>' +
+        (m[7] ? '<tr><th>1회 충전 주행거리</th><td>' + fmt(m[7]) + ' km</td></tr>' : '') +
+        '<tr><th>효율 등급</th><td>' + esc(m[8] || '–') + '</td></tr>' +
+        '<tr><th>동력 구분</th><td>' + esc(m[9] || '–') + '</td></tr>' +
+      '</tbody></table>' +
+      '<div class="costbox" data-i="' + i + '">' +
+        '<div class="cgrid">' +
+          '<div><label for="km-' + i + '">연간 주행거리 (km)</label><input id="km-' + i + '" type="number" inputmode="numeric" value="15000" min="0" step="1000" data-role="km"></div>' +
+          '<div><label for="pr-' + i + '">' + (ev ? '충전 단가 (원/kWh)' : '유가 (원/L)') + '</label><input id="pr-' + i + '" type="number" inputmode="numeric" value="' + price + '" min="0" step="10" data-role="price"></div>' +
+        '</div>' +
+        '<div class="cost-out"><span class="v" data-role="out">–</span><span class="u">예상 연간 ' + (ev ? '충전비' : '유류비') + ' · 월 환산 <b data-role="out-m">–</b></span></div>' +
+      '</div>' +
+      '<div class="recbox">' +
+        '<h4>리콜 이력' + (recs.length ? ' (' + recs.length + '건)' : '') + '</h4>' +
+        (recs.length
+          ? '<ul>' + recs.map(function (r) {
+              return '<li><b>' + esc(r[4]) + ' · ' + esc(r[1]) + '</b>' + esc(r[5]) +
+                (r[2] ? '<br><span style="font-size:12px;color:#8a7c7f">생산기간 ' + esc(r[2]) + ' ~ ' + esc(r[3]) + ' · 제작자 ' + esc(r[0]) + '</span>' : '') +
+                '</li>';
+            }).join('') + '</ul>'
+          : '<p class="none">이 모델명과 연결된 2025년 리콜 기록이 없습니다. 실제 대상 여부는 자동차리콜센터(car.go.kr)에서 차대번호로 확인하세요.</p>') +
+      '</div>' +
+      '<p class="m-note">표시연비는 트림·타이어·구동방식별 인증값입니다. 리콜은 차명 유사 매칭이라 참고용으로만 보세요. 데이터 기준일 2026-04-24 · 리콜 2025-12-31.</p>' +
+    '</div>';
+    return h;
+  }
+
+  function calcCost(box) {
+    var i = Number(box.getAttribute('data-i'));
+    var m = state.models[i];
+    var km = Number((box.querySelector('[data-role="km"]') || {}).value || 0);
+    var price = Number((box.querySelector('[data-role="price"]') || {}).value || 0);
+    var out = box.querySelector('[data-role="out"]');
+    var outM = box.querySelector('[data-role="out-m"]');
+    var eff = m[4];
+    if (!eff || !km || !price) { out.textContent = '–'; outM.textContent = '–'; return; }
+    var yearly = km / eff * price;
+    out.textContent = Math.round(yearly).toLocaleString('ko-KR') + '원';
+    outM.textContent = Math.round(yearly / 12).toLocaleString('ko-KR') + '원';
+  }
+
+  function apply() {
+    var q = el.q.value.trim().toLowerCase();
+    var maker = el.maker.value, body = el.body.value, power = el.power.value, grade = el.grade.value;
+    var out = [];
+    for (var i = 0; i < state.models.length; i++) {
+      var m = state.models[i];
+      if (maker && m[1] !== maker) continue;
+      if (body && m[2] !== body) continue;
+      if (power && m[9] !== power) continue;
+      if (grade && m[8] !== grade) continue;
+      if (q) {
+        var hay = (m[0] + ' ' + m[1]).toLowerCase();
+        if (hay.indexOf(q) < 0) continue;
+      }
+      out.push({ i: i, eff: m[4], rec: (state.match[String(i)] || []).length, maker: m[1], name: m[0] });
+    }
+    var sort = el.sort.value;
+    if (sort === 'eff-desc') out.sort(function (a, b) { return (b.eff || 0) - (a.eff || 0); });
+    else if (sort === 'eff-asc') out.sort(function (a, b) { return (a.eff || 999) - (b.eff || 999); });
+    else if (sort === 'recall') out.sort(function (a, b) { return b.rec - a.rec || a.name.localeCompare(b.name, 'ko'); });
+    else if (sort === 'maker') out.sort(function (a, b) { return a.maker.localeCompare(b.maker, 'ko') || a.name.localeCompare(b.name, 'ko'); });
+    else out.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+
+    state.filtered = out;
+    state.shown = PAGE;
+    state.open = -1;
+    render();
+  }
+
+  el.list.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-i]');
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-i'));
+    state.open = (state.open === i) ? -1 : i;
+    render();
+    if (state.open === i) {
+      var opened = el.list.querySelector('.mrow[data-open="1"] .mbody');
+      if (opened) {
+        var box = opened.querySelector('.costbox');
+        if (box) calcCost(box);
+      }
+    }
+  });
+
+  el.list.addEventListener('input', function (e) {
+    var box = e.target.closest('.costbox');
+    if (box) calcCost(box);
+  });
+
+  el.more.addEventListener('click', function () {
+    state.shown += PAGE;
+    render();
+  });
+
+  ['q', 'maker', 'body', 'power', 'grade', 'sort'].forEach(function (k) {
+    el[k].addEventListener('input', apply);
+    el[k].addEventListener('change', apply);
+  });
+
+  el.reset.addEventListener('click', function () {
+    el.q.value = ''; el.maker.value = ''; el.body.value = ''; el.power.value = ''; el.grade.value = ''; el.sort.value = 'relevance';
+    apply();
+  });
+
+  fetch(DATA_URL)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      state.models = d.models || [];
+      state.recalls = d.recalls || [];
+      state.match = d.match || {};
+      var makers = {};
+      state.models.forEach(function (m) { makers[m[1]] = (makers[m[1]] || 0) + 1; });
+      var list = Object.keys(makers).sort(function (a, b) { return makers[b] - makers[a] || a.localeCompare(b, 'ko'); });
+      var opt = '';
+      list.forEach(function (mk) { opt += '<option value="' + esc(mk) + '">' + esc(mk) + ' (' + makers[mk] + ')</option>'; });
+      el.maker.insertAdjacentHTML('beforeend', opt);
+      apply();
+    })
+    .catch(function (err) {
+      el.list.innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.<br><span style="font-size:12px">' + esc(err.message) + '</span></p>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>전국 주차장 검색 2026 | 주차요금·운영시간·주차구획수 한 번에 (19,699곳)</title>
+<meta name="description" content="전국 19,699곳 공영·민영 주차장을 시·도와 시·군·구, 주차장 이름·주소로 찾아 주차구획수, 운영시간, 기본요금·추가요금·1일권·월정기권, 전화번호와 카카오맵·네이버지도 길찾기까지 보여 줍니다. 무료·유료, 공영·민영, 장애인 전용구역 필터 지원. 전국주차장정보표준데이터 기반으로 API 키 없이 바로 검색합니다." />
+<meta name="keywords" content="주차장 검색, 전국 주차장, 공영주차장 요금, 주차장 운영시간, 무료 주차장, 주차구획수, 월정기권, 장애인 주차구역, 주차장 찾기" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1b4fd8" />
+<meta name="author" content="idzzbi" />
+
+<!-- 검색엔진 소유권 확인 메타태그 (네이버 서치어드바이저 · 구글 서치콘솔) -->
+<meta name="naver-site-verification" content="4dd5fff75de5961dfa260f6c372ce0776a5f0d63" />
+<meta name="google-site-verification" content="7j7GBQ6kWlRTX9gzgyRJOqNUwGOugcSBU9hmT2HOAqs" />
+
+<!-- Google AdSense 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2715004743940857" crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4YXMM15PP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4YXMM15PP');
+</script>
+
+<link rel="canonical" href="https://idzzbi.github.io/parking-finder/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="생활·금융 계산기 모음" />
+<meta property="og:title" content="전국 주차장 검색 — 요금·운영시간·구획수" />
+<meta property="og:description" content="전국 19,699곳 공영·민영 주차장을 지역과 이름으로 찾아 주차구획수, 운영시간, 기본요금·일권·월정기권, 전화번호와 지도 길찾기까지 보여 줍니다." />
+<meta property="og:url" content="https://idzzbi.github.io/parking-finder/" />
+<meta property="og:image" content="https://idzzbi.github.io/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="생활·금융 계산기 모음 — 설치·회원가입 없이 바로 쓰는 무료 도구 10종" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="전국 주차장 검색 — 요금·운영시간·구획수" />
+<meta name="twitter:description" content="전국 19,699곳 공영·민영 주차장을 지역과 이름으로 찾아 주차구획수, 운영시간, 기본요금·일권·월정기권, 전화번호와 지도 길찾기까지 보여 줍니다." />
+<meta name="twitter:image" content="https://idzzbi.github.io/og-cover.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전국 주차장 검색",
+  "url": "https://idzzbi.github.io/parking-finder/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "전국주차장정보표준데이터 19,699곳을 지역·이름으로 검색하고 주차구획수, 운영시간, 요금(기본·추가·1일권·월정기권), 전화번호, 지도 길찾기를 확인합니다.",
+  "featureList": [
+    "시·도와 시·군·구별 주차장 검색",
+    "주차장 이름·주소 키워드 검색",
+    "무료·유료, 공영·민영, 장애인 전용구역 필터",
+    "기본요금·추가요금·1일권·월정기권 표시",
+    "카카오맵·네이버지도 길찾기 연결"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "전국 주차장 검색용 가공 데이터",
+  "description": "전국주차장정보표준데이터(공공데이터포털 15012896) 19,699건을 시·도별 검색 파일로 가공해 사이트에 포함했습니다. 지방자치단체가 제공하고 국토교통부가 소관합니다.",
+  "url": "https://idzzbi.github.io/parking-finder/",
+  "isAccessibleForFree": true,
+  "creator": { "@type": "Organization", "name": "idzzbi.github.io" },
+  "license": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+  "temporalCoverage": "2026"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "주차요금은 실제로 받는 금액인가요?", "acceptedAnswer": { "@type": "Answer", "text": "지방자치단체가 공개한 표준데이터의 요금표입니다. 조례 개정이나 현장 운영 방식(무료 개방, 행사 요금)에 따라 실제 청구액이 다를 수 있어, 방문 전에 관리기관 전화번호로 확인하시는 편이 안전합니다." } },
+    { "@type": "Question", "name": "무료 주차장만 모아 볼 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "요금 필터에서 무료를 고르면 요금정보가 '무료'인 주차장만 남습니다. 다만 데이터에 0원과 공란을 구분해 적지 않은 곳이 있어, 기본요금이 0원으로 적힌 곳은 상세 화면에서 한 번 더 확인하세요." } },
+    { "@type": "Question", "name": "주차장 이름을 몰라도 찾을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 시·도와 시·군·구만 고른 뒤 주차구획수 많은 순으로 정렬하면 그 지역의 큰 주차장부터 볼 수 있고, 주소 일부(예: 선릉로, 동패동)를 넣어도 검색됩니다." } },
+    { "@type": "Question", "name": "내 위치에서 가까운 주차장은 어떻게 보나요?", "acceptedAnswer": { "@type": "Answer", "text": "'내 위치로 거리 계산'을 누르고 브라우저 위치 권한을 허용하면, 불러온 지역의 주차장에 직선거리를 붙여 가까운 순으로 정렬합니다. 위치 정보는 기기 안에서만 계산되고 서버로 보내지 않습니다." } },
+    { "@type": "Question", "name": "거주자우선주차구역은 왜 안 나오나요?", "acceptedAnswer": { "@type": "Answer", "text": "원본 표준데이터가 거주자우선주차구역을 포함하지 않습니다. 그래서 이 페이지에도 나오지 않으며, 거주자 구역은 각 지방자치단체 주차 홈페이지에서 확인해야 합니다." } },
+    { "@type": "Question", "name": "데이터는 얼마나 최신인가요?", "acceptedAnswer": { "@type": "Answer", "text": "전국주차장정보표준데이터는 지방자치단체가 등록한 자료를 공공데이터포털이 취합해 반기마다 갱신합니다. 이 사이트에 담긴 자료의 지자체별 기준일은 2026년 10~11월이며, 폐쇄되거나 새로 생긴 주차장은 아직 반영되지 않았을 수 있습니다." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#0e1726; --ink-2:#33415c; --muted:#66758c;
+    --line:#e4eaf3; --brand:#2563eb; --brand-dark:#1b4fd8; --brand-soft:#eaf1ff;
+    --good:#0e9f6e; --good-soft:#e6f7f1; --warn:#b45309; --warn-soft:#fef3c7;
+    --radius:18px; --shadow:0 1px 2px rgba(16,32,64,.04), 0 10px 30px rgba(16,32,64,.06);
+  }
+  *{box-sizing:border-box}
+  p,li{text-wrap:pretty}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:20}
+  .skip:focus{left:0}
+
+  /* ── 상단 내비게이션 ── */
+  .topbar{
+    position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .tb-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+    background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:14px;
+    border:1px solid #d6e4ff;
+  }
+  .back-btn:hover{background:#dfeaff;text-decoration:none}
+  .back-btn svg{flex:0 0 auto}
+  .tb-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+  .tb-inner .back-btn{flex:0 0 auto;white-space:nowrap}
+  .tb-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  /* ── 히어로 ── */
+  .hero{
+    background:
+      radial-gradient(1100px 300px at 88% -70%, rgba(255,255,255,.22), transparent 62%),
+      radial-gradient(600px 220px at 8% 120%, rgba(255,255,255,.12), transparent 70%),
+      linear-gradient(135deg,#1b4fd8 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff;padding:32px 0 28px;
+  }
+  .eyebrow{
+    margin:0 0 12px;font-size:12.5px;font-weight:600;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    display:inline-block;padding:4px 11px;border-radius:999px;
+  }
+  .hero h1{margin:0 0 10px;font-size:clamp(22px,4.6vw,32px);line-height:1.3;letter-spacing:-.025em;font-weight:800}
+  .hero .lede{margin:0;color:#dbe6ff;font-size:14.5px;max-width:760px;text-wrap:balance}
+  .hero .lede strong{color:#fff;font-weight:700}
+
+  main{padding:26px 0 8px}
+  section{margin:0 0 26px}
+
+  /* ── 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin:0 0 16px;
+  }
+  .card h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .card .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+
+  /* ── 입력 ── */
+  .fields{display:grid;gap:14px}
+  @media(min-width:680px){ .fields{grid-template-columns:1fr 1fr} .fields .wide{grid-column:1 / -1} }
+  .field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin:0 0 6px}
+  .field .help{display:block;margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  .input-wrap input,.input-wrap select{
+    width:100%;appearance:none;border:1px solid #d7e0ee;background:#fff;border-radius:11px;
+    padding:12px 13px;font:inherit;font-size:15.5px;color:var(--ink);font-weight:600;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .input-wrap input:focus,.input-wrap select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .input-wrap select{
+    padding-right:38px;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;
+    background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  }
+  .seg{display:flex;gap:6px;background:#e9eef7;padding:5px;border-radius:13px;overflow:auto}
+  .seg button{
+    flex:1 1 0;min-width:72px;appearance:none;border:0;background:transparent;color:var(--ink-2);
+    font:inherit;font-weight:700;font-size:13.5px;padding:10px 8px;border-radius:9px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(16,32,64,.12)}
+  .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .toggles{display:flex;flex-wrap:wrap;gap:8px}
+  .toggles label{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:11px;
+    border:1px solid #d7e0ee;background:#fff;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;
+  }
+  .toggles input{accent-color:var(--brand);width:15px;height:15px;margin:0}
+  .toggles label:has(input:checked){border-color:#b9d0ff;background:var(--brand-soft);color:var(--brand-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;
+    font:inherit;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:11px;cursor:pointer;
+  }
+  .btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  .btn.ghost{background:#fff;color:var(--brand-dark);border-color:#cfe0ff}
+  .btn.ghost:hover{background:var(--brand-soft)}
+  .btn.wide{width:100%}
+  .btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* ── 결과 요약 ── */
+  .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 12px}
+  .sum .n{font-size:15px;font-weight:800;color:var(--brand-dark)}
+  .sum .n b{font-variant-numeric:tabular-nums;font-size:18px}
+  .sum .note{font-size:12.5px;color:var(--muted)}
+
+  /* ── 지역 바로가기 ── */
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+  .quick button{
+    appearance:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .quick button:hover{border-color:#b9d0ff;color:var(--brand-dark)}
+  .quick button b{font-weight:800;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .quick button[aria-pressed="true"]{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
+
+  /* ── 주차장 행 ── */
+  .plist{display:grid;gap:10px}
+  .prow{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .prow > button{
+    display:block;width:100%;text-align:left;appearance:none;border:0;background:transparent;
+    font:inherit;color:inherit;cursor:pointer;padding:14px 16px;
+  }
+  .prow > button:hover{background:#f8fbff}
+  .prow > button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .p-top{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .p-name{margin:0;font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.4}
+  .p-addr{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .p-spec{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    background:#f1f5fb;border:1px solid #e6edf7;color:var(--ink-2);border-radius:999px;padding:2px 9px;white-space:nowrap;
+  }
+  .pill.free{background:var(--good-soft);border-color:#bfeedd;color:#0b6b4b}
+  .pill.paid{background:#fff4e5;border-color:#ffe0b2;color:#8a4b09}
+  .pill.pub{background:#e8f1ff;border-color:#cfe0ff;color:#1b4fd8}
+  .pill.dis{background:#f3ecff;border-color:#e0d3fb;color:#5b3fa8}
+  .chev{flex:0 0 auto;color:#a9b6c8;transition:transform .2s;margin-top:2px}
+  .prow[data-open="1"] .chev{transform:rotate(180deg)}
+
+  .pbody{border-top:1px dashed var(--line);padding:16px;background:linear-gradient(180deg,#f9fbff,#fff)}
+  .pbody h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+  .spectbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .spectbl th,.spectbl td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .spectbl th{width:34%;font-weight:600;color:var(--muted);font-size:12.5px}
+  .spectbl td{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.6}
+  .spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:0}
+  .maplinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .maplinks a{
+    display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;
+    font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink-2);text-decoration:none;
+  }
+  .maplinks a.k{background:#fee500;border-color:#f2d900;color:#3c1e1e}
+  .maplinks a.n{background:#03c75a;border-color:#02b350;color:#fff}
+  .maplinks a:hover{filter:brightness(.97);text-decoration:none}
+  .pnote{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* ── 안내 ── */
+  .basis{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .basis h2{margin:0 0 6px;font-size:17px;letter-spacing:-.02em}
+  .basis h3{margin:18px 0 6px;font-size:14px;color:var(--ink);letter-spacing:-.01em}
+  .basis p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+  .basis ul{margin:6px 0 8px;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+  .basis li{margin:0 0 4px}
+  .basis .stamp{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:8px;padding:3px 9px}
+  .basis code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f5fb;border:1px solid #e6edf7;border-radius:6px;padding:1px 5px}
+
+  .more{margin:0 0 8px}
+  .more h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;
+  }
+  .chips a:hover{border-color:#b9d0ff;color:var(--brand-dark);text-decoration:none}
+  .chips a.cur{background:var(--brand-soft);border-color:#cfe0ff;color:var(--brand-dark)}
+
+  /* ── 푸터 ── */
+  footer{padding:4px 0 44px}
+  .disclaimer{
+    font-size:12.5px;color:var(--muted);line-height:1.75;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;
+  }
+  .disclaimer strong{color:var(--ink-2)}
+  .back-wide{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 18px;margin:0 0 12px;border-radius:13px;background:var(--brand);color:#fff;
+    font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,99,235,.25);
+  }
+  .back-wide:hover{background:var(--brand-dark);text-decoration:none}
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 12px;font-size:12.5px}
+  .foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .foot-nav a:hover{color:var(--brand);border-bottom-color:currentColor;text-decoration:none}
+  .foot-copy{margin:12px 0 0;font-size:12px;color:#8a99ad;text-align:center}
+  .loading{padding:26px 16px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .empty{padding:26px 16px;text-align:center;font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+  .empty b{color:var(--ink-2)}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0d131d;--card:#131b27;--ink:#eef3fa;--ink-2:#c2cee0;--muted:#94a3b8;--line:#233044;--brand-soft:#17233a;--good-soft:#10281f;--warn-soft:#3a2c12}
+    body{background:var(--bg);color:var(--ink)}
+    .topbar{background:rgba(13,19,29,.92);border-color:var(--line)}
+    .back-btn{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .back-btn:hover{background:#1d2c49}
+    .hero{background:linear-gradient(135deg,#102a63 0%,#1b4fd8 60%,#2563eb 100%)}
+    .card,.basis,.disclaimer,.prow{background:var(--card);border-color:var(--line)}
+    .prow > button:hover{background:#17233a}
+    .pbody{background:linear-gradient(180deg,#152033,#131b27)}
+    .input-wrap input,.input-wrap select{background:#0f1725;border-color:#2a3a52;color:var(--ink)}
+    .seg{background:#1a2434}
+    .seg button[aria-pressed="true"]{background:#24354f;color:#dbe7ff}
+    .toggles label{background:var(--card);border-color:var(--line)}
+    .toggles label:has(input:checked){background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .pill{background:#1a2434;border-color:#26344a;color:var(--ink-2)}
+    .pill.free{background:#10281f;border-color:#1c4a3a;color:#7ee2b8}
+    .pill.paid{background:#33240f;border-color:#5a3f16;color:#f6c780}
+    .pill.pub{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .pill.dis{background:#241d33;border-color:#3d3054;color:#c9b6f0}
+    .chips a,.quick button{background:var(--card);border-color:var(--line)}
+    .quick button[aria-pressed="true"]{background:#17233a;border-color:#24406b;color:#bfd4ff}
+    .btn.ghost{background:var(--card);border-color:#24406b;color:#bfd4ff}
+    .maplinks a{background:var(--card);border-color:var(--line)}
+    .basis code{background:#1a2434;border-color:#26344a}
+  }
+  /* ── 제휴 추천 카드 (쿠팡 파트너스) ── */
+  .promo{margin:0 0 16px;padding:20px;border:1px solid #cfe0ff;border-radius:var(--radius);box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#f7faff,#fff)}
+  .promo h2{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+  .promo .hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .promo .p-kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  .promo-grid{display:grid;gap:12px;margin-top:4px}
+  @media(min-width:700px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
+  .promo-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+  .promo-item .p-tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .promo-item h3{margin:0 0 6px;font-size:15px;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+  .promo-item .p-desc{margin:0 0 14px;font-size:13px;color:var(--ink-2);flex:1 1 auto;line-height:1.65;word-break:keep-all}
+  .promo-item .p-price{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .promo-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:13.5px;font-weight:700;
+    padding:11px 12px;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;transition:background .15s,border-color .15s}
+  .promo-btn:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;text-decoration:none}
+  .promo-btn:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
+  .promo-ad{margin:0 0 14px;padding:10px 13px;border:1px solid #cfe0ff;border-radius:10px;background:#f2f7ff;
+    font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .promo-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .promo{background:var(--card);border-color:#24406b}
+    .promo-item{background:var(--card);border-color:var(--line)}
+    .promo-ad{background:#17233a;border-color:#24406b;color:var(--ink-2)}
+    .promo .p-kicker{background:#17233a;color:#bfd4ff}
+  }
+
+  /* ── 자주 묻는 질문 (FAQ) ── */
+  .faq{margin:0 0 26px}
+  .faq > h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+  .faq .faq-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:16px 18px;word-break:keep-all}
+  .faq-item h3{display:flex;gap:8px;margin:0 0 6px;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .faq-item .faq-q{flex:0 0 auto;font-weight:800;color:var(--brand-dark)}
+  .faq-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+</style>
+</head>
+<body>
+<a class="skip" href="#search">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="wrap tb-inner">
+    <a class="back-btn" href="https://idzzbi.github.io/"><span aria-hidden="true">←</span> 도구 전체보기</a>
+    <span class="tb-title">전국 주차장 검색</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">공공데이터 · 전국 19,699곳</p>
+    <h1>갈 곳 정했으면, 주차부터 확인</h1>
+    <p class="lede">전국 공영·민영 주차장을 지역과 이름으로 찾아 <strong>주차구획수, 운영시간, 기본요금·1일권·월정기권</strong>을 확인하고, <strong>카카오맵·네이버지도 길찾기</strong>로 바로 이동합니다. 무료·유료, 공영·민영, 장애인 전용구역으로 걸러 볼 수 있습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="search" aria-labelledby="search-h">
+    <h2 id="search-h">주차장 찾기</h2>
+    <p class="hint">지역을 고르거나 주차장 이름·주소 일부를 넣어 보세요. 예: <code>선릉로</code>, <code>동패동</code>, <code>역 공영</code></p>
+    <div class="fields">
+      <div class="field wide">
+        <label for="q">주차장 이름·주소 검색</label>
+        <div class="input-wrap">
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="주차장 이름 또는 주소 일부" style="padding-right:13px" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="sido">시·도</label>
+        <div class="input-wrap"><select id="sido"><option value="">전국 (모든 지역)</option></select></div>
+      </div>
+      <div class="field">
+        <label for="sigungu">시·군·구</label>
+        <div class="input-wrap"><select id="sigungu"><option value="">전체</option></select></div>
+      </div>
+      <div class="field">
+        <label>주차요금</label>
+        <div class="seg" id="seg-fee" role="group" aria-label="주차요금 필터">
+          <button type="button" data-v="" aria-pressed="true">전체</button>
+          <button type="button" data-v="무료" aria-pressed="false">무료</button>
+          <button type="button" data-v="유료" aria-pressed="false">유료</button>
+          <button type="button" data-v="혼합" aria-pressed="false">혼합</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>운영 주체</label>
+        <div class="seg" id="seg-se" role="group" aria-label="운영 주체 필터">
+          <button type="button" data-v="" aria-pressed="true">전체</button>
+          <button type="button" data-v="공영" aria-pressed="false">공영</button>
+          <button type="button" data-v="민영" aria-pressed="false">민영</button>
+        </div>
+      </div>
+      <div class="field wide">
+        <label>조건</label>
+        <div class="toggles">
+          <label><input type="checkbox" id="f-dis"> 장애인 전용구역 있는 곳</label>
+          <label><input type="checkbox" id="f-hol"> 공휴일에도 운영</label>
+          <label><input type="checkbox" id="f-ons"> 노상 주차장만</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sort">정렬</label>
+        <div class="input-wrap"><select id="sort">
+          <option value="cap">주차구획수 많은 순</option>
+          <option value="name">이름순</option>
+          <option value="dist">내 위치에서 가까운 순</option>
+          <option value="fee">요금 낮은 순</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label>내 위치</label>
+        <button type="button" class="btn ghost wide" id="geo">내 위치로 거리 계산</button>
+        <span class="help" id="geo-help">위치 권한을 허용하면 불러온 지역의 주차장에 직선거리를 붙입니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="result-h">
+    <div class="sum">
+      <p class="n" id="result-h">검색 결과 <b id="cnt">–</b>곳</p>
+      <p class="note" id="sum-note"></p>
+    </div>
+    <div id="quick" class="quick" hidden></div>
+    <div id="list" class="plist"><p class="loading">지역 목록을 불러오는 중입니다…</p></div>
+    <div id="more-wrap" style="margin-top:14px" hidden>
+      <button type="button" class="btn ghost wide" id="more">결과 더 보기</button>
+    </div>
+  </section>
+
+  <section class="basis" aria-labelledby="basis-h">
+    <h2 id="basis-h">데이터 출처와 읽는 법</h2>
+    <span class="stamp">지자체 기준일 2026-10-22 ~ 2026-11-20 · 전국 19,699곳</span>
+    <p>공공데이터포털의 <strong>전국주차장정보표준데이터</strong>(15012896)를 시·도별로 나눠 사이트에 담아 두었습니다. 지방자치단체가 표준 규격으로 공개한 자료를 공공데이터포털이 전국 단위로 취합한 것이고, 소관은 국토교통부입니다. 접속하면 API 키 없이 바로 검색됩니다.</p>
+    <ul>
+      <li><strong>주차구획수</strong> — 주차장에 등록된 주차면 수입니다. 실제 사용 가능한 면과 다를 수 있습니다.</li>
+      <li><strong>요금</strong> — 기본요금(기본 시간·금액), 추가 단위, 1일 주차권, 월 정기권 순으로 표시합니다. 비어 있는 항목은 제공기관이 적지 않은 것입니다.</li>
+      <li><strong>운영시간</strong> — 평일·토요일·공휴일 시작~종료 시각입니다. <code>00:00-23:59</code>는 사실상 24시간 운영이라는 뜻으로 적힌 곳이 많습니다.</li>
+      <li><strong>거주자우선주차구역은 포함되지 않습니다.</strong> 원본 표준데이터의 대상이 아닙니다.</li>
+    </ul>
+    <h3>요금·운영시간이 실제와 다를 때</h3>
+    <p>조례 개정, 무료 개방 행사, 공사로 인한 일부 폐쇄는 표준데이터 갱신 주기(반기)보다 빠르게 일어납니다. 상세 화면의 <strong>관리기관 전화번호</strong>로 확인하거나, 카카오맵·네이버지도에서 최신 정보를 함께 보세요.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="faq-sub">주차장 검색과 요금 표시에서 자주 나오는 질문입니다.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>주차요금은 실제로 받는 금액인가요?</h3>
+        <p>지방자치단체가 공개한 표준데이터의 요금표입니다. 조례 개정이나 현장 운영 방식(무료 개방, 행사 요금)에 따라 실제 청구액이 다를 수 있어, 방문 전에 관리기관 전화번호로 확인하시는 편이 안전합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>무료 주차장만 모아 볼 수 있나요?</h3>
+        <p>요금 필터에서 무료를 고르면 요금정보가 '무료'인 주차장만 남습니다. 다만 데이터에 0원과 공란을 구분해 적지 않은 곳이 있어, 기본요금이 0원으로 적힌 곳은 상세 화면에서 한 번 더 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>주차장 이름을 몰라도 찾을 수 있나요?</h3>
+        <p>됩니다. 시·도와 시·군·구만 고른 뒤 주차구획수 많은 순으로 정렬하면 그 지역의 큰 주차장부터 볼 수 있고, 주소 일부(예: 선릉로, 동패동)를 넣어도 검색됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>내 위치에서 가까운 주차장은 어떻게 보나요?</h3>
+        <p>'내 위치로 거리 계산'을 누르고 브라우저 위치 권한을 허용하면, 불러온 지역의 주차장에 직선거리를 붙여 가까운 순으로 정렬합니다. 위치 정보는 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>거주자우선주차구역은 왜 안 나오나요?</h3>
+        <p>원본 표준데이터가 거주자우선주차구역을 포함하지 않습니다. 그래서 이 페이지에도 나오지 않으며, 거주자 구역은 각 지방자치단체 주차 홈페이지에서 확인해야 합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span class="faq-q" aria-hidden="true">Q</span>데이터는 얼마나 최신인가요?</h3>
+        <p>전국주차장정보표준데이터는 지방자치단체가 등록한 자료를 공공데이터포털이 취합해 반기마다 갱신합니다. 이 사이트에 담긴 자료의 지자체별 기준일은 2026년 10~11월이며, 폐쇄되거나 새로 생긴 주차장은 아직 반영되지 않았을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 제휴·추천 (쿠팡 파트너스) ===== -->
+  <section class="card promo" id="promo" aria-labelledby="promo-h">
+    <p class="p-kicker">차 안 준비물</p>
+    <h2 id="promo-h">낯선 주차장에서 쓸 만한 두 가지</h2>
+    <p class="hint">기계식 주차장, 좁은 지하 주차장처럼 처음 가는 곳에서는 차 안에 두는 물건이 도움이 됩니다. 주차 자리 찾아다닐 때 함께 쓰는 준비물입니다.</p>
+
+    <p class="promo-ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="promo-grid">
+      <div class="promo-item">
+        <p class="p-tag">차량용품 · 쿠팡</p>
+        <h3>신지모루 오그랩엑스 15W 차량용 무선충전 거치대</h3>
+        <p class="p-desc">송풍구에 고정하는 고속 무선충전 거치대. 주차장·길찾기를 보며 이동할 때 케이블 없이 충전합니다<br>신지모루<br><span class="p-price">26,900원</span></p>
+        <a class="promo-btn" href="https://link.coupang.com/a/jdR3nGVbGu" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+      </div>
+
+      <div class="promo-item">
+        <p class="p-tag">차량용품 · 쿠팡</p>
+        <h3>불스원샷 시그니처 연료첨가제 500ml (가솔린/휘발유, 3개)</h3>
+        <p class="p-desc">주행거리·연비 관리에 쓰는 대표 연료첨가제, 500ml 3개 묶음<br>불스원<br><span class="p-price">40,830원</span></p>
+        <a class="promo-btn" href="https://link.coupang.com/a/jdR2bxVr9E" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기 (새 창)">쿠팡에서 보기</a>
+      </div>
+    </div>
+
+    <p class="promo-disclosure">상품 가격은 2026년 12월 5일 기준 쿠팡 표시 가격이며, 판매처 사정에 따라 달라질 수 있습니다. 링크를 통한 구매 시 이 사이트가 일정 수수료를 받을 수 있고, 위 검색 결과와는 무관합니다.</p>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">다른 도구도 함께</h2>
+    <div class="chips">
+      <a href="https://idzzbi.github.io/year-end-tax-calc/">연말정산 카드 공제</a>
+      <a href="https://idzzbi.github.io/salary-calc/">연봉 실수령액</a>
+      <a href="https://idzzbi.github.io/loan-calc/">대출 이자·중도상환</a>
+      <a href="https://idzzbi.github.io/car-info/">자동차 정보·리콜</a>
+      <a href="https://idzzbi.github.io/parking-finder/" class="cur" aria-current="page">주차장 찾기</a>
+      <a href="https://idzzbi.github.io/electric-bill-calc/">전기요금</a>
+      <a href="https://idzzbi.github.io/severance-calc/">퇴직금·실업급여</a>
+      <a href="https://idzzbi.github.io/stock-dashboard/">증권 대시보드</a>
+      <a href="https://idzzbi.github.io/resale-calc/">중고거래 순수익</a>
+      <a href="https://idzzbi.github.io/chart-quiz/">차트 예측 퀴즈</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="back-wide" href="https://idzzbi.github.io/"><span aria-hidden="true">←</span> 도구 전체보기</a>
+  <div class="disclaimer">
+    <strong>참고 안내</strong> — 이 페이지의 주차장 정보는 지방자치단체가 공개한 전국주차장정보표준데이터를 그대로 옮겨 온 참고 자료입니다.
+    요금·운영시간·주차면 수는 조례 개정과 현장 사정에 따라 실제와 다를 수 있으니, 방문 전 관리기관에 확인하세요.
+    수집한 주차장 정보 외에 위치를 쓰려면 브라우저 권한 동의가 필요하고, 위치는 기기 안에서만 계산됩니다.
+    이 페이지는 운영을 위해 구글 애드센스 광고를 게재합니다.
+  </div>
+  <nav class="foot-nav" aria-label="사이트 안내">
+    <a href="https://idzzbi.github.io/about.html">사이트 소개</a>
+    <a href="https://idzzbi.github.io/privacy.html">개인정보처리방침</a>
+    <a href="https://idzzbi.github.io/contact.html">문의</a>
+  </nav>
+  <p class="foot-copy">© 2026 생활·금융 계산기 모음 — 주차장 정보는 참고용입니다.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var INDEX_URL = '../data/parking/index.json';
+  var FILE_URL = '../data/parking/';
+  var PAGE = 40;
+
+  var state = {
+    index: null,
+    cache: {},        // code -> rows
+    loaded: {},       // code -> true
+    rows: [],         // currently scoped rows
+    scope: '',        // '' = none loaded yet, 'all', or code
+    filtered: [],
+    shown: PAGE,
+    open: -1,
+    fee: '',
+    se: '',
+    pos: null,
+    loading: false
+  };
+
+  var el = {
+    q: document.getElementById('q'),
+    sido: document.getElementById('sido'),
+    sigungu: document.getElementById('sigungu'),
+    segFee: document.getElementById('seg-fee'),
+    segSe: document.getElementById('seg-se'),
+    fDis: document.getElementById('f-dis'),
+    fHol: document.getElementById('f-hol'),
+    fOns: document.getElementById('f-ons'),
+    sort: document.getElementById('sort'),
+    geo: document.getElementById('geo'),
+    geoHelp: document.getElementById('geo-help'),
+    list: document.getElementById('list'),
+    cnt: document.getElementById('cnt'),
+    note: document.getElementById('sum-note'),
+    quick: document.getElementById('quick'),
+    moreWrap: document.getElementById('more-wrap'),
+    more: document.getElementById('more')
+  };
+
+  function fmt(n) { return (n == null || n === '') ? '–' : Number(n).toLocaleString('ko-KR'); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function sidoLabel(code) {
+    var r = (state.index.regions || []).filter(function (x) { return x.code === code; })[0];
+    return r ? r.label : '';
+  }
+
+  function hoursText(span) {
+    if (!span) return '';
+    var p = span.split('-');
+    if (p.length === 2) {
+      if (p[0] === p[1]) return p[0] === '00:00' ? '24시간' : p[0];
+      if (p[0] === '00:00' && p[1] === '23:59') return '24시간';
+      return p[0] + ' ~ ' + p[1];
+    }
+    return span;
+  }
+
+  function feeText(r) {
+    if (r[8] === '무료') return '무료';
+    var out = [];
+    if (r[9] != null && r[10] != null) out.push('기본 ' + r[9] + '분 ' + fmt(r[10]) + '원');
+    else if (r[10] != null) out.push('기본 ' + fmt(r[10]) + '원');
+    if (r[11] != null && r[12] != null) out.push('추가 ' + r[11] + '분 ' + fmt(r[12]) + '원');
+    if (r[13] != null) out.push('1일권 ' + fmt(r[13]) + '원');
+    if (r[14] != null) out.push('월정기 ' + fmt(r[14]) + '원');
+    return out.length ? out.join(' · ') : (r[8] || '요금 정보 없음');
+  }
+
+  function feeShort(r) {
+    if (r[8] === '무료') return '무료';
+    if (r[10] != null && r[9] != null) return '기본 ' + r[9] + '분 ' + fmt(r[10]) + '원';
+    if (r[10] != null) return '기본 ' + fmt(r[10]) + '원';
+    return r[8] || '요금 정보 없음';
+  }
+
+  function feeClass(r) { return r[8] === '무료' ? 'free' : 'paid'; }
+
+  function dist(r) {
+    if (!state.pos || r[5] == null || r[6] == null) return null;
+    var R = 6371;
+    var dLat = (r[5] - state.pos.lat) * Math.PI / 180;
+    var dLon = (r[6] - state.pos.lng) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(state.pos.lat * Math.PI / 180) * Math.cos(r[5] * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function mapLinks(r) {
+    var where = encodeURIComponent((r[0] || '') + ' ' + (r[4] || ''));
+    return '<div class="maplinks">' +
+      '<a class="k" href="https://map.kakao.com/?q=' + where + '" target="_blank" rel="noopener noreferrer">카카오맵에서 보기</a>' +
+      '<a class="n" href="https://map.naver.com/p/search/' + where + '" target="_blank" rel="noopener noreferrer">네이버지도에서 보기</a>' +
+      (r[5] != null && r[6] != null ? '<a href="https://www.google.com/maps/dir/?api=1&destination=' + r[5] + ',' + r[6] + '" target="_blank" rel="noopener noreferrer">구글 길찾기</a>' : '') +
+      '</div>';
+  }
+
+  function detailHtml(idx) {
+    var r = state.rows[idx];
+    if (!r) return '';
+    var d = dist(r);
+    var rows = '';
+    rows += '<tr><th>주소</th><td>' + esc(r[4] || '–') + '</td></tr>';
+    rows += '<tr><th>주차구획수</th><td>' + fmt(r[7]) + '면' + (r[21] === 'Y' ? ' · 장애인 전용구역 있음' : '') + '</td></tr>';
+    rows += '<tr><th>요금</th><td>' + esc(feeText(r)) + '</td></tr>';
+    rows += '<tr><th>평일 운영</th><td>' + esc(hoursText(r[16]) || '–') + '</td></tr>';
+    if (r[17]) rows += '<tr><th>토요일 운영</th><td>' + esc(hoursText(r[17])) + '</td></tr>';
+    if (r[18]) rows += '<tr><th>공휴일 운영</th><td>' + esc(hoursText(r[18])) + '</td></tr>';
+    if (r[15]) rows += '<tr><th>운영 요일</th><td>' + esc(r[15]) + '</td></tr>';
+    if (r[23]) rows += '<tr><th>결제 방법</th><td>' + esc(r[23]) + '</td></tr>';
+    rows += '<tr><th>관리기관</th><td>' + esc(r[20] || '–') + '</td></tr>';
+    if (r[19]) rows += '<tr><th>전화</th><td><a href="tel:' + esc(r[19].replace(/[^0-9+]/g, '')) + '">' + esc(r[19]) + '</a></td></tr>';
+    if (d != null) rows += '<tr><th>내 위치에서</th><td>직선 ' + (d < 1 ? Math.round(d * 1000) + 'm' : d.toFixed(1) + 'km') + '</td></tr>';
+    if (r[22]) rows += '<tr><th>특기사항</th><td>' + esc(r[22]) + '</td></tr>';
+    rows += '<tr><th>데이터 기준일</th><td>' + esc(r[24] || '–') + '</td></tr>';
+
+    return '<div class="pbody">' +
+      '<h4>상세 정보</h4>' +
+      '<table class="spectbl"><tbody>' + rows + '</tbody></table>' +
+      mapLinks(r) +
+      '<p class="pnote">표준데이터 기준 정보입니다. 폐쇄·요금 변경은 관리기관에 확인하세요.</p>' +
+      '</div>';
+  }
+
+  function render() {
+    var f = state.filtered;
+    el.cnt.textContent = fmt(f.length);
+
+    if (!state.scope) {
+      el.note.textContent = '';
+      el.list.innerHTML = '<p class="empty"><b>지역을 고르거나 주차장 이름을 검색해 보세요.</b><br>전국 데이터는 5MB 정도라, 지역을 먼저 고르면 그 지역만 빠르게 불러옵니다.</p>';
+      el.moreWrap.hidden = true;
+      return;
+    }
+    if (state.loading) return;
+
+    el.note.textContent = f.length
+      ? (state.scope === 'all' ? '전국 ' : sidoLabel(state.scope) + ' ') + '에서 찾은 결과입니다. 주차장을 누르면 요금·운영시간·지도 링크가 열립니다'
+      : '조건을 바꾸거나 검색어를 짧게 넣어 보세요';
+
+    if (!f.length) {
+      el.list.innerHTML = '<p class="empty">조건에 맞는 주차장이 없습니다. 지역을 넓히거나 필터를 <b>전체</b>로 바꿔 보세요.</p>';
+      el.moreWrap.hidden = true;
+      return;
+    }
+
+    var html = '';
+    var max = Math.min(state.shown, f.length);
+    for (var k = 0; k < max; k++) {
+      var idx = f[k];
+      var r = state.rows[idx];
+      var isOpen = state.open === idx;
+      var d = dist(r);
+      html += '<article class="prow" data-open="' + (isOpen ? '1' : '0') + '">' +
+        '<button type="button" data-i="' + idx + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(r[0]) + ' 상세 보기">' +
+          '<div class="p-top"><div>' +
+            '<p class="p-name">' + esc(r[0] || '이름 없음') + '</p>' +
+            '<p class="p-addr">' + esc(r[4] || '') + '</p>' +
+          '</div>' +
+          '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>' +
+          '<div class="p-spec">' +
+            '<span class="pill ' + (r[2] === '공영' ? 'pub' : '') + '">' + esc(r[2] || '구분 없음') + '</span>' +
+            '<span class="pill">' + esc(r[3] || '유형 없음') + '</span>' +
+            '<span class="pill ' + feeClass(r) + '">' + esc(feeShort(r)) + '</span>' +
+            '<span class="pill">' + fmt(r[7]) + '면</span>' +
+            (r[21] === 'Y' ? '<span class="pill dis">장애인 구역</span>' : '') +
+            (d != null ? '<span class="pill">' + (d < 1 ? Math.round(d * 1000) + 'm' : d.toFixed(1) + 'km') + '</span>' : '') +
+          '</div>' +
+        '</button>' +
+        (isOpen ? detailHtml(idx) : '') +
+      '</article>';
+    }
+    el.list.innerHTML = html;
+    el.moreWrap.hidden = f.length <= state.shown;
+    el.more.textContent = '결과 더 보기 (' + fmt(Math.min(PAGE, f.length - state.shown)) + '곳)';
+  }
+
+  function apply() {
+    if (state.loading) return;
+    var q = el.q.value.trim().toLowerCase();
+    var sg = el.sigungu.value;
+    var out = [];
+    for (var i = 0; i < state.rows.length; i++) {
+      var r = state.rows[i];
+      if (sg && r[1] !== sg) continue;
+      if (state.fee) {
+        if (state.fee === '유료') { if (!(r[8] === '유료' || r[8] === '유료+무료')) continue; }
+        else if (r[8] !== state.fee) continue;
+      }
+      if (state.se && r[2] !== state.se) continue;
+      if (el.fDis.checked && r[21] !== 'Y') continue;
+      if (el.fHol.checked) {
+        var hol = (r[15] || '').indexOf('공휴일') >= 0 || (r[18] && hoursText(r[18]) !== '');
+        if (!hol) continue;
+      }
+      if (el.fOns.checked && r[3] !== '노상') continue;
+      if (q) {
+        var hay = (r[0] + ' ' + r[4] + ' ' + r[20]).toLowerCase();
+        if (hay.indexOf(q) < 0) continue;
+      }
+      out.push(i);
+    }
+    var sort = el.sort.value;
+    if (sort === 'name') out.sort(function (a, b) { return (state.rows[a][0] || '').localeCompare(state.rows[b][0] || '', 'ko'); });
+    else if (sort === 'dist') {
+      if (!state.pos) { el.sort.value = 'cap'; sort = 'cap'; }
+      out.sort(function (a, b) {
+        var da = dist(state.rows[a]), db = dist(state.rows[b]);
+        if (da == null && db == null) return 0;
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return da - db;
+      });
+    }
+    else if (sort === 'fee') {
+      out.sort(function (a, b) {
+        var ra = state.rows[a], rb = state.rows[b];
+        var va = ra[8] === '무료' ? 0 : (ra[10] != null ? ra[10] : 900000000);
+        var vb = rb[8] === '무료' ? 0 : (rb[10] != null ? rb[10] : 900000000);
+        return va - vb;
+      });
+    }
+    else out.sort(function (a, b) { return (state.rows[b][7] || 0) - (state.rows[a][7] || 0); });
+
+    state.filtered = out;
+    state.shown = PAGE;
+    state.open = -1;
+    render();
+  }
+
+  function setSigunguOptions(rows) {
+    var seen = {}, list = [];
+    (rows || []).forEach(function (r) { if (r[1] && !seen[r[1]]) { seen[r[1]] = 1; list.push(r[1]); } });
+    list.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    var cur = el.sigungu.value;
+    var html = '<option value="">전체</option>';
+    list.forEach(function (s) { html += '<option value="' + esc(s) + '">' + esc(s) + '</option>'; });
+    el.sigungu.innerHTML = html;
+    if (cur && list.indexOf(cur) >= 0) el.sigungu.value = cur;
+  }
+
+  function fetchRegion(code) {
+    if (state.loaded[code]) return Promise.resolve(state.cache[code]);
+    return fetch(FILE_URL + code + '.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      state.cache[code] = d.rows || [];
+      state.loaded[code] = true;
+      return state.cache[code];
+    });
+  }
+
+  function showLoading(msg) {
+    state.loading = true;
+    el.list.innerHTML = '<p class="loading">' + esc(msg) + '</p>';
+    el.moreWrap.hidden = true;
+  }
+
+  function scopeChanged() {
+    var code = el.sido.value;
+    state.open = -1;
+    if (!code) {
+      if (state.scope === 'all') { state.rows = allRows(); setSigunguOptions(state.rows); apply(); return; }
+      // 전국 선택: 검색어가 있으면 전체를, 없으면 안내
+      if (el.q.value.trim()) { loadAll(); return; }
+      state.scope = '';
+      state.rows = [];
+      setSigunguOptions([]);
+      el.cnt.textContent = '–';
+      render();
+      return;
+    }
+    if (state.scope === code) { state.rows = state.cache[code] || []; setSigunguOptions(state.rows); apply(); return; }
+    showLoading(sidoLabel(code) + ' 주차장을 불러오는 중입니다…');
+    fetchRegion(code).then(function (rows) {
+      state.scope = code;
+      state.rows = rows;
+      setSigunguOptions(rows);
+      state.loading = false;
+      apply();
+    }).catch(function (err) {
+      state.loading = false;
+      el.list.innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.<br><span style="font-size:12px">' + esc(err.message) + '</span></p>';
+    });
+  }
+
+  function allRows() {
+    var out = [];
+    (state.index.regions || []).forEach(function (r) {
+      var rows = state.cache[r.code];
+      if (rows) out = out.concat(rows);
+    });
+    return out;
+  }
+
+  function loadAll() {
+    if (state.scope === 'all') { state.rows = allRows(); setSigunguOptions(state.rows); apply(); return; }
+    var regions = (state.index.regions || []).slice();
+    var done = 0;
+    showLoading('전국 주차장 데이터를 불러오는 중입니다… (0/' + regions.length + ')');
+    var chain = Promise.resolve();
+    regions.forEach(function (r) {
+      chain = chain.then(function () {
+        return fetchRegion(r.code).then(function () {
+          done++;
+          if (done % 3 === 0 || done === regions.length) {
+            var p = el.list.querySelector('.loading');
+            if (p) p.textContent = '전국 주차장 데이터를 불러오는 중입니다… (' + done + '/' + regions.length + ')';
+          }
+        }).catch(function () { });
+      });
+    });
+    chain.then(function () {
+      state.scope = 'all';
+      state.rows = allRows();
+      setSigunguOptions(state.rows);
+      state.loading = false;
+      apply();
+    });
+  }
+
+  function bindSeg(node, key) {
+    node.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-v]');
+      if (!b) return;
+      Array.prototype.forEach.call(node.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      state[key] = b.getAttribute('data-v');
+      apply();
+    });
+  }
+
+  el.list.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-i]');
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-i'));
+    state.open = (state.open === i) ? -1 : i;
+    render();
+  });
+
+  el.more.addEventListener('click', function () { state.shown += PAGE; render(); });
+
+  el.sido.addEventListener('change', scopeChanged);
+  el.sigungu.addEventListener('change', apply);
+  el.sort.addEventListener('change', function () {
+    if (el.sort.value === 'dist' && !state.pos) { requestGeo(); return; }
+    apply();
+  });
+  [el.fDis, el.fHol, el.fOns].forEach(function (x) { x.addEventListener('change', apply); });
+
+  var qTimer = null;
+  el.q.addEventListener('input', function () {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      if (!state.scope && el.q.value.trim()) { loadAll(); return; }
+      apply();
+    }, 250);
+  });
+
+  function requestGeo() {
+    if (!navigator.geolocation) { el.geoHelp.textContent = '이 브라우저에서는 위치 기능을 쓸 수 없습니다.'; return; }
+    el.geoHelp.textContent = '위치를 확인하는 중입니다…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      state.pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      el.geoHelp.textContent = '현재 위치 기준거리로 정렬합니다. 위치는 기기 안에서만 계산됩니다.';
+      el.sort.value = 'dist';
+      apply();
+    }, function () {
+      el.geoHelp.textContent = '위치 권한이 거부되었습니다. 브라우저 설정에서 허용하면 거리순 정렬을 쓸 수 있습니다.';
+    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+  }
+  el.geo.addEventListener('click', requestGeo);
+
+  fetch(INDEX_URL)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      state.index = d;
+      var regions = d.regions || [];
+      regions.sort(function (a, b) { return b.count - a.count; });
+      var so = '<option value="">전국 (모든 지역)</option>';
+      regions.forEach(function (r) { so += '<option value="' + r.code + '">' + esc(r.label) + ' (' + fmt(r.count) + ')</option>'; });
+      el.sido.innerHTML = so;
+
+      var qh = '';
+      regions.slice(0, 8).forEach(function (r) {
+        qh += '<button type="button" data-code="' + r.code + '" aria-pressed="false">' + esc(r.label) + ' <b>' + fmt(r.count) + '</b></button>';
+      });
+      el.quick.innerHTML = qh;
+      el.quick.hidden = false;
+      el.quick.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-code]');
+        if (!b) return;
+        el.sido.value = b.getAttribute('data-code');
+        Array.prototype.forEach.call(el.quick.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        scopeChanged();
+        document.getElementById('result-h').scrollIntoView({ block: 'center' });
+      });
+
+      state.loading = false;
+      render();
+    })
+    .catch(function (err) {
+      state.loading = false;
+      el.list.innerHTML = '<p class="empty">지역 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.<br><span style="font-size:12px">' + esc(err.message) + '</span></p>';
+    });
+
+  state.loading = false;
+  bindSeg(el.segFee, 'fee');
+  bindSeg(el.segSe, 'se');
+})();
+</script>
+</body>
+</html>
