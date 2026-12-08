@@ -454,8 +454,8 @@
       <p class="n" id="result-h">검색 결과 <b id="cnt">–</b>곳</p>
       <p class="note" id="sum-note"></p>
     </div>
-    <div id="quick" class="quick" hidden></div>
     <div id="list" class="plist"><p class="loading">지역 목록을 불러오는 중입니다…</p></div>
+    <div id="quick" class="quick" hidden></div>
     <div id="more-wrap" style="margin-top:14px" hidden>
       <button type="button" class="btn ghost wide" id="more">결과 더 보기</button>
     </div>
@@ -703,15 +703,18 @@
     el.cnt.textContent = fmt(f.length);
 
     if (!state.scope) {
-      el.note.textContent = '';
+      el.cnt.textContent = '–';
+      el.note.textContent = '총 ' + fmt(state.index ? state.index.total : 0) + '곳';
+      el.quick.hidden = !(state.index && state.index.regions && state.index.regions.length);
       el.list.innerHTML = '<p class="empty"><b>지역을 고르거나 주차장 이름을 검색해 보세요.</b><br>전국 데이터는 5MB 정도라, 지역을 먼저 고르면 그 지역만 빠르게 불러옵니다.</p>';
       el.moreWrap.hidden = true;
       return;
     }
     if (state.loading) return;
+    el.quick.hidden = true;
 
     el.note.textContent = f.length
-      ? (state.scope === 'all' ? '전국 ' : sidoLabel(state.scope) + ' ') + '에서 찾은 결과입니다. 주차장을 누르면 요금·운영시간·지도 링크가 열립니다'
+      ? (state.scope === 'all' ? '전국' : sidoLabel(state.scope)) + '에서 찾은 결과입니다. 주차장을 누르면 요금·운영시간·지도 링크가 열립니다'
       : '조건을 바꾸거나 검색어를 짧게 넣어 보세요';
 
     if (!f.length) {
