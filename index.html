@@ -256,14 +256,15 @@
     .tile h3{margin-top:4px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
     .tile p{font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}
     .tile .go{font-size:12.5px}
-    .strip{padding:18px}
   }
 
-  .strip{margin-top:14px;background:var(--accent);color:#fff;border-radius:var(--radius);
-    padding:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  .strip b{font-size:17px;letter-spacing:-.01em}
-  .strip span{color:#cdd8ff;font-size:13.5px}
-  .strip .count{font-weight:800;color:#fff}
+  .privacy-note{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+    justify-content:space-between;color:var(--sub);font-size:13px;line-height:1.6}
+  .privacy-note .msg{display:inline-flex;align-items:center;gap:8px}
+  .privacy-note .msg svg{flex:0 0 auto;color:var(--ink)}
+  .privacy-note b{color:var(--ink);font-weight:750}
+  .privacy-note .count{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink);
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
 
   /* 카드 순서 바꾸기 */
   .tile a{-webkit-user-drag:none;-webkit-touch-callout:none}
@@ -436,10 +437,10 @@
         순서 초기화
       </button>
     </div>
-    <div class="strip">
-      <div><b>입력값은 서버로 전송되지 않습니다</b><br><span>모든 계산은 브라우저 안에서만 이뤄져요.</span></div>
+    <p class="privacy-note">
+      <span class="msg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>입력값은 서버로 전송되지 않습니다.</b> 모든 계산은 브라우저 안에서만 이뤄져요.</span></span>
       <span class="count">도구 11종 · 무료</span>
-    </div>
+    </p>
   </section>
 
   <section id="about" aria-labelledby="about-h">
