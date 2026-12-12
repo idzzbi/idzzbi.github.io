@@ -267,7 +267,7 @@
   .strip .count{font-weight:800;color:#fff}
 
   /* 카드 순서 바꾸기 */
-  .tile a{-webkit-user-drag:none}
+  .tile a{-webkit-user-drag:none;-webkit-touch-callout:none}
   .drag-handle{position:absolute;top:7px;right:7px;width:38px;height:38px;margin:0;padding:0;
     display:grid;place-items:center;color:var(--sub);background:transparent;border:0;border-radius:9px;
     opacity:0;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;
@@ -599,7 +599,7 @@
     ignore.style.visibility = 'hidden';
     var el = document.elementFromPoint(x, y);
     ignore.style.visibility = prev;
-    return el && el.closest ? el.closest('#tools .card') : null;
+    return el && el.closest ? el.closest('#tools .tile') : null;
   }
 
   function startDrag(card, pointerId, pointerType, x, y) {
@@ -710,7 +710,9 @@
     startDrag(p.card, p.pointerId, p.pointerType || 'touch', p.x, p.y);
   }
 
-  var CONTROL_SEL = 'a,button,input,select,textarea,label,summary';
+  /* 링크(제목·열기) 위에서도 끌기를 시작할 수 있다. 단순 클릭/탭은 그대로 이동하고,
+     드래그가 실제로 시작된 뒤의 클릭만 endDrag의 suppressClick으로 막는다. */
+  var CONTROL_SEL = 'button,input,select,textarea,label,summary';
 
   grid.addEventListener('pointerdown', function (e) {
     if (drag) return;
@@ -719,7 +721,7 @@
     var card = target.closest ? target.closest('.tile') : null;
     if (!card) return;
     var onHandle = !!(target.closest && target.closest('.drag-handle'));
-    /* 링크(제목·열기 버튼)와 폼 요소의 탭은 절대 가로채지 않는다 */
+    /* 손잡이 외 버튼·폼 요소의 탭은 가로채지 않는다 */
     if (!onHandle && target.closest && target.closest(CONTROL_SEL)) return;
 
     if (e.pointerType === 'mouse') {
