@@ -235,9 +235,10 @@
   section h2{margin:0 0 6px;font-size:clamp(21px,3.4vw,27px);letter-spacing:-.025em;font-weight:850}
 
   /* 벤토 그리드 */
-  .bento{display:grid;gap:14px;margin-top:36px;grid-auto-flow:dense}
-  @media(min-width:560px){.bento{grid-template-columns:repeat(2,1fr)}
-  @media(min-width:860px){.bento{grid-template-columns:repeat(4,1fr)}
+  .bento{display:grid;gap:10px;margin-top:36px;grid-auto-flow:dense;
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:640px){.bento{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:960px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:22px;display:flex;flex-direction:column;gap:8px;
     transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -249,6 +250,14 @@
   .tile p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.6;flex:1}
   .tile .go{align-self:flex-start;font-size:13px;font-weight:800;color:var(--accent);text-decoration:none}
   .tile .go:hover{text-decoration:underline}
+  @media(max-width:639px){
+    .tile{padding:15px 14px;gap:6px;border-radius:16px;min-width:0}
+    .tile .ic{width:36px;height:36px;border-radius:11px;font-size:17px}
+    .tile h3{margin-top:4px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+    .tile p{font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}
+    .tile .go{font-size:12.5px}
+    .strip{padding:18px}
+  }
 
   .strip{margin-top:14px;background:var(--accent);color:#fff;border-radius:var(--radius);
     padding:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
