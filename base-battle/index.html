@@ -419,7 +419,7 @@
   .vp-title{font-weight:900;font-size:15px}
   .vp-title span{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
   .vp-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-  .vp-box{flex:1 1 220px;max-width:300px;background:var(--panel);border:1px solid var(--line);
+  .vp-box{flex:1 1 220px;max-width:300px;min-width:0;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;padding:10px}
   .vp-btn{min-height:44px;padding:9px 20px;border:none;border-radius:99px;width:100%;
     background:linear-gradient(180deg,#57b6ff,var(--blue2));color:#fff;font-weight:900;font-size:15px}
@@ -429,13 +429,20 @@
   .vp-desc{color:var(--muted);font-size:11.5px;font-weight:700;margin-top:6px}
   .room-code{font-family:"Black Han Sans",sans-serif;font-size:34px;letter-spacing:.18em;
     color:var(--gold);line-height:1.15;margin-bottom:8px}
-  .vp-join{display:flex;gap:6px}
+  .vp-join{display:flex;gap:6px;min-width:0}
+  .vp-join input{width:0}
   .vp-join input{flex:1;min-width:0;min-height:44px;border-radius:99px;border:1px solid var(--line);
     background:#0b1220;color:var(--ink);font:inherit;font-weight:900;font-size:17px;
     text-align:center;letter-spacing:.22em;text-transform:uppercase;padding:6px 8px}
   .vp-join .vp-btn{width:auto;flex:none;padding:9px 22px}
   .vp-status{color:var(--muted);font-size:12px;font-weight:700;line-height:1.5;margin-top:7px;min-height:0}
   .vp-status.err{color:#ff8a8a}.vp-status.ok{color:var(--lime)}
+  .vp-status.notice{color:#ffe08a}
+  /* 초대 링크(?room=)로 들어온 친구에게 친구 대전 패널·참가 버튼을 확실히 안내 */
+  .versus-panel.invited{border-color:#ffc94d!important;box-shadow:0 0 0 1px #ffc94d88,0 0 26px #ffc94d55}
+  .vp-btn.invited{animation:invitePulse .8s ease-in-out infinite alternate}
+  @keyframes invitePulse{from{box-shadow:0 0 0 0 #ffc94d00}to{box-shadow:0 0 0 4px #ffc94d55,0 0 18px #ffc94d99}}
+  .vp-btn.copied{background:linear-gradient(180deg,#a6ee7c,#4fa82e)!important;color:#0b1a05!important}
   .vp-status .pulse{display:inline-block;width:8px;height:8px;border-radius:99px;
     background:var(--gold);margin-right:6px;animation:vpPulse 1s infinite alternate}
   @keyframes vpPulse{from{opacity:.25}to{opacity:1}}
@@ -599,6 +606,9 @@
           <div class="vp-box hidden" id="hostWait">
             <div class="room-code" id="roomCode">------</div>
             <div class="vp-btnrow">
+              <button type="button" class="vp-btn" id="copyLinkBtn">🔗 초대 링크 복사</button>
+            </div>
+            <div class="vp-btnrow" style="margin-top:6px">
               <button type="button" class="vp-btn ghost" id="copyCodeBtn">코드 복사</button>
               <button type="button" class="vp-btn ghost" id="hostCancelBtn">방 닫기</button>
             </div>
@@ -737,6 +747,9 @@
 "use strict";
 /* ================= 설정 ================= */
 var W = 1000, H = 440, GROUND = 372;
+/* 기본 시뮬레이션 속도: 이전 기본(1x) 대비 1.25배. 빠르게(2배속 버튼)는 새 기본의 2배 = 2.5배.
+   혼자 하기·친구 대전 모두 같은 기본 속도를 쓴다. */
+var BASE_SIM_SPEED = 1.25;
 var DIFF = {
   easy:   {label:"쉬움",  enemyHp:1000, enemyMul:0.78, spawn:5.2, wave:7,  turrets:0},
   normal: {label:"보통",  enemyHp:1250, enemyMul:1.0,  spawn:4.2, wave:9,  turrets:1},
@@ -4031,7 +4044,7 @@ function refreshUI(){
   $("enHpBar").style.width = (foe.base.hp / foe.base.max * 100) + "%";
   $("speedBtn").disabled = isVersus();
   $("pauseBtn").disabled = isVersus();
-  $("speedBtn").title = isVersus() ? "배속은 혼자 하기에서만" : "게임 속도";
+  $("speedBtn").title = isVersus() ? "배속은 혼자 하기에서만" : "게임 속도 (기본 1.25배 / 빠르게 2.5배)";
   $("pauseBtn").title = isVersus() ? "일시정지는 혼자 하기에서만" : "일시정지 (스페이스)";
 
   $("mineInfo").textContent = "광산 Lv." + me.mineLv + " · 발전기 Lv." + me.genLv;
@@ -4258,7 +4271,7 @@ $("speedBtn").addEventListener("click", function(){
   G.speed = G.speed === 1 ? 2 : 1;
   this.classList.toggle("on", G.speed === 2);
   this.textContent = G.speed === 2 ? "⏭️" : "⏩";
-  announce(G.speed === 2 ? "⏭️ 2배속" : "▶️ 1배속", "#9db2d6");
+  announce(G.speed === 2 ? "⏭️ 빠르게 ×2 (기본의 2배)" : "▶️ 기본 속도", "#9db2d6");
 });
 $("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
@@ -4362,13 +4375,15 @@ function hostRoom(retry){
   audio();
   closePeer();
   roomCode = makeCode();
+  var clb = $("copyLinkBtn");
+  if(clb){ clearTimeout(clb._copyT); clb.textContent = "🔗 초대 링크 복사"; clb.classList.remove("copied"); }
   $("hostIdle").classList.add("hidden");
   $("hostWait").classList.remove("hidden");
   $("roomCode").textContent = roomCode;
   setStatus("hostStatus", '<span class="pulse"></span>방을 여는 중…');
   peer = new Peer(PEER_PREFIX + roomCode.toLowerCase(), {debug:0});
   peer.on("open", function(){
-    setStatus("hostStatus", '<span class="pulse"></span>친구가 참가하길 기다리는 중이에요.<br>페이지 링크와 위 코드를 보내주세요.');
+    setStatus("hostStatus", '<span class="pulse"></span>친구가 참가하길 기다리는 중이에요.<br><b>🔗 초대 링크 복사</b>를 눌러 친구에게 보내면 바로 입장돼요.');
   });
   peer.on("connection", function(c){
     if(conn && conn.open){ c.close(); return; }
@@ -4380,9 +4395,9 @@ function hostRoom(retry){
     setStatus("hostStatus", "연결에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.", "err");
   });
 }
-function joinRoom(){
+function joinRoom(auto){
   if(!peerReady("joinStatus")) return;
-  audio();
+  if(auto !== true) audio();   /* 자동 입장(?room=)은 사용자 제스처 전이라 오디오 잠금 경고를 피한다 */
   var code = $("joinCode").value.trim().toUpperCase();
   if(code.length !== 6){ setStatus("joinStatus", "6자리 방 코드를 입력해 주세요.", "err"); return; }
   closePeer();
@@ -4458,23 +4473,93 @@ function onPeerGone(){
 }
 $("hostBtn").addEventListener("click", function(){ hostRoom(0); });
 $("hostCancelBtn").addEventListener("click", function(){ closePeer(); resetLobbyPanels(); });
+/* 클립보드 복사: navigator.clipboard 우선, 미지원·거부 시 execCommand('copy') fallback */
+function copyTextSafe(text, onOk, onFail){
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, text.length); }catch(e){}
+      var ok = false;
+      try{ ok = document.execCommand && document.execCommand("copy"); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      if(ok) onOk(); else onFail();
+    }catch(e){ onFail(); }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onOk, fallback);
+    } else fallback();
+  }catch(e){ fallback(); }
+}
+function inviteUrlFor(code){
+  return location.origin + location.pathname + "?room=" + encodeURIComponent(code);
+}
+$("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  var code = ($("roomCode").textContent || "").trim();
+  if(!code || code === "------"){ setStatus("hostStatus", "먼저 '대전 방 만들기'로 방을 열어 주세요.", "err"); return; }
+  var url = inviteUrlFor(code);
+  function done(){
+    btn.textContent = "✓ 링크 복사됨!";
+    btn.classList.add("copied");
+    setStatus("hostStatus", "초대 링크 복사 완료! 친구에게 그대로 보내면 방 코드 <b>" + code + "</b>가 자동 입력되고 바로 입장해요.<br><span style='opacity:.78;word-break:break-all'>" + url + "</span>", "ok");
+    clearTimeout(btn._copyT);
+    btn._copyT = setTimeout(function(){ btn.textContent = "🔗 초대 링크 복사"; btn.classList.remove("copied"); }, 2600);
+  }
+  function fail(){
+    setStatus("hostStatus", "자동 복사가 안 됐어요. 아래 초대 링크를 길게 눌러 복사해 주세요.<br><span style='word-break:break-all'>" + url + "</span>", "err");
+  }
+  copyTextSafe(url, done, fail);
+});
 $("copyCodeBtn").addEventListener("click", function(){
   var code = $("roomCode").textContent;
   function done(){ setStatus("hostStatus", "방 코드 " + code + " 복사 완료! 링크와 함께 보내주세요.", "ok"); }
-  if(navigator.clipboard && navigator.clipboard.writeText)
-    navigator.clipboard.writeText(code).then(done, function(){ setStatus("hostStatus", "방 코드: " + code); });
-  else setStatus("hostStatus", "방 코드: " + code);
+  function fail(){ setStatus("hostStatus", "방 코드: " + code + " (길게 눌러 복사해 주세요)"); }
+  copyTextSafe(code, done, fail);
 });
 $("joinBtn").addEventListener("click", joinRoom);
 $("joinCode").addEventListener("keydown", function(e){ if(e.key === "Enter") joinRoom(); });
 $("joinCode").addEventListener("input", function(e){
   e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
 });
+/* 초대 링크(?room=<코드>) 자동 인식: 친구 대전 패널 강조 + 코드 자동 입력 + 자동 입장 시도 */
 (function(){
-  try{
-    var room = new URLSearchParams(location.search).get("room");
-    if(room) $("joinCode").value = room.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
-  }catch(e){}
+  var room = null;
+  try{ room = new URLSearchParams(location.search).get("room"); }catch(e){}
+  if(!room) return;
+  var code = String(room).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  if(code.length < 6){
+    if(code.length > 0) setStatus("joinStatus", "초대 링크의 방 코드가 올바르지 않아요. 6자리 코드를 확인해 주세요.", "err");
+    return;
+  }
+  $("joinCode").value = code;
+  var panel = document.querySelector(".versus-panel");
+  if(panel) panel.classList.add("invited");
+  $("joinBtn").classList.add("invited");
+  setStatus("joinStatus", "🔗 초대 링크로 접속했어요! 방 코드 <b>" + code + "</b> 자동 입력 완료 — 잠시 후 자동으로 입장을 시도합니다.", "notice");
+  setTimeout(function(){
+    try{ if(panel && panel.scrollIntoView) panel.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+  }, 60);
+  var autoTried = false;
+  function tryAutoJoin(){
+    if(autoTried) return; autoTried = true;
+    if(G.state === "playing" || isVersus()) return;
+    if(typeof Peer === "undefined"){
+      setStatus("joinStatus", "🔗 초대 링크로 접속했어요! 방 코드 <b>" + code + "</b>가 입력됐어요.<br>'참가' 버튼을 한 번 눌러 입장해 주세요.", "notice");
+      return;
+    }
+    joinRoom(true);
+  }
+  function schedule(){
+    /* PeerJS 스크립트 로딩이 끝난 뒤 자동 입장 시도 (살짝 여유) */
+    setTimeout(tryAutoJoin, 520);
+  }
+  if(document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, {once:true});
 })();
 
 /* ---------- 스냅샷 동기화 ---------- */
@@ -4610,10 +4695,14 @@ function loop(now){
   var dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if(mode === "guest" && (G.state === "playing" || G.state === "over")){
-    guestTick(dt);
+    /* 친구 대전(참가자): 방장과 같은 기본 1.25배 속도로 보간 */
+    guestTick(dt * BASE_SIM_SPEED);
   } else if(G.state === "playing"){
-    var steps = mode === "solo" && G.speed === 2 ? 2 : 1;
-    for(var i = 0; i < steps; i++) if(G.state === "playing") update(dt);
+    /* 기본 = BASE_SIM_SPEED(1.25배), 빠르게(2배속) = 기본의 2배(총 2.5배). 혼자 하기·친구 대전(방장) 공통 */
+    var fast = mode === "solo" && G.speed === 2;
+    var steps = fast ? 2 : 1;
+    var stepDt = dt * BASE_SIM_SPEED;
+    for(var i = 0; i < steps; i++) if(G.state === "playing") update(stepDt);
   } else {
     G.parts.forEach(function(p){ p.life -= dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += (p.grav==null?330:p.grav)*dt; });
     G.parts = G.parts.filter(function(p){ return p.life > 0; });
