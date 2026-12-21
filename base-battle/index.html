@@ -15,7 +15,7 @@
   :root{
     --bg:#0b1220;--panel:#131e33;--panel2:#182642;--line:#2a3d63;
     --ink:#eef4ff;--muted:#9db2d6;--blue:#3ea6ff;--blue2:#1d6fe0;
-    --red:#ff5a5a;--gold:#ffc94d;--energy:#4de3c2;--lime:#a6e34d;
+    --red:#ff5a5a;--gold:#ffc94d;--energy:#4de3c2;--lime:#a6e34d;--oil:#ff9a52;
     --radius:16px;
   }
   html,body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;
@@ -36,10 +36,10 @@
   .res{display:flex;align-items:center;gap:8px;background:var(--panel);
     border:1px solid var(--line);border-radius:14px;padding:7px 14px 7px 10px;min-height:48px}
   .res .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
-  .res.gold .ico{background:#ffc94d26}.res.energy .ico{background:#4de3c226}
+  .res.gold .ico{background:#ffc94d26}.res.energy .ico{background:#4de3c226}.res.oil .ico{background:#ff9a5226}
   .res .v{font-weight:900;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
   .res .s{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
-  .res.gold .v{color:var(--gold)}.res.energy .v{color:var(--energy)}
+  .res.gold .v{color:var(--gold)}.res.energy .v{color:var(--energy)}.res.oil .v{color:var(--oil)}
   .hud .spacer{flex:1}
   .chip{display:flex;flex-direction:column;justify-content:center;background:var(--panel);
     border:1px solid var(--line);border-radius:14px;padding:6px 14px;min-height:48px;text-align:center}
@@ -129,7 +129,7 @@
   .act .d{font-size:12px;color:var(--muted);font-weight:500;line-height:1.4;margin-top:1px}
   .act .cost{flex:none;text-align:right;font-weight:900;font-size:14px;line-height:1.35;
     font-variant-numeric:tabular-nums}
-  .cost .g{color:var(--gold)}.cost .e{color:var(--energy)}
+  .cost .g{color:var(--gold)}.cost .e{color:var(--energy)}.cost .o{color:var(--oil)}
   .cost .lack{color:var(--red)!important}
   .act .key{position:absolute;top:6px;right:8px;font-size:10px;font-weight:900;color:var(--muted);
     border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:#0b122099}
@@ -336,9 +336,10 @@
   /* 모바일/폴드: 그룹별 한 줄 타일 유지, 높이만 압축 */
   @media (max-width:760px){
     .wrap{padding:6px 7px 10px}
-    .hud{flex-wrap:nowrap;margin-bottom:6px}
+    .hud{flex-wrap:wrap;margin-bottom:6px}
     .hud .spacer{display:none}
-    .res{flex:1;min-width:0}
+    .res{flex:1 1 30%;min-width:0}
+    .chip{flex:1 1 18%;min-width:0}
     .stage{height:152px;height:min(320px,39vw,38vh)}
     .versus{top:6px;left:8px;right:8px}
     .vside .name{font-size:12px}
@@ -367,16 +368,16 @@
   }
   @media (max-width:560px){
     .wrap{padding:6px 7px 10px}
-    .hud{gap:5px;margin-bottom:6px}
-    .res{min-height:40px;padding:3px 7px 3px 5px;gap:5px;border-radius:11px}
+    .hud{flex-wrap:wrap;gap:5px;margin-bottom:6px}
+    .res{flex:1 1 calc(33.33% - 4px);min-height:40px;padding:3px 6px 3px 5px;gap:4px;border-radius:11px}
     .res .ico{width:22px;height:22px;font-size:13px;border-radius:7px}
     .res .v{font-size:15px}
-    .res .s{font-size:9px}
-    .chip{min-height:40px;padding:3px 8px;border-radius:11px}
+    .res .s{font-size:8.5px;letter-spacing:-.02em}
+    .chip{flex:1 1 calc(50% - 3px);min-height:34px;padding:3px 8px;border-radius:11px;flex-direction:row;align-items:center;justify-content:center;gap:6px}
     .chip .v{font-size:13px}
     .chip .s{font-size:9px}
-    /* 속도/소리/일시정지: 전장 우상단 (HUD 40 + 여백 아래) */
-    .iconbtn{top:90px;width:34px;min-height:34px;height:34px;border-radius:11px;font-size:14px}
+    /* 속도/소리/일시정지/나가기: 전장 우상단 (HUD 2줄 + 적 기지 이름·HP바 아래, 전장 하늘 위) */
+    .iconbtn{top:130px;width:34px;min-height:34px;height:34px;border-radius:11px;font-size:14px}
     #pauseBtn{right:13px}
     #soundBtn{right:51px}
     #speedBtn{right:89px}
@@ -536,6 +537,42 @@
     .announce span{font-size:clamp(17px,5.4vw,34px)}
     .act .d{font-size:10.5px;letter-spacing:-.02em}
   }
+
+  /* ---------- 유닛 특화 연구 (병종별 특화 업그레이드) ---------- */
+  .specgroup{margin-top:8px}
+  #specBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .act.spec .face{font-size:20px}
+  .act.spec.specon{border-color:#ff9a52;box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #ff9a5288,0 0 12px #ff9a5233}
+  #specBtns .act .t .lv{color:var(--oil)}
+  .act .counter .c-ico{display:none}
+  @media (max-width:760px){
+    .specgroup{display:flex;align-items:stretch;gap:5px;padding:5px;margin-top:5px;border-radius:13px}
+    .specgroup h2{width:20px;flex:none;display:flex;align-items:center;justify-content:center;
+      margin:0;font-size:0!important;overflow:hidden}
+    .specgroup h2 .dot,.specgroup h2 small{display:none}
+    .specgroup h2::after{display:block;white-space:nowrap;writing-mode:vertical-rl;
+      content:"특화";font-size:11px;line-height:1;letter-spacing:.06em;color:var(--oil)}
+    #specBtns{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;min-width:0}
+    #specBtns .act{min-height:62px;padding:4px 2px;gap:0;border-radius:11px;
+      flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    #specBtns .act .face{font-size:20px;width:auto;height:auto;background:none;line-height:1.15}
+    #specBtns .act .tx{flex:none;width:100%}
+    #specBtns .act .t{justify-content:center;font-size:11px;white-space:nowrap;line-height:1.2;letter-spacing:-.03em}
+    #specBtns .act .d{display:none}
+    #specBtns .act .cost{font-size:9.5px;line-height:1.2;white-space:nowrap}
+    #specBtns .act .cost br{display:none}
+    #specBtns .act .cost span+span{margin-left:3px}
+    #specBtns .act .key{display:none}
+    #specBtns .act .t .lv{position:absolute;top:3px;left:4px;font-size:9px;padding:0 3px;
+      background:#ff9a5226;border-radius:5px;line-height:1.3}
+    .act .counter .c-full{display:none}
+    .act .counter .c-ico{display:inline}
+  }
+  @media (max-width:560px){
+    #specBtns .act .t{font-size:10px}
+    #specBtns .act .cost{font-size:9px}
+    #specBtns .act .face{font-size:18px}
+  }
 </style>
 </head>
 <body>
@@ -545,6 +582,7 @@
   <div class="hud" aria-label="자원과 상태">
     <div class="res gold"><div class="ico">🪙</div><div><div class="v" id="goldV">0</div><div class="s" id="goldRate">골드 +0/초</div></div></div>
     <div class="res energy"><div class="ico">🔷</div><div><div class="v" id="energyV">0</div><div class="s" id="energyRate">에너지 +0/초</div></div></div>
+    <div class="res oil"><div class="ico">🛢️</div><div><div class="v" id="oilV">0</div><div class="s" id="oilRate">기름 +0/초</div></div></div>
     <div class="chip"><div class="v" id="timeV">0:00</div><div class="s" id="waveV">웨이브 1</div></div>
     <div class="chip"><div class="v" id="popV">0 / 14</div><div class="s">아군 유닛</div></div>
     <div class="spacer"></div>
@@ -583,13 +621,14 @@
          적 기지를 먼저 무너뜨리면 승리합니다. 유닛마다 <b>강한 상대와 약한 상대</b>가 있으니
          적 구성을 보고 대응 유닛을 고르세요.</p>
       <div class="how">
-        <div><b>⛏️ 자원 획득</b>자원 채취 클릭 + 광산 자동 수입<br>적 처치 시 현상금</div>
-        <div><b>⚔️ 공격</b>적 구성 보고 상성 유닛 출격<br>업그레이드하면 장비·광택·에너지 트림이 진화</div>
+        <div><b>⛏️ 자원 획득</b>자원 채취(Q: 골드+기름) + 광산·발전기·정유소<br>적 처치·보급 상자 보상</div>
+        <div><b>⚔️ 공격</b>적 구성 보고 상성 유닛 출격<br>유닛 특화 연구(5~8)로 고른 병종만 강화</div>
         <div><b>🛡️ 수비</b>포탑 건설·강화, 기지 수리<br>에너지 실드와 미사일 폭격</div>
       </div>
-      <div class="cycle">상성&nbsp; 🪖보병 <span class="arr">▶</span> 🚙기갑차 <span class="arr">▶</span> 💣포병 <span class="arr">▶</span> 🛸드론 <span class="arr">▶</span> 🪖보병
-        <span class="note">▶ 방향의 유닛에게 강합니다 · 우세 피해 ×1.6, 열세 피해 ×0.62 · 유닛은 상성 우세인 적을 우선 조준해요<br>
-        🏳️ 중앙 거점 점령 → 자원 수입 +25% · 공속 +12% · 📦 보급 상자 클릭 획득 · 🔥 골드 러시 2배</span></div>
+      <div class="cycle">상성&nbsp; 🪖보병 <span class="arr">▶</span> 🚙기갑차 <span class="arr">▶</span> 🛸드론 <span class="arr">▶</span> 💣포병 <span class="arr">▶</span> 🪖보병
+        <span class="note">▶ 방향의 유닛에게 강합니다 · 우세 피해 ×1.65, 열세 피해 ×0.58 · 유닛은 상성 우세인 적을 우선 조준해요<br>
+        ⛔ 드론은 중장갑 <b>기갑차·보스</b>를 공격할 수 없음 (기갑차가 대공 포격) · 💣포병은 기갑차·밀집 보병에 강함 · 🛸드론은 보병·포병 저격<br>
+        🏳️ 중앙 거점 점령 → 자원 수입 +25% · 공속 +12% · 📦 보급 상자 · 🔥 골드 러시 2배 · 🛢️ 정유소로 기름 생산</span></div>
       <div class="diff" role="group" aria-label="난이도">
         <button data-diff="easy">🟢 쉬움</button>
         <button data-diff="normal" class="sel">🟡 보통</button>
@@ -670,6 +709,12 @@
           <span class="cost" id="genUpCost"></span>
           <span class="key">E</span><span class="cd"></span>
         </button>
+        <button class="act" id="oilUpBtn">
+          <span class="face">🛢️</span>
+          <span class="tx"><span class="t">정유소 확장 <span class="lv" id="oilLv"></span></span><span class="d" id="oilDesc">기름 자동 생산 증가</span></span>
+          <span class="cost" id="oilUpCost"></span>
+          <span class="key">R</span><span class="cd"></span>
+        </button>
       </div>
     </section>
 
@@ -733,13 +778,19 @@
     </section>
   </div>
 
+  <!-- 유닛 특화 연구 -->
+  <section class="group specgroup" aria-label="유닛 특화 연구">
+    <h2><span class="dot" style="background:var(--oil)"></span>유닛 특화 연구<small>고른 병종만 고유 특성 강화 · 기름/에너지/골드</small></h2>
+    <div class="btns" id="specBtns"></div>
+  </section>
+
   <p class="foot">
-    <span class="kb"><b>조작법</b> · <kbd>1</kbd>~<kbd>4</kbd> 출격, <kbd>Q</kbd> 자원 채취, <kbd>W</kbd>/<kbd>E</kbd> 자원 시설,
-    <kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> 업그레이드, <kbd>Z</kbd>/<kbd>X</kbd>/<kbd>C</kbd>/<kbd>V</kbd> 특수 작전, <kbd>스페이스</kbd> 일시정지<br></span>
+    <span class="kb"><b>조작법</b> · <kbd>1</kbd>~<kbd>4</kbd> 출격, <kbd>Q</kbd> 자원 채취, <kbd>W</kbd>/<kbd>E</kbd>/<kbd>R</kbd> 자원 시설,
+    <kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> 업그레이드, <kbd>5</kbd>~<kbd>8</kbd> 유닛 특화, <kbd>Z</kbd>/<kbd>X</kbd>/<kbd>C</kbd>/<kbd>V</kbd> 특수 작전, <kbd>스페이스</kbd> 일시정지<br></span>
     친구 대전에서는 웨이브·증원 없이 상대 플레이어와 같은 자원·조작으로 싸우고, 일시정지·배속은 혼자 하기에서만 됩니다.<br>
-    상성은 <b>보병 ▶ 기갑차 ▶ 포병 ▶ 드론 ▶ 보병</b>(우세 ×1.6 · 열세 ×0.62) — <b>적 구성</b>과 <b>★추천</b> 표시를 보고 대응하세요.
+    상성은 <b>보병 ▶ 기갑차 ▶ 드론 ▶ 포병 ▶ 보병</b>(우세 ×1.65 · 열세 ×0.58) — <b>⛔ 드론은 중장갑 기갑차·보스를 공격할 수 없고</b>, 기갑차는 대공 포격으로 드론을 요격합니다. <b>적 구성</b>과 <b>★추천</b> 표시를 보고 대응하세요.<br>
     <b>공격력·장갑 Lv.3·6·9</b>마다 유닛 외형이 진화합니다(금빛 마름모 = 진화 단계) — <b>중앙 거점</b>을 점령하면 자원 수입 +25%·공격속도 +12%, 낙하산 <b>보급 상자</b>를 클릭해 줍고 <b>골드 러시</b> 타이밍을 노리세요.<br>
-    <b>🔥 일제 돌격(V)</b>으로 8초간 아군을 몰아붙이고, 혼자 하기 3·6·9 웨이브에는 <b>공성 보스</b>가 등장합니다.
+    <b>🛢️ 기름</b>은 정유소와 자원 채취·적 처치로 모아 기갑차·포병·드론과 <b>유닛 특화 연구(5~8)</b>에 씁니다. <b>🔥 일제 돌격(V)</b>으로 8초간 아군을 몰아붙이고, 혼자 하기 3·6·9 웨이브에는 <b>공성 보스</b>가 등장합니다.
   </p>
 </div>
 
@@ -750,16 +801,22 @@ var W = 1000, H = 440, GROUND = 372;
 /* 기본 시뮬레이션 속도: 이전 기본(1x) 대비 1.25배. 빠르게(2배속 버튼)는 새 기본의 2배 = 2.5배.
    혼자 하기·친구 대전 모두 같은 기본 속도를 쓴다. */
 var BASE_SIM_SPEED = 1.25;
+/* turrets: 시작 시 적 기지 포탑 수 — 난이도 공통 0개(플레이어와 같은 조건에서 출발).
+   turretPlan: [전투 경과 시간(초), 적 포탑 Lv.] 단계 — 혼자 하기에서만 G.time 기준으로 자동 건설/증설된다.
+   Lv.1→1기, Lv.2 강화, Lv.3→2기, Lv.6→3기 (turretCountFor 규칙). */
 var DIFF = {
-  easy:   {label:"쉬움",  enemyHp:1000, enemyMul:0.78, spawn:5.2, wave:7,  turrets:0},
-  normal: {label:"보통",  enemyHp:1250, enemyMul:1.0,  spawn:4.2, wave:9,  turrets:1},
-  hard:   {label:"어려움",enemyHp:1500, enemyMul:1.22, spawn:3.4, wave:12, turrets:2}
+  easy:   {label:"쉬움",  enemyHp:1000, enemyMul:0.78, spawn:5.2, wave:7,  turrets:0,
+           turretPlan:[[70, 1], [150, 2]]},
+  normal: {label:"보통",  enemyHp:1250, enemyMul:1.0,  spawn:4.2, wave:9,  turrets:0,
+           turretPlan:[[45, 1], [105, 2], [150, 3], [210, 6]]},
+  hard:   {label:"어려움",enemyHp:1500, enemyMul:1.22, spawn:3.4, wave:12, turrets:0,
+           turretPlan:[[30, 1], [75, 2], [115, 3], [170, 6]]}
 };
 var UNITS = [
-  {id:"inf", name:"보병",   face:"🪖", key:"1", gold:40,  energy:0,  hp:95,  dmg:12, range:118, speed:42, rate:0.85, bounty:16, desc:"저렴한 기본 병력"},
-  {id:"tank",name:"기갑차", face:"🚙", key:"2", gold:115, energy:10, hp:380, dmg:24, range:132, speed:26, rate:1.15, bounty:42, desc:"돌진·넉백 돌파"},
-  {id:"arty",name:"포병",   face:"💣", key:"3", gold:95,  energy:25, hp:120, dmg:42, range:265, speed:22, rate:1.9,  bounty:38, splash:58, desc:"긴 사거리 광역 포격"},
-  {id:"drone",name:"드론",  face:"🛸", key:"4", gold:70,  energy:30, hp:85,  dmg:17, range:150, speed:62, rate:0.7,  bounty:34, fly:true, desc:"적 포병 기습 침투"}
+  {id:"inf", name:"보병",   face:"🪖", key:"1", gold:40,  oil:0,  energy:0,  hp:100, dmg:12, range:118, speed:45, rate:0.82, bounty:16, desc:"저렴한 주력 · 기갑차에 강함"},
+  {id:"tank",name:"기갑차", face:"🚙", key:"2", gold:85,  oil:25, energy:0,  hp:420, dmg:26, range:138, speed:27, rate:1.12, bounty:44, desc:"중장갑 · ⛔드론 공격 불가 · 대공"},
+  {id:"arty",name:"포병",   face:"💣", key:"3", gold:80,  oil:20, energy:15, hp:120, dmg:44, range:265, speed:22, rate:1.95, bounty:38, splash:58, desc:"광역 포격 · 기갑차·보병에 강함"},
+  {id:"drone",name:"드론",  face:"🛸", key:"4", gold:60,  oil:10, energy:25, hp:85,  dmg:18, range:150, speed:64, rate:0.72, bounty:34, fly:true, desc:"보병·포병 저격 · 기갑차 공격 불가"}
 ];
 var POP_CAP = 14, MAX_LV = 10;
 /* 거대 공성 중장갑 보스 (혼자 하기 3·6·9 웨이브) — UNITS에 넣으면 출격 버튼이 생기므로 따로 둔다 */
@@ -768,26 +825,70 @@ var BOSS_DEF = {id:"boss", name:"공성 보스", face:"☠️", key:"", gold:0, 
 var OBJ_X = 500, OBJ_R = 112, OBJ_INCOME = 1.25, OBJ_ASPD = 0.88; /* 공속 +12% → 쿨다운 ×0.88 */
 /* 일제 돌격 */
 var ASSAULT_COST = 65, ASSAULT_CD = 28, ASSAULT_T = 8, ASSAULT_RATE = 0.55, ASSAULT_SPEED = 1.45;
-/* 상성: 보병 ▶ 기갑차 ▶ 포병 ▶ 드론 ▶ 보병 (▶ 방향 유닛에게 강함) */
-var STRONG = {inf:"tank", tank:"arty", arty:"drone", drone:"inf"};
-var COUNTER_UP = 1.6, COUNTER_DOWN = 0.62;
+/* 정유소 건물 로컬 x 오프셋: 기지 앞쪽 측면(지면) — 광산(뒤)·발전기(성벽 상단)와 겹치지 않는 자리 */
+var OIL_X = 38;
+/* 상성: 보병 ▶ 기갑차 ▶ 드론 ▶ 포병 ▶ 보병 (주 순환) + 확장 우세
+   · 보병 ▶ 기갑차 (기갑차는 보병·포병에 취약)
+   · 기갑차 ▶ 드론 (대공 요격, 드론은 기갑차를 아예 공격 불가)
+   · 드론 ▶ 포병·보병 (후방 저격)
+   · 포병 ▶ 보병·기갑차 (광역 포격) */
+var STRONG_LIST = {
+  inf:  ["tank"],
+  tank: ["drone"],
+  arty: ["inf", "tank"],
+  drone:["inf", "arty"]
+};
+var WEAK_TO = {inf:["arty", "drone"], tank:["inf", "arty"], arty:["drone"], drone:["tank"]};
+var COUNTER_UP = 1.65, COUNTER_DOWN = 0.58;
+function isStrongAgainst(a, b){ return !!(STRONG_LIST[a] && STRONG_LIST[a].indexOf(b) >= 0); }
 function counterMul(atkId, defId){
-  if(atkId === "boss") atkId = "tank";   /* 보스는 중장갑(기갑차 계열)로 상성 계산 → 보병에 약함 */
+  if(atkId === "boss") atkId = "tank";   /* 보스는 중장갑(기갑차 계열)로 상성 계산 → 보병·포병에 약함 */
   if(defId === "boss") defId = "tank";
   if(!atkId || !defId || atkId === defId) return 1;
-  if(STRONG[atkId] === defId) return COUNTER_UP;
-  if(STRONG[defId] === atkId) return COUNTER_DOWN;
+  /* 드론 소형 화기·레이저는 중장갑에 통하지 않는다(표적 탐색에서 제외되지만 안전장치) */
+  if(atkId === "drone" && defId === "tank") return 0.2;
+  if(isStrongAgainst(atkId, defId)) return COUNTER_UP;
+  if(isStrongAgainst(defId, atkId)) return COUNTER_DOWN;
   return 1;
 }
-function counterOf(id){ /* id에게 강한 유닛 id */
+/* 드론이 공격할 수 없는 중장갑 표적: 기갑차·공성 보스 (기지·보병·포병·드론은 공격 가능)
+   유닛 객체(o.def.id)와 유닛 정의(def.id) 둘 다 받는다 */
+function droneCanTarget(o){
+  var id = o && (o.def ? o.def.id : o.id);
+  return !(id === "tank" || id === "boss");
+}
+function counterOf(id){ /* id에게 강한 주 카운터 유닛 id (웨이브 대응 안내용) */
   if(id === "boss") return "inf";
-  for(var k in STRONG) if(STRONG[k] === id) return k;
-  return null;
+  return (WEAK_TO[id] && WEAK_TO[id][0]) || null;
 }
 function defById(id){
   if(id === "boss") return BOSS_DEF;
   for(var i = 0; i < UNITS.length; i++) if(UNITS[i].id === id) return UNITS[i];
   return UNITS[0];
+}
+/* ================= 유닛 특화 연구 (병종별 교리) — 고른 병종만 고유 특성 강화 ================= */
+var SPEC_MAX = 5;
+var SPEC_DEFS = {
+  inf:  {id:"inf",  name:"보병 특화", icon:"🪖", color:"#ffd24a", gold:80, oil:0,  energy:10, desc:"연사·기동↑ · 치명타"},
+  tank: {id:"tank", name:"기갑 특화", icon:"🚙", color:"#ff8a5a", gold:90, oil:28, energy:0,  desc:"반응장갑 피해↓ · 돌진 충격파"},
+  arty: {id:"arty", name:"포병 특화", icon:"💣", color:"#ff6a5a", gold:85, oil:22, energy:15, desc:"폭발 반경↑ · 연장 포격 · 화상"},
+  drone:{id:"drone",name:"드론 특화", icon:"🛸", color:"#7fe0ff", gold:70, oil:10, energy:25, desc:"연발 레이저 · 관통 · 회피"}
+};
+function specCost(id, lv){
+  var s = SPEC_DEFS[id]; if(!s) return null;
+  var m = Math.pow(1.55, lv);
+  return {gold: Math.round(s.gold * m / 5) * 5,
+          oil: s.oil ? Math.max(5, Math.round(s.oil * m / 5) * 5) : 0,
+          energy: s.energy ? Math.max(5, Math.round(s.energy * m / 5) * 5) : 0};
+}
+function specLv(pi, id){ var pl = G && G.players[pi]; return (pl && pl.spec && pl.spec[id]) || 0; }
+function specEffectText(id, lv){
+  if(lv <= 0) return SPEC_DEFS[id].desc;
+  if(id === "inf") return "연사 ▲" + Math.round(lv * 7) + "% · 이동 ▲" + (lv * 6) + "% · 치명타 " + (lv * 7) + "%";
+  if(id === "tank") return "피해 감소 " + (lv * 8) + "% · 돌진 쿨↓ · 충격파 " + (6 + 4 * lv);
+  if(id === "arty") return "폭발 반경 +" + (lv * 14) + "% · 화상 " + (3 + 2 * lv) + "/초" + (lv >= 2 ? " · 연장 " + Math.floor(lv / 2) + "발" : "");
+  if(id === "drone") return "연발 +" + Math.round((0.3 + 0.1 * lv) * 100) + "% · 회피 " + (lv * 5) + "%" + (lv >= 2 ? " · 관통" : "") + " · 저격 ▲";
+  return SPEC_DEFS[id].desc;
 }
 
 /* ================= 상태 ================= */
@@ -807,21 +908,24 @@ function foeP(){ return G.players[1 - myIdx]; }
 function unitsOf(pi){ return G.units.filter(function(u){ return piOfSide(u.side) === pi; }); }
 function makePlayer(pi, baseHp, turretLv){
   return {
-    gold:190, energy:45, goldEarned:0, kills:0, lost:0,
-    mineLv:1, genLv:1, atkLv:0, armLv:0, turretLv:turretLv, baseTier:0, fxBase:0,
-    shieldT:0, assaultT:0, fxMine:0, fxGen:0, cds:{mine:0, missile:0, shield:0, repair:0, assault:0},
+    gold:190, energy:45, oil:30, goldEarned:0, oilEarned:0, kills:0, lost:0,
+    mineLv:1, genLv:1, oilLv:1, atkLv:0, armLv:0, turretLv:turretLv, baseTier:0, fxBase:0, fxTurret:0,
+    shieldT:0, assaultT:0, fxMine:0, fxGen:0, fxOil:0,
+    spec:{inf:0, tank:0, arty:0, drone:0},
+    cds:{mine:0, missile:0, shield:0, repair:0, assault:0},
     base:{x: pi === 0 ? 78 : 922, hp:baseHp, max:baseHp, side:sideOf(pi), cd:0}
   };
 }
 function newGame(diffKey, gameMode){
   var d = DIFF[diffKey];
   var solo = gameMode !== "versus";
+  /* 혼자 하기: 난이도와 무관하게 적 기지도 포탑 0개에서 시작 (이후 G.time에 따라 자동 증설) */
   var players = solo
     ? [makePlayer(0, 1250, 0), makePlayer(1, d.enemyHp, d.turrets)]
     : [makePlayer(0, 1250, 0), makePlayer(1, 1250, 0)];
   return {
     mode: solo ? "solo" : "versus", diff:diffKey, d:d,
-    state:"menu", speed:1, time:0, wave:1,
+    state:"menu", speed:1, time:0, wave:1, enemyTurretStep:0,
     players:players, myBase:players[0].base, enBase:players[1].base,
     units:[], projs:[], parts:[], floats:[], tracers:[], rings:[], waveQueue:[],
     spawnT:2.2, waveT:42, shake:0, hintStage:0,
@@ -899,15 +1003,15 @@ var unitBtnEls = {}, previewEls = {};
 UNITS.forEach(function(u){
   var b = document.createElement("button");
   b.className = "act"; b.id = "unit-" + u.id;
-  b.title = u.name + " · 체력 " + u.hp + " · 공격 " + u.dmg + " · " + u.desc;
+  b.title = u.name + " · 체력 " + u.hp + " · 공격 " + u.dmg + " · 사거리 " + u.range + " · " +
+    (u.oil ? "🛢️" + u.oil + " · " : "") + (u.energy ? "🔷" + u.energy + " · " : "") + "🪙" + u.gold + " · " + u.desc +
+    (u.id === "drone" ? " (기갑차·공성 보스는 공격 불가)" : "");
   b.innerHTML =
     '<span class="recbadge"></span>' +
     '<span class="face"><canvas width="96" height="96" aria-hidden="true"></canvas></span>' +
     '<span class="tx"><span class="t">'+u.name+' <span class="cnt" data-cnt></span></span>' +
     '<span class="d">'+u.desc+'</span>' +
-    '<span class="counter" title="상성: '+defById(STRONG[u.id]).name+'에게 강하고 '+defById(counterOf(u.id)).name+'에게 약함">' +
-    '<span class="up">▲ '+defById(STRONG[u.id]).name+'</span> ' +
-    '<span class="down">▼ '+defById(counterOf(u.id)).name+'</span></span></span>' +
+    unitCounterHTML(u) + '</span>' +
     '<span class="cost" data-cost></span>' +
     '<span class="key">'+u.key+'</span><span class="cd"></span>';
   b.addEventListener("click", function(){ dispatch({t:"summon", id:u.id}); });
@@ -915,15 +1019,48 @@ UNITS.forEach(function(u){
   unitBtnEls[u.id] = b;
   previewEls[u.id] = b.querySelector("canvas");
 });
+/* 상성 표시: ▲ 강한 상대 / ▼ 약한 상대 — 모바일에서는 아이콘만, 드론은 ⛔기갑차(공격 불가) 표시 */
+function counterListHTML(ids){ return ids.map(function(id){ return defById(id).name; }).join("·"); }
+function counterIcoHTML(ids){ return ids.map(function(id){ return defById(id).face; }).join(""); }
+function unitCounterHTML(u){
+  var up = STRONG_LIST[u.id] || [], dn = WEAK_TO[u.id] || [];
+  var title = "상성: " + (up.length ? counterListHTML(up) + "에게 강함" : "우세 상대 없음");
+  if(u.id === "drone") title += " · ⛔ 기갑차·보스는 공격 불가 · " + counterListHTML(dn) + "에게 약함";
+  else title += " · " + (dn.length ? counterListHTML(dn) + "에게 약함" : "열세 상대 없음");
+  var html = '<span class="counter" title="' + title + '">' +
+    '<span class="up">▲ <span class="c-full">' + counterListHTML(up) + '</span><span class="c-ico">' + counterIcoHTML(up) + '</span></span> ';
+  if(u.id === "drone") html += '<span class="down">⛔ <span class="c-full">기갑차 불가</span><span class="c-ico">🚙</span></span>';
+  else html += '<span class="down">▼ <span class="c-full">' + counterListHTML(dn) + '</span><span class="c-ico">' + counterIcoHTML(dn) + '</span></span>';
+  return html + '</span>';
+}
+
+/* 유닛 특화 버튼 4개 (보병·기갑·포병·드론) — 고른 병종만 고유 특성이 강화된다 */
+var specBtnEls = {};
+UNITS.forEach(function(u, ui){
+  var d = SPEC_DEFS[u.id];
+  var b = document.createElement("button");
+  b.className = "act spec"; b.id = "specBtn-" + u.id;
+  b.innerHTML =
+    '<span class="face">' + d.icon + '</span>' +
+    '<span class="tx"><span class="t">' + d.name + ' <span class="lv" id="specLv-' + u.id + '"></span></span>' +
+    '<span class="d" id="specDesc-' + u.id + '">' + d.desc + '</span></span>' +
+    '<span class="cost" id="specCost-' + u.id + '"></span>' +
+    '<span class="key">' + (5 + ui) + '</span><span class="cd"></span>';
+  b.addEventListener("click", function(){ dispatch({t:"spec", id:u.id}); });
+  $("specBtns").appendChild(b);
+  specBtnEls[u.id] = b;
+});
 
 /* ================= 경제 / 비용 ================= */
 function baseGoldRate(pi){ var pl = G.players[pi == null ? myIdx : pi]; return 3 + pl.mineLv * 2.6; }
 function baseEnergyRate(pi){ var pl = G.players[pi == null ? myIdx : pi]; return 0.7 + pl.genLv * 0.55; }
+function baseOilRate(pi){ var pl = G.players[pi == null ? myIdx : pi]; return 0.45 + pl.oilLv * 0.4; }
 function objOwner(){ return G.obj ? G.obj.owner : -1; }
 function objBonus(pi){ return objOwner() === pi ? OBJ_INCOME : 1; }
 function rushMul(){ return (G.rushLeft || 0) > 0 ? 2 : 1; }
 function goldRate(pi){ var p = pi == null ? myIdx : pi; return baseGoldRate(p) * objBonus(p) * rushMul(); }
 function energyRate(pi){ var p = pi == null ? myIdx : pi; return baseEnergyRate(p) * objBonus(p); }
+function oilRate(pi){ var p = pi == null ? myIdx : pi; return baseOilRate(p) * objBonus(p); }
 function atkSpeedCdMul(pi){
   var m = objOwner() === pi ? OBJ_ASPD : 1;
   var pl = G.players[pi];
@@ -935,6 +1072,7 @@ function moveSpeedMul(pi){
   return pl && (pl.assaultT || 0) > 0 ? ASSAULT_SPEED : 1;
 }
 function mineGain(pi){ var pl = G.players[pi == null ? myIdx : pi]; return 9 + pl.mineLv * 5; }
+function mineOilGain(pi){ var pl = G.players[pi == null ? myIdx : pi]; return 1 + Math.floor((pl.oilLv - 1) / 3); }
 function upCost(base, lv){ return Math.round(base * Math.pow(1.55, lv) / 5) * 5; }
 function atkMul(pi){ return 1 + G.players[pi == null ? myIdx : pi].atkLv * 0.13; }
 function armMul(pi){ return 1 + G.players[pi == null ? myIdx : pi].armLv * 0.15; }
@@ -947,17 +1085,18 @@ function myUnits(){ return unitsOf(myIdx); }
 function fmt(n){ return Math.floor(n).toLocaleString("ko-KR"); }
 function fmtTime(s){ var m = Math.floor(s/60), ss = Math.floor(s%60); return m + ":" + (ss<10?"0":"") + ss; }
 
-function costHTML(gold, energy){
+function costHTML(gold, energy, oil){
   var pl = meP(), h = "";
   if(gold) h += '<span class="g'+(pl.gold<gold?' lack':'')+'">🪙'+gold+'</span>';
+  if(oil) h += (h?'<br>':'') + '<span class="o'+(pl.oil<oil?' lack':'')+'">🛢️'+oil+'</span>';
   if(energy) h += (h?'<br>':'') + '<span class="e'+(pl.energy<energy?' lack':'')+'">🔷'+energy+'</span>';
   return h || '<span class="g">무료</span>';
 }
-function canAfford(pi, gold, energy){
+function canAfford(pi, gold, energy, oil){
   var pl = G.players[pi];
-  return pl.gold >= (gold||0) && pl.energy >= (energy||0);
+  return pl.gold >= (gold||0) && pl.energy >= (energy||0) && pl.oil >= (oil||0);
 }
-function pay(pi, gold, energy){ var pl = G.players[pi]; pl.gold -= gold||0; pl.energy -= energy||0; }
+function pay(pi, gold, energy, oil){ var pl = G.players[pi]; pl.gold -= gold||0; pl.energy -= energy||0; pl.oil -= oil||0; }
 
 /* ================= 액션 (양쪽 플레이어 공통, 방장이 권위 검증) ================= */
 function playing(){ return G.state === "playing"; }
@@ -968,10 +1107,12 @@ function doMine(pi){
   var pl = G.players[pi];
   if(!playing() || pl.cds.mine > 0) return;
   pl.cds.mine = 0.35;
-  var gain = mineGain(pi), dir = pi === 0 ? 1 : -1;
+  var gain = mineGain(pi), og = mineOilGain(pi), dir = pi === 0 ? 1 : -1;
   pl.gold += gain; pl.goldEarned += gain;
-  addFloat(pl.base.x + dir * 30, GROUND - 150, "+" + gain + " 🪙", "#ffc94d", 20);
+  pl.oil += og; pl.oilEarned += og;
+  addFloat(pl.base.x + dir * 30, GROUND - 150, "+" + gain + " 🪙 +" + og + " 🛢️", "#ffc94d", 20);
   burst(pl.base.x + dir * 30, GROUND - 120, 8, "#ffc94d", 90);
+  burst(pl.base.x + dir * 30, GROUND - 104, 4, "#ff9a52", 70);
   if(ownFx(pi)){ SFX.coin(); flashBtn($("mineBtn")); advanceHint(1); }
 }
 function upgrade(pi, kind){
@@ -980,6 +1121,7 @@ function upgrade(pi, kind){
   var conf = {
     mine:{lv:"mineLv", base:70, btn:"mineUpBtn"},
     gen:{lv:"genLv", base:60, btn:"genUpBtn"},
+    oil:{lv:"oilLv", base:100, btn:"oilUpBtn"},
     atk:{lv:"atkLv", base:85, btn:"atkUpBtn"},
     arm:{lv:"armLv", base:85, btn:"armUpBtn"},
     turret:{lv:"turretLv", base:120, btn:"turretBtn"}
@@ -987,7 +1129,7 @@ function upgrade(pi, kind){
   if(!conf) return;
   var lv = pl[conf.lv];
   if(lv >= MAX_LV) return;
-  var cost = upCost(conf.base, kind === "mine" || kind === "gen" ? lv - 1 : lv);
+  var cost = upCost(conf.base, (kind === "mine" || kind === "gen" || kind === "oil") ? lv - 1 : lv);
   if(!canAfford(pi, cost, 0)){ deny(pi); return; }
   var oldAtkMul = atkMul(pi);
   pay(pi, cost, 0); pl[conf.lv]++;
@@ -1015,19 +1157,20 @@ function upgrade(pi, kind){
       addFloat(pl.base.x + dir * 60, GROUND - 210, "유닛 외형 업그레이드!", "#ffd97a", 19);
     }
   }
-  if(kind === "mine" || kind === "gen"){
+  if(kind === "mine" || kind === "gen" || kind === "oil"){
     /* 자원 건물 업그레이드 연출: 해당 건물 위치에 건설 반짝임 + 안내 */
     var bdir = pi === 0 ? 1 : -1;
-    var bx2 = pl.base.x + (kind === "mine" ? -bdir * 52 : bdir * 36);
-    var by2 = kind === "mine" ? GROUND - 44 : GROUND - 162;
-    if(kind === "mine") pl.fxMine = 1.25; else pl.fxGen = 1.25;
-    var bcol = kind === "mine" ? "#ffc94d" : (pi === myIdx ? "#7fe6ff" : "#ffb38a");
+    var bx2 = pl.base.x + (kind === "mine" ? -bdir * 52 : (kind === "oil" ? bdir * OIL_X : bdir * 36));
+    var by2 = kind === "mine" ? GROUND - 44 : (kind === "oil" ? GROUND - 46 : GROUND - 162);
+    if(kind === "mine") pl.fxMine = 1.25; else if(kind === "gen") pl.fxGen = 1.25; else pl.fxOil = 1.25;
+    var bcol = kind === "mine" ? "#ffc94d" : (kind === "oil" ? "#ff9a52" : (pi === myIdx ? "#7fe6ff" : "#ffb38a"));
     burst(bx2, by2, 18, bcol, 150);
     burst(bx2, by2, 8, "#fff6d0", 95);
-    announceFor(pi, (kind === "mine" ? "⛏️ 광산 건물 확장! Lv." : "⚡ 발전기 건물 강화! Lv.") + pl[conf.lv],
-      kind === "mine" ? "#ffc94d" : "#7fe6ff");
-    addFloat(bx2, by2 - (kind === "mine" ? 34 : 40), (kind === "mine" ? "⛏️ 광산 Lv." : "⚡ 발전기 Lv.") + pl[conf.lv],
-      kind === "mine" ? "#ffd97a" : "#9beaff", 19);
+    announceFor(pi, (kind === "mine" ? "⛏️ 광산 건물 확장! Lv." : (kind === "oil" ? "🛢️ 정유소 건물 확장! Lv." : "⚡ 발전기 건물 강화! Lv.")) + pl[conf.lv],
+      kind === "mine" ? "#ffc94d" : (kind === "oil" ? "#ff9a52" : "#7fe6ff"));
+    addFloat(bx2, by2 - (kind === "gen" ? 40 : 34),
+      (kind === "mine" ? "⛏️ 광산 Lv." : (kind === "oil" ? "🛢️ 정유소 Lv." : "⚡ 발전기 Lv.")) + pl[conf.lv],
+      kind === "mine" ? "#ffd97a" : (kind === "oil" ? "#ffb37a" : "#9beaff"), 19);
   }
   if(kind === "turret"){
     var n = turretCountFor(pi);
@@ -1041,10 +1184,31 @@ function upgrade(pi, kind){
 function summon(pi, def){
   if(!playing()) return;
   if(unitsOf(pi).length >= POP_CAP){ announceFor(pi, "유닛 한계 도달!", "#ffc94d"); deny(pi); return; }
-  if(!canAfford(pi, def.gold, def.energy)){ deny(pi); return; }
-  pay(pi, def.gold, def.energy);
+  if(!canAfford(pi, def.gold, def.energy, def.oil || 0)){ deny(pi); return; }
+  pay(pi, def.gold, def.energy, def.oil || 0);
   spawnUnit(def, pi);
   if(ownFx(pi)){ SFX.spawn(); flashBtn(unitBtnEls[def.id]); advanceHint(2); refreshUI(); }
+}
+/* 유닛 특화 연구: 고른 병종만 고유 특성이 강화된다 (병종별 골드·기름·에너지 조합이 다름) */
+function upgradeSpec(pi, id){
+  if(!playing()) return;
+  var pl = G.players[pi], def = SPEC_DEFS[id];
+  if(!pl || !def) return;
+  var lv = (pl.spec && pl.spec[id]) || 0;
+  if(lv >= SPEC_MAX){ deny(pi); return; }
+  var c = specCost(id, lv);
+  if(!canAfford(pi, c.gold, c.energy, c.oil)){ deny(pi); return; }
+  pay(pi, c.gold, c.energy, c.oil);
+  pl.spec[id] = lv + 1;
+  var dir = pi === 0 ? 1 : -1;
+  addFloat(pl.base.x + dir * 60, GROUND - 166, def.icon + " " + def.name + " Lv." + (lv + 1), def.color, 19);
+  burst(pl.base.x + dir * 58, GROUND - 150, 14, def.color, 130);
+  unitsOf(pi).forEach(function(u){
+    if(u.def.id !== id) return;
+    u.evolveT = 0.8;
+    burst(u.x, u.y - 22, 8, def.color, 110);
+  });
+  if(ownFx(pi)){ SFX.up(); flashBtn($("specBtn-" + id)); advanceHint(2); refreshUI(); }
 }
 function spawnUnit(def, pi){
   var soloFoe = G.mode === "solo" && pi === 1;
@@ -1163,14 +1327,16 @@ function dispatch(cmd){
   if(mode === "guest"){
     if(conn && conn.open) conn.send({t:"cmd", cmd:cmd});
     var btnId = {mine:"mineBtn", missile:"missileBtn", shield:"shieldBtn", repair:"repairBtn"}[cmd.t];
-    if(cmd.t === "upgrade") btnId = {mine:"mineUpBtn", gen:"genUpBtn", atk:"atkUpBtn",
+    if(cmd.t === "upgrade") btnId = {mine:"mineUpBtn", gen:"genUpBtn", oil:"oilUpBtn", atk:"atkUpBtn",
                                       arm:"armUpBtn", turret:"turretBtn"}[cmd.kind];
     if(cmd.t === "summon") btnId = "unit-" + cmd.id;
+    if(cmd.t === "spec") btnId = "specBtn-" + cmd.id;
     if(cmd.t === "assault") btnId = "assaultBtn";
     if(btnId) flashBtn($(btnId));
     if(cmd.t === "mine"){ SFX.coin(); advanceHint(1); }
     else if(cmd.t === "summon"){ SFX.spawn(); advanceHint(2); }
     else if(cmd.t === "upgrade"){ SFX.up(); if(cmd.kind === "turret") advanceHint(3); }
+    else if(cmd.t === "spec"){ SFX.up(); advanceHint(2); }
     else if(cmd.t === "assault") SFX.assault();
     return;
   }
@@ -1180,6 +1346,7 @@ function applyAction(pi, cmd){
   if(!playing() || !cmd) return;
   if(cmd.t === "mine") doMine(pi);
   else if(cmd.t === "upgrade") upgrade(pi, cmd.kind);
+  else if(cmd.t === "spec") upgradeSpec(pi, cmd.id);
   else if(cmd.t === "summon") summon(pi, defById(cmd.id));
   else if(cmd.t === "missile") missile(pi);
   else if(cmd.t === "shield") shield(pi);
@@ -1207,6 +1374,19 @@ function critSpark(x, y){
 }
 function damageUnit(u, dmg, fromSide, srcId){
   if(u.hp <= 0) return;
+  var vicPi = piOfSide(u.side);
+  /* 유닛 특화 방어: 기갑차 반응장갑(피해 감소) · 드론 회피(확률적 무효) */
+  if(!u.boss && u.def.id === "tank"){
+    var tl = specLv(vicPi, "tank");
+    if(tl > 0) dmg *= Math.max(0.5, 1 - 0.08 * tl);
+  }
+  if(!u.boss && u.def.id === "drone"){
+    var dl = specLv(vicPi, "drone");
+    if(dl > 0 && Math.random() < 0.05 * dl){
+      addFloat(u.x, u.y - 52, "회피!", "#7fe0ff", 14);
+      return;
+    }
+  }
   var mul = counterMul(srcId, u.def.id);
   dmg *= mul;
   if(mul !== 1 && (u.counterFxT || 0) <= 0){
@@ -1232,14 +1412,14 @@ function damageUnit(u, dmg, fromSide, srcId){
       var kp = G.players[killer];
       kp.kills++;
       if(u.boss){
-        var bg = 320 + Math.round(G.wave * 30), be = 140 + Math.round(G.wave * 8);
-        kp.gold += bg; kp.energy += be; kp.goldEarned += bg;
-        addFloat(u.x, u.y - 96, "☠️ 보스 격파! +" + bg + "🪙 +" + be + "🔷", "#ffd24a", 22);
-        announceFor(killer, "🏆 보스 격파! +" + bg + "🪙 +" + be + "🔷", "#ffd24a");
+        var bg = 320 + Math.round(G.wave * 30), be = 140 + Math.round(G.wave * 8), bo = 60 + Math.round(G.wave * 6);
+        kp.gold += bg; kp.energy += be; kp.oil += bo; kp.goldEarned += bg; kp.oilEarned += bo;
+        addFloat(u.x, u.y - 96, "☠️ 보스 격파! +" + bg + "🪙 +" + be + "🔷 +" + bo + "🛢️", "#ffd24a", 22);
+        announceFor(killer, "🏆 보스 격파! +" + bg + "🪙 +" + be + "🔷 +" + bo + "🛢️", "#ffd24a");
       } else {
-        var b = u.def.bounty, e = Math.round(b * 0.35);
-        kp.gold += b; kp.energy += e; kp.goldEarned += b;
-        addFloat(u.x, u.y - 52, "+" + b + "🪙", "#ffc94d", 15);
+        var b = u.def.bounty, e = Math.round(b * 0.35), o = Math.max(2, Math.round(b * 0.18));
+        kp.gold += b; kp.energy += e; kp.oil += o; kp.goldEarned += b; kp.oilEarned += o;
+        addFloat(u.x, u.y - 52, "+" + b + "🪙 +" + o + "🛢️", "#ffc94d", 15);
       }
     }
   }
@@ -1259,7 +1439,13 @@ function damageBase(base, dmg, fromSide){
     endGame(1 - pi);
   }
 }
-function explode(x, y, dmg, splash, side, srcId){
+/* 포병 특화 화상: 3초간 0.5초마다 지속 피해 */
+function applyBurn(u, dps, side){
+  if(!u || u.hp <= 0) return;
+  if(u.burnT > 0 && (u.burnDps || 0) >= dps) return;
+  u.burnT = 3; u.burnDps = dps; u.burnTick = 0.5; u.burnSide = side;
+}
+function explode(x, y, dmg, splash, side, srcId, burnDps){
   G.rings.push({x:x, y:y, r:8, vr:340, life:.42, max:.42, color:"#ffe1a8"});
   G.rings.push({x:x, y:y, r:4, vr:210, life:.55, max:.55, color:"#ff8a5a"});
   G.rings.push({x:x, y:y, r:6, vr:135, life:.85, max:.85, color:"rgba(236,238,248,.52)", smoke:true});
@@ -1271,7 +1457,10 @@ function explode(x, y, dmg, splash, side, srcId){
   G.units.slice().forEach(function(u){
     if(u.side === side) return;
     var dx = u.x - x, dy = (u.y - 16) - y;
-    if(Math.sqrt(dx*dx + dy*dy) <= splash) damageUnit(u, dmg, side, srcId);
+    if(Math.sqrt(dx*dx + dy*dy) <= splash){
+      damageUnit(u, dmg, side, srcId);
+      if(burnDps && u.hp > 0) applyBurn(u, burnDps, side);
+    }
   });
   var base = side === "me" ? G.enBase : G.myBase;
   if(Math.abs(base.x - x) <= splash + 30) damageBase(base, dmg * 0.55, side);
@@ -1336,9 +1525,9 @@ function updateObjective(dt){
 }
 
 var CRATE_REWARD = {
-  gold:  {gold:120, energy:0},
-  energy:{gold:0,   energy:70},
-  both:  {gold:85,  energy:48}
+  gold:  {gold:120, energy:0,  oil:12},
+  energy:{gold:0,   energy:70, oil:10},
+  both:  {gold:85,  energy:48, oil:18}
 };
 function updateCrates(dt){
   G.crateT -= dt;
@@ -1380,9 +1569,11 @@ function collectCrate(pi, id){
     if(c.state !== "land") return false; /* 낙하가 끝난 상자만 획득 */
     var r = CRATE_REWARD[c.kind] || CRATE_REWARD.both;
     var pl = G.players[pi];
-    pl.gold += r.gold; pl.energy += r.energy; pl.goldEarned += r.gold;
+    pl.gold += r.gold; pl.energy += r.energy; pl.oil += (r.oil || 0);
+    pl.goldEarned += r.gold; pl.oilEarned += (r.oil || 0);
     var txt = [];
     if(r.gold) txt.push("+" + r.gold + "🪙");
+    if(r.oil) txt.push("+" + r.oil + "🛢️");
     if(r.energy) txt.push("+" + r.energy + "🔷");
     addFloat(c.x, c.y - 30, "📦 " + txt.join(" "), "#ffd24a", 19);
     burst(c.x, c.y - 8, 24, "#ffd24a", 190);
@@ -1418,8 +1609,9 @@ function update(dt){
   var tickPlayers = G.mode === "versus" ? [0, 1] : [0];
   tickPlayers.forEach(function(pi){
     var pl = G.players[pi];
-    var g = goldRate(pi) * dt, e = energyRate(pi) * dt;
+    var g = goldRate(pi) * dt, e = energyRate(pi) * dt, o = oilRate(pi) * dt;
     pl.gold += g; pl.goldEarned += g; pl.energy += e;
+    pl.oil += o; pl.oilEarned += o;
   });
   G.players.forEach(function(pl){
     Object.keys(pl.cds).forEach(function(k){ pl.cds[k] = Math.max(0, pl.cds[k] - dt); });
@@ -1427,7 +1619,9 @@ function update(dt){
     pl.assaultT = Math.max(0, (pl.assaultT || 0) - dt);
     pl.fxMine = Math.max(0, (pl.fxMine || 0) - dt);
     pl.fxGen = Math.max(0, (pl.fxGen || 0) - dt);
+    pl.fxOil = Math.max(0, (pl.fxOil || 0) - dt);
     pl.fxBase = Math.max(0, (pl.fxBase || 0) - dt);
+    pl.fxTurret = Math.max(0, (pl.fxTurret || 0) - dt);
   });
   /* 본채 티어 변동 감지: 오르는 순간 승급 이펙트 + 알림 */
   G.players.forEach(function(pl, pi){ syncBaseTier(pi); });
@@ -1494,6 +1688,12 @@ function update(dt){
         });
       }
     }
+    /* 적 수비 포탑 자동 건설/증설: 전투 경과 시간(G.time)에 따라 난이도별 페이스로 0기 → 1기 → 2기 → 3기 */
+    var tplan = G.d.turretPlan || [];
+    while(G.enemyTurretStep < tplan.length && G.time >= tplan[G.enemyTurretStep][0]){
+      buildEnemyTurret(tplan[G.enemyTurretStep][1]);
+      G.enemyTurretStep++;
+    }
     /* 적 미사일 (후반) */
     if(G.diff !== "easy"){
       G.enemyMissileT -= dt;
@@ -1525,6 +1725,14 @@ function update(dt){
     u.dashCd = Math.max(0, (u.dashCd || 0) - dt);
     u.knockT = Math.max(0, (u.knockT || 0) - dt);
     u.cd -= dt;
+    /* 포병 특화 화상: 3초간 0.5초마다 지속 피해 + 불꽃 파티클 */
+    if(u.burnT > 0){
+      u.burnT -= dt; u.burnTick -= dt;
+      if(u.burnTick <= 0){ u.burnTick = 0.5; damageUnit(u, u.burnDps * 0.5, u.burnSide); }
+      if(Math.random() < 0.3) G.parts.push({x:u.x + (Math.random() - .5) * 14, y:u.y - 18 - Math.random() * 16,
+        vx:(Math.random() - .5) * 12, vy:-34 - Math.random() * 22, life:.3, max:.3,
+        color: Math.random() < .5 ? "#ff9a3a" : "#ffd24a", r:1.8 + Math.random() * 1.4, grav:-30});
+    }
     u.y = unitY(u);
     var upi = piOfSide(u.side);
     var dir = u.side === "me" ? 1 : -1;
@@ -1533,12 +1741,14 @@ function update(dt){
     var target = null, bestScore = -1e9, nearestDist = 1e9;
     G.units.forEach(function(o){
       if(o.side === u.side || o.hp <= 0) return;
+      /* 드론은 중장갑(기갑차·공성 보스)을 공격하지 못한다 — 표적 탐색에서 건너뛴다 */
+      if(u.def.id === "drone" && !droneCanTarget(o)) return;
       var dx = (o.x - u.x) * dir;
       if(dx <= -14) return;
       if(dx < nearestDist) nearestDist = dx;
       if(dx <= u.def.range){
         var score = counterMul(u.def.id, o.def.id) * 1000 - dx;
-        if(u.def.id === "drone" && (o.def.id === "arty" || o.boss)) score += 1050;
+        if(u.def.id === "drone" && o.def.id === "arty") score += 1050;
         if(score > bestScore){ bestScore = score; target = o; }
       }
     });
@@ -1556,13 +1766,14 @@ function update(dt){
       /* 기갑차: 교전 시 짧게 돌진 */
       if(target && u.def.id === "tank" && !target.def.fly && !target.boss &&
          (u.dashCd || 0) <= 0 && Math.abs(target.x - u.x) > 52){
-        u.dashCd = 5.5; u.dashT = 0.32;
+        u.dashCd = 5.5 * Math.max(0.45, 1 - 0.12 * specLv(upi, "tank")); u.dashT = 0.32;
         addFloat(u.x, u.y - 56, "돌격!", "#ffd97a", 12);
         burst(u.x - dir * 8, u.y - 2, 5, "#c8b89a", 60);
       }
       /* 공격 */
       if(u.cd <= 0){
-        u.cd = u.def.rate * (0.9 + Math.random() * 0.2) * atkSpeedCdMul(upi);
+        var rateMul = (u.def.id === "inf" && specLv(upi, "inf") > 0) ? Math.max(0.55, 1 - 0.07 * specLv(upi, "inf")) : 1;
+        u.cd = u.def.rate * (0.9 + Math.random() * 0.2) * atkSpeedCdMul(upi) * rateMul;
         u.recoil = 1; u.muzzleT = 0.11;
         fire(u, target, foeBase);
       }
@@ -1578,7 +1789,7 @@ function update(dt){
         }
       }
       if(!blocked){
-        var spd = u.def.speed * moveSpeedMul(upi);
+        var spd = u.def.speed * moveSpeedMul(upi) * (u.def.id === "inf" ? 1 + 0.06 * specLv(upi, "inf") : 1);
         u.x += dir * spd * dt;
         u.walk += dt * u.def.speed * 0.22;
         if((u.def.id === "tank" || u.boss) && Math.random() < 0.25){
@@ -1610,7 +1821,7 @@ function update(dt){
     p.t += dt;
     if(p.kind === "shell"){
       if(p.target && p.target.hp > 0){ p.tx = p.target.x; p.ty = p.target.y - 16; }
-      var k = Math.min(1, p.t / p.dur);
+      var k = Math.max(0, Math.min(1, p.t / p.dur));
       p.x = p.sx + (p.tx - p.sx) * k;
       p.y = p.sy + (p.ty - p.sy) * k - Math.sin(k * Math.PI) * p.arc;
       if(Math.random() < 0.8){
@@ -1620,7 +1831,7 @@ function update(dt){
       }
       if(k >= 1 && !p.done){
         p.done = true;
-        if(p.splash) explode(p.tx, p.ty, p.dmg, p.splash, p.side, p.srcId);
+        if(p.splash) explode(p.tx, p.ty, p.dmg, p.splash, p.side, p.srcId, p.burn);
         else if(p.target) damageUnit(p.target, p.dmg, p.side);
         else damageBase(p.base, p.dmg, p.side);
       }
@@ -1656,13 +1867,29 @@ function fire(u, targetUnit, foeBase){
   var uTone = evoTone(u.side === "me", uStage);
   var sc = u.boss ? 2.3 : UNIT_SCALE;
   var mx = u.x + dir * (u.boss ? 46 : 20 * sc), my = u.y - (u.def.fly ? 2 : (u.boss ? 66 : 26 * sc));
+  var upi = piOfSide(u.side);
+  var specI = u.boss ? 0 : specLv(upi, u.def.id);   /* 이 유닛 병종의 특화 레벨 */
   if(u.def.splash){
     var tx = targetUnit ? targetUnit.x : foeBase.x;
     var ty = targetUnit ? targetUnit.y - 16 : GROUND - 60;
+    var isArty = u.def.id === "arty";
+    /* 포병 특화: 폭발 반경 증가 + 화상(지속 피해) + Lv.2부터 연장 포격(추가 포탄) */
+    var spRad = u.def.splash * (isArty ? 1 + 0.14 * specI : 1);
+    var burnDps = isArty && specI > 0 ? 3 + 2 * specI : 0;
     G.projs.push({kind:"shell", side:u.side, sx:mx, sy:my, x:mx, y:my, tx:tx, ty:ty,
       target:targetUnit, base:targetUnit ? null : foeBase, t:0, srcId:u.boss ? "boss" : u.def.id,
       dur:Math.max(.45, Math.abs(tx - mx) / (u.boss ? 300 : 340)), arc:u.boss ? 96 : 74,
-      dmg:u.dmg, splash:u.def.splash, stage:uStage});
+      dmg:u.dmg, splash:spRad, burn:burnDps, stage:uStage});
+    var extra = isArty ? Math.floor(specI / 2) : 0;
+    for(var exi = 0; exi < extra; exi++){
+      var sxk = (exi % 2 === 0 ? -1 : 1) * (20 + exi * 14);
+      var etx = Math.max(140, Math.min(860, tx + sxk));
+      var ety = ty + (exi % 2 === 0 ? -6 : 8);
+      G.projs.push({kind:"shell", side:u.side, sx:mx, sy:my, x:mx, y:my, tx:etx, ty:ety,
+        target:null, base:targetUnit ? null : foeBase, t:-(0.16 + exi * 0.14), srcId:u.def.id,
+        dur:Math.max(.45, Math.abs(etx - mx) / 340), arc:80,
+        dmg:u.dmg * 0.62, splash:spRad * 0.85, burn:burnDps, stage:uStage});
+    }
     /* 묵직한 포구 연기 고리 + 연기 */
     G.rings.push({x:mx + dir * 8, y:my, r:5, vr:u.boss ? 130 : 86, life:u.boss ? .85 : .65, max:u.boss ? .85 : .65,
       color:"rgba(238,240,250,.58)", smoke:true});
@@ -1675,14 +1902,19 @@ function fire(u, targetUnit, foeBase){
   } else {
     var ex = targetUnit ? targetUnit.x : foeBase.x + (u.side === "me" ? -30 : 30);
     var ey = targetUnit ? targetUnit.y - 18 : GROUND - 70 - Math.random() * 50;
+    /* 드론은 중장갑(기갑차·보스)을 공격할 수 없다 (표적 탐색에서 제외되지만 안전장치) */
+    if(u.def.id === "drone" && targetUnit && !droneCanTarget(targetUnit)) return;
     var mul = targetUnit ? counterMul(u.def.id, targetUnit.def.id) : 1;
-    /* 탄도 색: 업그레이드 단계가 오를수록 스틸 → 에메랄드 → 골드 → 백금열 (굵기·크기는 동일) */
+    var isDrone = u.def.id === "drone";
+    var specCol = specI > 0 ? SPEC_DEFS[u.def.id].color : null;
+    /* 탄도 색: 업그레이드 단계가 오를수록 스틸 → 에메랄드 → 골드 → 백금열 (굵기·크기는 동일)
+       특화 연구가 오른 병종은 특화 색으로 물든다 */
     var shotCol;
     if(mul > 1) shotCol = "#ffd24a";
     else if(mul < 1) shotCol = u.side === "me" ? "#7fa8cc" : "#c98e80";
-    else shotCol = u.side === "me"
+    else shotCol = specCol || (u.side === "me"
       ? (uStage >= 6 ? "#fff2b0" : uStage >= 4 ? "#ffe066" : uStage >= 2 ? "#6ff5dc" : uStage >= 1 ? "#9fe8ff" : "#9fd4ff")
-      : (uStage >= 6 ? "#ffd0a8" : uStage >= 4 ? "#ffb35a" : uStage >= 2 ? "#ffa05a" : uStage >= 1 ? "#ffb890" : "#ffb3a0");
+      : (uStage >= 6 ? "#ffd0a8" : uStage >= 4 ? "#ffb35a" : uStage >= 2 ? "#ffa05a" : uStage >= 1 ? "#ffb890" : "#ffb3a0"));
     G.tracers.push({x1:mx, y1:my, x2:ex, y2:ey, life:.09, tier: uTone.tier,
       w: mul > 1 ? 5.2 : (mul < 1 ? 1.3 : 2.4),
       color: shotCol});
@@ -1701,16 +1933,51 @@ function fire(u, targetUnit, foeBase){
           life:.55 + Math.random() * .3, max:.85, color:"#c3ccdc",
           r:3.4 + Math.random() * 3, grav:-24, smoke:true});
       }
-      /* 미세 넉백: 지상 적을 살짝 밀친다 */
-      if(targetUnit && !targetUnit.boss && !targetUnit.def.fly){
-        targetUnit.x = Math.max(120, Math.min(880, targetUnit.x + dir * 4.5));
+      /* 넉백: 기갑 특화 레벨만큼 강해지고, 돌진 중 발사면 충격파 폭발 */
+      if(targetUnit && !targetUnit.boss){
+        var kb = (4.5 + 3.2 * specI) * (targetUnit.def.fly ? 0.5 : 1);
+        targetUnit.x = Math.max(120, Math.min(880, targetUnit.x + dir * kb));
         targetUnit.knockT = 0.25;
         burst(targetUnit.x, targetUnit.y - 4, 4, "#cbd7ec", 75);
+        if(specI > 0 && (u.dashT || 0) > 0){
+          addFloat(u.x, u.y - 58, "충격파!", "#ffb35a", 14);
+          explode(targetUnit.x, targetUnit.y - 8, 6 + 4 * specI, 34 + 6 * specI, u.side, "tank");
+        }
       }
       G.shake = Math.min(12, G.shake + 0.35);
     }
-    if(targetUnit) damageUnit(targetUnit, u.dmg, u.side, u.def.id);
-    else damageBase(foeBase, u.dmg, u.side);
+    /* 피해량 보정: 보병 특화 치명타 · 드론 특화 후방 저격(포병·보스·기지) */
+    var hitDmg = u.dmg;
+    if(u.def.id === "inf" && specI > 0 && Math.random() < 0.07 * specI){
+      hitDmg *= 1.8;
+      addFloat(u.x, u.y - 52, "치명타!", "#ffe27a", 14);
+    }
+    if(isDrone && specI > 0 && (!targetUnit || targetUnit.def.id === "arty" || targetUnit.boss)){
+      hitDmg *= 1 + 0.10 * specI;
+    }
+    if(targetUnit) damageUnit(targetUnit, hitDmg, u.side, u.def.id);
+    else damageBase(foeBase, hitDmg, u.side);
+    /* 드론 특화: 2연발 레이저(추가 탄) + Lv.2부터 관통 레이저(표적 뒤 적 1기) — 기갑차·보스는 제외 */
+    if(isDrone && specI > 0){
+      var addDmg = u.dmg * (0.3 + 0.1 * specI);
+      G.tracers.push({x1:mx, y1:my + 2.6, x2:ex + dir * 4, y2:ey + 3.4, life:.07, tier:uTone.tier, w:1.8, color: shotCol});
+      if(targetUnit){
+        if(targetUnit.hp > 0) damageUnit(targetUnit, addDmg, u.side, u.def.id);
+      } else damageBase(foeBase, addDmg, u.side);
+      if(specI >= 2 && targetUnit){
+        var behind = null, bd = 1e9;
+        G.units.forEach(function(o){
+          if(o.side === u.side || o.hp <= 0 || o === targetUnit || !droneCanTarget(o)) return;
+          var ddx = (o.x - targetUnit.x) * dir;
+          if(ddx > 8 && ddx < 110 && ddx < bd){ bd = ddx; behind = o; }
+        });
+        if(behind){
+          G.tracers.push({x1:ex, y1:ey, x2:behind.x, y2:behind.y - 18, life:.07, tier:uTone.tier, w:1.6, color: shotCol});
+          addFloat(behind.x, behind.y - 52, "관통!", "#7fe0ff", 12);
+          damageUnit(behind, u.dmg * (0.4 + 0.08 * specI), u.side, u.def.id);
+        }
+      }
+    }
     if(Math.random() < 0.4) SFX.shot();
   }
 }
@@ -1736,13 +2003,33 @@ function turretPositions(side, count){
     pos.push(side === "me" ? 148 + i * 44 : 852 - i * 44);
   return pos;
 }
+/* 혼자 하기 전용: 적 기지 수비 포탑을 새로 건설/증설한다.
+   포탑 위치에 짧은 건설 반짝임(파티클·충격 링·fxTurret 빛기둥)과 플로팅 안내를 띄운다. */
+function buildEnemyTurret(lv){
+  var pl = G.players[1];
+  if(!pl || lv <= pl.turretLv) return;
+  var prevCount = turretCountFor(1);
+  pl.turretLv = Math.min(MAX_LV, lv);
+  var count = turretCountFor(1);
+  pl.fxTurret = 1.25;
+  turretPositions("enemy", count).forEach(function(tx){
+    burst(tx, GROUND - 62, 16, "#ff8a5a", 140);
+    burst(tx, GROUND - 62, 8, "#fff3d6", 95);
+    G.rings.push({x:tx, y:GROUND - 56, r:14, vr:200, life:.55, max:.55, color:"#ffb3a0"});
+  });
+  var added = count > prevCount;
+  addFloat(pl.base.x - 84, GROUND - 152,
+    added ? "적 포탑 " + count + "기 가동!" : "적 포탑 강화 Lv." + pl.turretLv, "#ff9d90", 20);
+  beep(240, .18, "square", .05, 170);
+}
 var turretCds = {me:[0,0,0], enemy:[0,0,0]};
 function turretFire(dt){
   [0, 1].forEach(function(pi){
     var side = sideOf(pi), pl = G.players[pi];
     var soloFoe = G.mode === "solo" && pi === 1;
     var count = turretCountFor(pi);
-    var dmg = soloFoe ? 15 * G.d.enemyMul : 13 + pl.turretLv * 4.5;
+    /* 혼자 하기 적 포탑: turretLv 0(없음)이면 count=0이라 발사하지 않고, 증설될수록 화력도 오른다 (Lv.1 = 기존과 동일 15) */
+    var dmg = soloFoe ? (12 + pl.turretLv * 3) * G.d.enemyMul : 13 + pl.turretLv * 4.5;
     var range = soloFoe ? 250 : 265;
     var cd = soloFoe ? .95 : Math.max(.42, .95 - pl.turretLv * .05);
     turretPositions(side, count).forEach(function(tx, i){
@@ -1841,6 +2128,12 @@ function vgrad(c, y0, y1, c0, c1){
 function ellipse(c, x, y, rx, ry, fill){
   c.fillStyle = fill;
   c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill();
+}
+/* #rrggbb + 알파 → rgba() 문자열 (유닛 특화 오라 색 변환용) */
+function hexToRgba(hex, a){
+  var h = String(hex || "#ffffff").replace("#", "");
+  var r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+  return "rgba(" + r + "," + g + "," + b + "," + a + ")";
 }
 function seededRand(seed){
   return function(){
@@ -2307,13 +2600,17 @@ function draw(now){
   /* 중앙 거점 깃발(점령 게이지·색상·높이 변화) */
   drawObjectiveFlag(now);
 
-  /* 포탑 / 기지 / 유닛 */
-  turretPositions("me", turretCountFor(0)).forEach(function(x){ drawTurret(x, "me", now, G.players[0].turretLv); });
-  turretPositions("enemy", turretCountFor(1)).forEach(function(x){
-    drawTurret(x, "enemy", now, G.mode === "solo" ? 2 + G.enemyEvoLv : G.players[1].turretLv);
-  });
+  /* 기지(자원 건물 포함) → 포탑 → 유닛 깊이 순서: 기지 앞쪽에 세운 정유소 위로 포탑이 선다 */
   drawBase(G.myBase, now);
   drawBase(G.enBase, now);
+  turretPositions("me", turretCountFor(0)).forEach(function(x){ drawTurret(x, "me", now, G.players[0].turretLv); });
+  turretPositions("enemy", turretCountFor(1)).forEach(function(x){
+    drawTurret(x, "enemy", now, G.players[1].turretLv);
+  });
+  /* 혼자 하기: 적 포탑 건설/증설 반짝임 */
+  if(G.mode === "solo" && (G.players[1].fxTurret || 0) > 0){
+    turretPositions("enemy", turretCountFor(1)).forEach(function(x){ drawTurretSparkle(x, G.players[1].fxTurret, "#ff8a5a"); });
+  }
   G.units.slice().sort(function(a, b){ return a.y - b.y; }).forEach(function(u){ drawUnit(u, now); });
   drawCratesWorld(now);
 
@@ -4477,9 +4774,223 @@ function drawResourceBuildings(pi, me, dir, now, wallTop){
     }
     ctx.restore();
   })();
+
+  /* ================= 🛢️ 정유소 건물: 기지 앞쪽 측면(지면) =================
+     Lv.1 펌프잭 → Lv.2~3 정유탑 → Lv.4~5 대형 오일탱크+플레어 → Lv.6+ 퓨전 오일 플랜트 */
+  (function(){
+    var lv = Math.max(1, pl.oilLv || 1), t = lv >= 6 ? 3 : (lv >= 4 ? 2 : (lv >= 2 ? 1 : 0));
+    var oil = "#ff9a52", oilL = "#ffd7ae", oilD = "#8a4a22", oilGlow = "rgba(255,154,82,";
+    ctx.save();
+    ctx.translate(dir * OIL_X, 0); ctx.scale(dir, 1);
+    ctx.lineCap = "round";
+    /* 접지 그림자 */
+    ellipse(ctx, 0, 4, 25, 6.2, "rgba(0,0,0,.4)");
+    if(t === 0){
+      /* ---------- Lv.1: 소형 펌프잭 + 원유 드럼 ---------- */
+      fillRR(ctx, -19, -6, 38, 7, 2.2, vgrad(ctx, -6, 1, steelL, steel), ink, 1.5);
+      ctx.fillStyle = "rgba(230,242,255,.4)"; ctx.fillRect(-18, -5.6, 36, 1.1);
+      /* A자 지지대 */
+      beam(-9, -5, -1, -34, 2.0, steel); beam(5, -5, -1, -34, 2.0, steel);
+      beam(-6.4, -15, 2.6, -15, 1.2, steel);
+      /* 워킹 빔(천천히 시소) + 카운터웨이트 + 말머리 */
+      var rock = Math.sin(now / 320) * 0.07;
+      ctx.save(); ctx.translate(-1, -36); ctx.rotate(rock);
+      beam(-13, 0, 17, 3, 2.6, steelL);
+      fillRR(ctx, -19, -1, 7.4, 7.4, 1.8, vgrad(ctx, -1, 6.4, steel, steelD), ink, 1.2);
+      ctx.beginPath(); ctx.moveTo(14, -2.4); ctx.quadraticCurveTo(21, -1.6, 20.4, 7.6);
+      ctx.quadraticCurveTo(17.6, 3.2, 14.6, 3.6); ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, -2.4, 7.6, oilL, oil); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
+      ln(18.6, -24, 18.2, -7, "#141c2e", 1.3);
+      /* 유정 헤드 + 원유 방울 */
+      fillRR(ctx, 14.4, -7, 8, 6, 1.6, vgrad(ctx, -7, -1, steel, steelD), ink, 1.1);
+      glowDot(18.4, -8.4, 6.4, oilGlow + ".55)", .7 + .3 * Math.sin(now / 260));
+      ctx.fillStyle = oil; ctx.beginPath(); ctx.arc(18.4, -9, 1.5, 0, 7); ctx.fill();
+      /* 원유 드럼 + 웅덩이 */
+      fillRR(ctx, -18, -14, 8.6, 9.4, 2.2, vgrad(ctx, -14, -4.6, oil, oilD), ink, 1.2);
+      ctx.fillStyle = "rgba(255,240,210,.45)"; ctx.fillRect(-16.8, -12.4, 1.5, 6);
+      ellipse(ctx, -22, 2.6, 4.2, 1.6, "rgba(20,14,10,.75)");
+      ellipse(ctx, -22, 2.2, 2.6, .9, "rgba(255,170,110,.55)");
+      buildSparkle(pl.fxOil, 0, -42, 0, oil);
+    } else if(t === 1){
+      /* ---------- Lv.2~3: 정유탑(분별증류 컬럼) + 저장 탱크 + 파이프 ---------- */
+      fillRR(ctx, -20, -6, 40, 7, 2.2, vgrad(ctx, -6, 1, steelL, steel), ink, 1.5);
+      ctx.fillStyle = "rgba(230,242,255,.4)"; ctx.fillRect(-19, -5.6, 38, 1.1);
+      /* 메인 증류 컬럼 */
+      fillRR(ctx, -9, -54, 11, 48, 3.4, vgrad(ctx, -54, -6, "#b6c3d8", "#3a475e"), ink, 1.5);
+      ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(-7.4, -52, 1.5, 44);
+      /* 컬럼 밴드 + 사이트 글라스(주황 발광) */
+      [-12, -22, -32, -42].forEach(function(by, bi){
+        ctx.fillStyle = steelD; ctx.fillRect(-9, by, 11, 1.5);
+        if(bi % 2 === 1){
+          glowDot(-3.5, by - 4, 7.6, oilGlow + ".6)", .55 + .3 * Math.sin(now / 210 + bi));
+          fillRR(ctx, -5.6, by - 7.4, 4.2, 6.8, 1.2, oil, ink, .9);
+        }
+      });
+      fillRR(ctx, -9.8, -57.4, 12.6, 4.4, 2, vgrad(ctx, -57.4, -53, steelL, steel), ink, 1.2);
+      /* 저장 탱크 */
+      fillRR(ctx, 4.6, -28, 14.4, 22, 3.2, vgrad(ctx, -28, -6, "#d8c2a8", "#7a5a3a"), ink, 1.4);
+      ellipse(ctx, 11.8, -28, 7.2, 2.4, "#e8d8c0"); ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = "rgba(60,40,20,.35)"; ctx.fillRect(4.6, -21, 14.4, 1.3); ctx.fillRect(4.6, -13, 14.4, 1.3);
+      ctx.fillStyle = oil; ctx.fillRect(5.8, -18.6, 2.2, 6.2);   /* 액면 게이지 */
+      /* 연결 파이프 + 밸브 휠 */
+      beam(-9, -9, 4.8, -9, 1.8, steel);
+      beam(11.8, -28, 11.8, -36, 1.8, steel); beam(11.8, -36, -3.5, -36, 1.6, steel);
+      ctx.strokeStyle = oil; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-1.6, -16, 2.8, 0, 7); ctx.stroke();
+      ctx.strokeStyle = ink; ctx.lineWidth = .7; ctx.beginPath(); ctx.arc(-1.6, -16, 2.8, 0, 7); ctx.stroke();
+      /* 증기 */
+      var st = (now / 900) % 1;
+      ctx.fillStyle = "rgba(230,235,245," + (.3 * (1 - st)).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(-3 + Math.sin(now / 320) * 2, -59 - st * 12, 1.8 + st * 2.6, 0, 7); ctx.fill();
+      if(lv >= 3){
+        /* Lv.3: 두 번째 작은 컬럼 + 추가 게이지 */
+        fillRR(ctx, -19.6, -30, 7.2, 24, 2.6, vgrad(ctx, -30, -6, "#b6c3d8", "#3a475e"), ink, 1.3);
+        ctx.fillStyle = steelD; ctx.fillRect(-19.6, -21, 7.2, 1.4); ctx.fillRect(-19.6, -12, 7.2, 1.4);
+        beam(-12.4, -24, -9, -24, 1.5, steel);
+        glowDot(-16, -27, 6, oilGlow + ".55)", .5 + .3 * Math.sin(now / 180 + 2));
+      }
+      buildSparkle(pl.fxOil, 0, -58, 0, oil);
+    } else if(t === 2){
+      /* ---------- Lv.4~5: 대형 오일탱크 + 플레어 스택(불꽃) + 파이프랙 ---------- */
+      fillRR(ctx, -22, -7, 44, 8, 2.6, vgrad(ctx, -7, 1, steelL, steel), ink, 1.7);
+      ctx.fillStyle = "rgba(230,242,255,.45)"; ctx.fillRect(-21, -6.6, 42, 1.3);
+      rivets(-19, -3, 19, -3, 9, "rgba(210,225,250,.7)");
+      /* 대형 원통 탱크 */
+      fillRR(ctx, -19, -30, 30, 23, 3.4, vgrad(ctx, -30, -7, "#e0c8a8", "#7a5432"), ink, 1.6);
+      ellipse(ctx, -4, -30, 15, 4.4, "#efdcc0"); ctx.strokeStyle = ink; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = "rgba(60,36,16,.36)"; ctx.fillRect(-19, -22.4, 30, 1.6); ctx.fillRect(-19, -14.4, 30, 1.6);
+      /* 위험 줄무늬 띠 + 액면 게이지 */
+      for(var hs = -16; hs < 9; hs += 5){
+        ctx.save(); ctx.translate(hs, -10.4); ctx.rotate(.5);
+        ctx.fillStyle = (Math.round((hs + 16) / 5) % 2) ? oil : "#1b2436"; ctx.fillRect(-2, -2.6, 3.4, 5.2); ctx.restore();
+      }
+      fillRR(ctx, 10.4, -26.4, 3.6, 15, 1.4, "#141c2e", ink, .9);
+      var lvlK = .45 + .25 * Math.sin(now / 520);
+      fillRR(ctx, 11.2, -25.6 + (1 - lvlK) * 13.4, 2, lvlK * 13.4, 1, oil);
+      /* 사다리 */
+      ln(-16, -7, -16, -29, steel, 1.5); ln(-12.6, -7, -12.6, -29, steel, 1.5);
+      for(var rl = -25; rl < -8; rl += 4.4) ln(-16, rl, -12.6, rl, steel, 1.1);
+      /* 플레어 스택 + 불꽃 */
+      fillRR(ctx, 14.4, -58, 4.6, 52, 1.6, vgrad(ctx, -58, -6, steelL, steelD), ink, 1.3);
+      ctx.fillStyle = steelD; ctx.fillRect(13.8, -44, 5.8, 1.6);
+      var fk2 = .7 + .3 * Math.sin(now / 70) + .1 * Math.sin(now / 33);
+      glowDot(16.7, -64, 20, oilGlow + (.4 * fk2).toFixed(2) + ")", .9);
+      var flg = ctx.createRadialGradient(16.7, -62, 1, 16.7, -62, 13);
+      flg.addColorStop(0, "rgba(255,246,200,.95)"); flg.addColorStop(.45, "rgba(255,170,70,.85)"); flg.addColorStop(1, "rgba(255,110,40,0)");
+      ctx.fillStyle = flg; ctx.beginPath(); ctx.arc(16.7, -62, 13, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,150,60,.92)";
+      ctx.beginPath(); ctx.moveTo(13.6, -58); ctx.quadraticCurveTo(13.4, -68 * fk2, 16.7, -76 * fk2);
+      ctx.quadraticCurveTo(20, -67, 19.8, -58); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,240,170,.95)";
+      ctx.beginPath(); ctx.moveTo(15.4, -58); ctx.quadraticCurveTo(15.4, -64 * fk2, 16.7, -68 * fk2);
+      ctx.quadraticCurveTo(18.2, -63, 18, -58); ctx.closePath(); ctx.fill();
+      /* 파이프: 탱크 ↔ 플레어 */
+      beam(11, -8, 14.6, -8, 1.8, steel); beam(16.7, -14, 16.7, -10, 1.6, steel);
+      if(lv >= 5){
+        /* Lv.5: 보조 탱크 + 추가 압력 게이지 */
+        fillRR(ctx, -21.4, -20, 5, 13, 2, vgrad(ctx, -20, -7, "#d8c2a8", "#7a5a3a"), ink, 1.2);
+        ctx.fillStyle = oil; ctx.fillRect(-20.2, -17, 2.6, 2.2);
+        ctx.strokeStyle = oil; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(6, -24, 2.6, 0, 7); ctx.stroke();
+        ctx.strokeStyle = ink; ctx.lineWidth = .7; ctx.beginPath(); ctx.arc(6, -24, 2.6, 0, 7); ctx.stroke();
+      }
+      buildSparkle(pl.fxOil, 0, -66, 0, oil);
+    } else {
+      /* ---------- Lv.6+: 첨단 퓨전 오일 플랜트 (금빛 트림 + 발광 코어 + 플레어) ---------- */
+      fillRR(ctx, -24, -8, 48, 9, 3, vgrad(ctx, -8, 1, "#4c5c7a", "#1a2334"), ink, 1.7);
+      ctx.save(); ctx.globalAlpha = .85; ctx.fillStyle = gold; ctx.fillRect(-22, -7.4, 44, 1.5); ctx.restore();
+      /* 좌우 저장 탱크 */
+      [-1, 1].forEach(function(sg){
+        var tx2 = sg * 15.4;
+        fillRR(ctx, tx2 - 6.4, -30, 12.8, 22, 3, vgrad(ctx, -30, -8, "#d9c6ac", "#6f5136"), ink, 1.4);
+        ctx.fillStyle = "rgba(255,230,190,.35)"; ctx.fillRect(tx2 - 5, -28.4, 1.5, 18);
+        ctx.fillStyle = gold; ctx.fillRect(tx2 - 6.4, -22.4, 12.8, 1.5);
+        ctx.fillStyle = oil; ctx.fillRect(tx2 - 1.2, -19, 2.4, 7.4);
+      });
+      /* 중앙 퓨전 코어 컬럼 */
+      fillRR(ctx, -7.6, -48, 15.2, 40, 4, vgrad(ctx, -48, -8, "#b6c3d8", "#2a3548"), ink, 1.6);
+      ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fillRect(-6.2, -46, 1.6, 36);
+      ctx.fillStyle = gold; ctx.fillRect(-7.6, -34, 15.2, 1.6); ctx.fillRect(-7.6, -20, 15.2, 1.6);
+      /* 발광 코어 (주황·금빛 플라즈마) */
+      var coreY = -58;
+      glowDot(0, coreY, 26, oilGlow + ".38)", .75 + .25 * Math.sin(now / 140));
+      glowDot(0, coreY, 16, "rgba(255,225,130,.5)", .6 + .3 * Math.sin(now / 95));
+      var cg = ctx.createRadialGradient(-1.6, coreY - 2, 1, 0, coreY, 9.4 + Math.sin(now / 120) * .7);
+      cg.addColorStop(0, "#ffffff"); cg.addColorStop(.3, "#fff2c0"); cg.addColorStop(.62, oil);
+      cg.addColorStop(.88, "rgba(200,80,30,.55)"); cg.addColorStop(1, "rgba(120,40,10,.1)");
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, coreY, 9.4 + Math.sin(now / 120) * .7, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.82)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, coreY, 9.4, 0, 7); ctx.stroke();
+      /* 코어 회전 링 2겹 */
+      for(var fr = 0; fr < 2; fr++){
+        var fa2 = now / (400 + fr * 80) * (fr % 2 ? -1 : 1) + fr * 1.1;
+        ctx.save(); ctx.translate(0, coreY); ctx.rotate(fa2 * .32);
+        ctx.strokeStyle = fr === 1 ? "rgba(255,225,130,.9)" : oil; ctx.lineWidth = 1.7;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14.6 - fr * 1.8, 4.4 - fr * .5, 0, 0, 7); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,.78)"; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14.6 - fr * 1.8, 4.4 - fr * .5, 0, Math.PI * 1.06, Math.PI * 1.62); ctx.stroke();
+        ctx.restore();
+      }
+      /* 지지 암 */
+      beam(-7.6, -40, -11.4, -52, 1.8, steel); beam(7.6, -40, 11.4, -52, 1.8, steel);
+      /* 파이프 + 밸브 */
+      beam(-15.4, -14, -7.6, -14, 1.8, steel); beam(15.4, -14, 7.6, -14, 1.8, steel);
+      /* 플레어 스택 + 푸른·주황 불꽃 */
+      fillRR(ctx, -20.4, -44, 4.2, 38, 1.5, vgrad(ctx, -44, -6, steelL, steelD), ink, 1.2);
+      var fk3 = .7 + .3 * Math.sin(now / 64) + .1 * Math.sin(now / 29);
+      glowDot(-18.3, -50, 18, oilGlow + (.42 * fk3).toFixed(2) + ")", .9);
+      glowDot(-18.3, -50, 10, "rgba(120,220,255,.4)", .6 + .3 * Math.sin(now / 110));
+      ctx.fillStyle = "rgba(255,150,60,.92)";
+      ctx.beginPath(); ctx.moveTo(-20.6, -44); ctx.quadraticCurveTo(-20.8, -55 * fk3, -18.3, -63 * fk3);
+      ctx.quadraticCurveTo(-15.8, -54, -16, -44); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,240,170,.95)";
+      ctx.beginPath(); ctx.moveTo(-19.4, -44); ctx.quadraticCurveTo(-19.4, -50 * fk3, -18.3, -54 * fk3);
+      ctx.quadraticCurveTo(-17, -49, -17.2, -44); ctx.closePath(); ctx.fill();
+      /* 상단 링 + 금빛 안테나 */
+      ctx.strokeStyle = gold; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(0, coreY - 13, 6.4, 2.2, 0, 0, 7); ctx.stroke();
+      if(lv >= 7){
+        ctx.strokeStyle = "rgba(255,225,130,.9)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(0, coreY, 13.4, 0, 7); ctx.stroke();
+      }
+      buildSparkle(pl.fxOil, 0, -72, 0, oil);
+    }
+    ctx.restore();
+  })();
 }
 
 /* ---------- 수비 포탑 ---------- */
+/* 적 포탑 건설/증설 반짝임: 솟아오르는 빛기둥 + 퍼지는 충격 링 + 별 반짝이 */
+function drawTurretSparkle(x, fx, col){
+  if(!(fx > 0)) return;
+  var k = 1 - Math.min(1, Math.max(0, fx) / 1.25), a = 1 - k;
+  if(a <= 0) return;
+  var top = GROUND - 122, bottom = GROUND - 6;
+  ctx.save();
+  var g = ctx.createLinearGradient(0, bottom, 0, top - 26);
+  g.addColorStop(0, "rgba(255,170,130,0)");
+  g.addColorStop(.55, "rgba(255,214,176," + (.36 * a).toFixed(3) + ")");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g; ctx.fillRect(x - 15, top - 26, 30, bottom - top + 26);
+  for(var i = 0; i < 2; i++){
+    var kk = Math.max(0, Math.min(1, k * 1.3 - i * .28));
+    if(kk <= 0) continue;
+    ctx.globalAlpha = (1 - kk) * .95;
+    ctx.strokeStyle = i ? "#fff6c8" : col; ctx.lineWidth = 2.8 - kk * 1.8;
+    ctx.beginPath(); ctx.ellipse(x, bottom - 4, 10 + kk * 30, 3.6 + kk * 9, 0, 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  for(var s = 0; s < 10; s++){
+    var ph = (k * 1.5 + s * .37) % 1;
+    var sx = x + Math.sin(s * 2.4 + k * 3.2) * (9 + s * 1.7);
+    var sy = bottom - 4 - ph * (bottom - top + 14);
+    var sr = 2.2 + (s % 3) * 1.1;
+    ctx.globalAlpha = Math.max(0, (1 - ph) * a);
+    ctx.fillStyle = s % 2 ? "#fff6c8" : col;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - sr); ctx.lineTo(sx + sr * .28, sy - sr * .28); ctx.lineTo(sx + sr, sy);
+    ctx.lineTo(sx + sr * .28, sy + sr * .28); ctx.lineTo(sx, sy + sr); ctx.lineTo(sx - sr * .28, sy + sr * .28);
+    ctx.lineTo(sx - sr, sy); ctx.lineTo(sx - sr * .28, sy - sr * .28); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
 function drawTurret(x, side, now, lv){
   lv = lv || 0;
   var me = piOfSide(side) === myIdx, dir = side === "me" ? 1 : -1;
@@ -4705,6 +5216,7 @@ function drawUnit(u, now){
   var T = evoTone(me, L.stage);
   var body = T.body, dark = T.dark, light = T.light,
       accentL = T.trim, trim = T.trim, glow = T.glow;
+  var specI = (!u.preview && SPEC_DEFS[u.def.id]) ? specLv(upi, u.def.id) : 0;
   var assaultOn = !!G.players[upi] && (G.players[upi].assaultT || 0) > 0;
   if(u.flash > 0){ body = "#ffffff"; dark = "#ffd9a0"; light = "#ffffff"; trim = "#ffffff"; accentL = "#ffffff"; }
   var ink = "#050a16"; /* 더 깊은 외곽 콘트라스트 */
@@ -4734,6 +5246,21 @@ function drawUnit(u, now){
     aura.addColorStop(1, "rgba(" + T.rgb + ",0)");
     ctx.fillStyle = aura;
     ctx.beginPath(); ctx.arc(0, u.def.fly ? 0 : -24, auR, 0, 7); ctx.fill();
+  }
+  /* 유닛 특화 표식: 특화가 적용된 병종은 특화 색 오라 + 지면 링 (체급 고정) */
+  if(specI > 0){
+    var specCol2 = SPEC_DEFS[u.def.id].color;
+    var saR = 32, saA = (0.10 + specI * 0.03).toFixed(3);
+    var sAura = ctx.createRadialGradient(0, u.def.fly ? 0 : -22, 4, 0, u.def.fly ? 0 : -22, saR);
+    sAura.addColorStop(0, hexToRgba(specCol2, saA));
+    sAura.addColorStop(1, hexToRgba(specCol2, 0));
+    ctx.fillStyle = sAura;
+    ctx.beginPath(); ctx.arc(0, u.def.fly ? 0 : -22, saR, 0, 7); ctx.fill();
+    ctx.save();
+    ctx.globalAlpha = .55 + .25 * Math.sin(now / 220 + u.walk);
+    ctx.strokeStyle = specCol2; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(0, u.def.fly ? (GROUND - u.y + 3) / L.scale : 3.5, 24, 5.2, 0, 0, 7); ctx.stroke();
+    ctx.restore();
   }
   /* 그림자 */
   if(u.def.fly){
@@ -5823,6 +6350,17 @@ function drawUnit(u, now){
       }
     }
   }
+  /* 유닛 특화 단계 표식: 머리 위 특화 색 다이아 (진화 마름모 위쪽) */
+  if(specI > 0){
+    var sby = u.y - (u.def.fly ? 44 : 75) * L.scale;
+    var scol = SPEC_DEFS[u.def.id].color;
+    for(var sp2 = 0; sp2 < specI; sp2++){
+      var sbx = u.x + (sp2 - (specI - 1) / 2) * 7.2;
+      ctx.beginPath(); ctx.moveTo(sbx, sby - 3.2); ctx.lineTo(sbx + 2.8, sby); ctx.lineTo(sbx, sby + 3.2); ctx.lineTo(sbx - 2.8, sby); ctx.closePath();
+      ctx.fillStyle = scol; ctx.fill();
+      ctx.strokeStyle = "rgba(8,12,24,.85)"; ctx.lineWidth = .9; ctx.stroke();
+    }
+  }
 
   /* 체력바 */
   var ratio = Math.max(0, u.hp / u.maxHp);
@@ -6033,6 +6571,8 @@ function refreshUI(){
   var rushing = (G.rushLeft || 0) > 0;
   $("goldRate").textContent = "골드 +" + goldRate().toFixed(1) + "/초" + (rushing ? " 🔥" : "");
   $("energyRate").textContent = "에너지 +" + energyRate().toFixed(1) + "/초";
+  $("oilV").textContent = fmt(me.oil);
+  $("oilRate").textContent = "기름 +" + oilRate().toFixed(1) + "/초";
   var goldChip = document.querySelector(".res.gold");
   if(goldChip) goldChip.classList.toggle("rush", rushing);
   $("timeV").textContent = fmtTime(G.time);
@@ -6051,14 +6591,16 @@ function refreshUI(){
   $("speedBtn").title = isVersus() ? "배속은 혼자 하기에서만" : "게임 속도 (기본 1.25배 / 빠르게 2.5배)";
   $("pauseBtn").title = isVersus() ? "일시정지는 혼자 하기에서만" : "일시정지 (스페이스)";
 
-  $("mineInfo").textContent = "광산 Lv." + me.mineLv + " · 발전기 Lv." + me.genLv;
-  $("mineDesc").textContent = "클릭해 골드 획득";
-  $("mineGain").textContent = "+" + mineGain() + " 🪙";
+  $("mineInfo").textContent = "광산 Lv." + me.mineLv + " · 발전기 Lv." + me.genLv + " · 정유소 Lv." + me.oilLv;
+  $("mineDesc").textContent = "클릭해 골드·기름 획득";
+  $("mineGain").innerHTML = "+" + mineGain() + "🪙<br><span class='o'>+" + mineOilGain() + "🛢️</span>";
+  $("oilDesc").textContent = "기름 생산 " + oilRate().toFixed(1) + "/초";
   setBtnState($("mineBtn"), true, me.cds.mine / 0.35);
 
   var confs = [
     ["mine", "mineUpBtn", "mineLv", 70, me.mineLv - 1],
     ["gen", "genUpBtn", "genLv", 60, me.genLv - 1],
+    ["oil", "oilUpBtn", "oilLv", 100, me.oilLv - 1],
     ["atk", "atkUpBtn", "atkLv", 85, me.atkLv],
     ["arm", "armUpBtn", "armLv", 85, me.armLv],
     ["turret", "turretBtn", "turretLv", 120, me.turretLv]
@@ -6100,10 +6642,11 @@ function refreshUI(){
   var intel = "<b>" + (G.mode === "versus" ? "상대 구성" : "적 구성") + "</b> " + compText;
   if(G.mode === "solo" && G.waveTheme) intel += " · 이번 웨이브 <b>" + defById(G.waveTheme).name + "</b> 중심";
   if(G.mode === "versus") intel += " · 상대 공격 Lv." + foe.atkLv + " 장갑 Lv." + foe.armLv + " 포탑 Lv." + foe.turretLv;
+  if(G.mode === "solo") intel += " · 적 포탑 <b>" + turretCountFor(1) + "기</b>";
   if(counts.boss > 0) intel += " · <span style='color:#ff9d90'>☠️ 보스 ×" + counts.boss + "</span>";
   if(rec) intel += " → 상성 추천 <span class='recname'>" + rec.face + " " + rec.name + "</span>" +
-    " (<span class='up'>▲ " + defById(STRONG[rec.id]).name + " 강함</span>)";
-  else intel += " · 상성 <b>보병 ▶ 기갑차 ▶ 포병 ▶ 드론 ▶ 보병</b>";
+    " (<span class='up'>▲ " + counterListHTML(STRONG_LIST[rec.id] || []) + " 강함</span>)";
+  else intel += " · 상성 <b>보병 ▶ 기갑차 ▶ 드론 ▶ 포병 ▶ 보병</b>";
   /* 중앙 거점 · 골드 러시 · 일제 돌격 상태 */
   var o = G.obj || {cap:0, owner:-1};
   var objTxt;
@@ -6121,13 +6664,34 @@ function refreshUI(){
     var isRec = !!rec && rec.id === u.id;
     btn.classList.toggle("rec", isRec);
     btn.querySelector(".recbadge").textContent = isRec ? "★ 추천" : "";
-    btn.querySelector("[data-cost]").innerHTML = costHTML(u.gold, u.energy);
+    btn.querySelector("[data-cost]").innerHTML = costHTML(u.gold, u.energy, u.oil || 0);
     var cnt = myUnits().filter(function(x){ return x.def === u; }).length;
     btn.querySelector("[data-cnt]").textContent = cnt ? "×" + cnt : "";
     btn.style.borderColor = evoStage >= 4 ? "#ffc94d" : (evoStage >= 2 ? "#42f5c8" : "");
     btn.style.boxShadow = evoStage >= 4 ? "inset 0 1px 0 #ffffff1a,0 0 14px #ffc94d55"
       : (evoStage >= 2 ? "inset 0 1px 0 #ffffff1a,0 0 9px #42f5c838" : "");
-    setBtnState(btn, canAfford(myIdx, u.gold, u.energy) && myUnits().length < POP_CAP, 0);
+    setBtnState(btn, canAfford(myIdx, u.gold, u.energy, u.oil || 0) && myUnits().length < POP_CAP, 0);
+  });
+
+  /* 유닛 특화 연구 버튼 상태 */
+  UNITS.forEach(function(u){
+    var d = SPEC_DEFS[u.id], lv = (me.spec && me.spec[u.id]) || 0, btn = specBtnEls[u.id];
+    if(!btn) return;
+    $("specLv-" + u.id).textContent = lv >= SPEC_MAX ? "MAX" : "Lv." + lv + "/" + SPEC_MAX;
+    $("specDesc-" + u.id).textContent = specEffectText(u.id, lv);
+    var c = specCost(u.id, lv);
+    var cEl = $("specCost-" + u.id);
+    if(lv >= SPEC_MAX){
+      cEl.innerHTML = '<span class="g">최대</span>';
+      setBtnState(btn, false, 0);
+      btn.title = d.name + " · 최대 레벨";
+    } else {
+      cEl.innerHTML = costHTML(c.gold, c.energy, c.oil);
+      setBtnState(btn, canAfford(myIdx, c.gold, c.energy, c.oil), 0);
+      btn.title = d.name + " Lv." + (lv + 1) + " → " + specEffectText(u.id, lv + 1);
+    }
+    btn.classList.toggle("specon", lv > 0);
+    btn.style.borderColor = lv > 0 ? d.color : "";
   });
 
   setBtnState($("missileBtn"), canAfford(myIdx, 0, 60) && me.cds.missile <= 0, me.cds.missile / 16);
@@ -6286,6 +6850,7 @@ $("soundBtn").addEventListener("click", function(){
 $("mineBtn").addEventListener("click", function(){ dispatch({t:"mine"}); });
 $("mineUpBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"mine"}); });
 $("genUpBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"gen"}); });
+$("oilUpBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"oil"}); });
 $("atkUpBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"atk"}); });
 $("armUpBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"arm"}); });
 $("turretBtn").addEventListener("click", function(){ dispatch({t:"upgrade", kind:"turret"}); });
@@ -6331,9 +6896,11 @@ document.addEventListener("keydown", function(ev){
   if(k === " "){ ev.preventDefault(); if(playing() || G.state === "paused") togglePause(); return; }
   if(!playing()) return;
   if(k >= "1" && k <= "4") dispatch({t:"summon", id:UNITS[Number(k) - 1].id});
+  else if(k >= "5" && k <= "8") dispatch({t:"spec", id:UNITS[Number(k) - 5].id});
   else if(k === "q") dispatch({t:"mine"});
   else if(k === "w") dispatch({t:"upgrade", kind:"mine"});
   else if(k === "e") dispatch({t:"upgrade", kind:"gen"});
+  else if(k === "r") dispatch({t:"upgrade", kind:"oil"});
   else if(k === "a") dispatch({t:"upgrade", kind:"atk"});
   else if(k === "s") dispatch({t:"upgrade", kind:"arm"});
   else if(k === "d") dispatch({t:"upgrade", kind:"turret"});
@@ -6578,10 +7145,12 @@ function snapshot(){
     }),
     rushLeft:G.rushLeft, rushT:G.rushT, crateT:G.crateT, bossSpawnT:G.bossSpawnT || 0,
     players:G.players.map(function(pl){
-      return {gold:pl.gold, energy:pl.energy, goldEarned:pl.goldEarned,
-        kills:pl.kills, lost:pl.lost, mineLv:pl.mineLv, genLv:pl.genLv,
+      return {gold:pl.gold, energy:pl.energy, oil:pl.oil, goldEarned:pl.goldEarned, oilEarned:pl.oilEarned || 0,
+        kills:pl.kills, lost:pl.lost, mineLv:pl.mineLv, genLv:pl.genLv, oilLv:pl.oilLv,
         atkLv:pl.atkLv, armLv:pl.armLv, turretLv:pl.turretLv,
-        shieldT:pl.shieldT, assaultT:pl.assaultT || 0, fxMine:pl.fxMine || 0, fxGen:pl.fxGen || 0,
+        spec:{inf:(pl.spec && pl.spec.inf) || 0, tank:(pl.spec && pl.spec.tank) || 0,
+              arty:(pl.spec && pl.spec.arty) || 0, drone:(pl.spec && pl.spec.drone) || 0},
+        shieldT:pl.shieldT, assaultT:pl.assaultT || 0, fxMine:pl.fxMine || 0, fxGen:pl.fxGen || 0, fxOil:pl.fxOil || 0,
         baseTier:pl.baseTier || 0, fxBase:pl.fxBase || 0,
         cds:pl.cds, baseHp:pl.base.hp, baseMax:pl.base.max};
     }),
@@ -6590,11 +7159,11 @@ function snapshot(){
         flyY:u.flyY, hp:u.hp, maxHp:u.maxHp, baseHp:u.baseHp, dmg:u.dmg,
         walk:u.walk, flash:u.flash, recoil:u.recoil, evolveT:u.evolveT || 0,
         muzzleT:u.muzzleT || 0, aimX:u.aimX, aimY:u.aimY, aiming:u.aiming ? 1 : 0,
-        tilt:u.tilt || 0, dashT:u.dashT || 0, knockT:u.knockT || 0, boss:u.boss ? 1 : 0};
+        tilt:u.tilt || 0, dashT:u.dashT || 0, knockT:u.knockT || 0, boss:u.boss ? 1 : 0, burnT:u.burnT || 0};
     }),
     projs:G.projs.map(function(p){
       return {kind:p.kind, side:p.side, x:p.x, y:p.y, tx:p.tx, ty:p.ty,
-        t:p.t, dur:p.dur, dmg:p.dmg, splash:p.splash || 0, stage:p.stage || 0};
+        t:p.t, dur:p.dur, dmg:p.dmg, splash:p.splash || 0, stage:p.stage || 0, burn:p.burn || 0};
     }),
     parts:G.parts.slice(-220), floats:G.floats, tracers:G.tracers, rings:G.rings,
     announce:G.announceQ[1]
@@ -6614,12 +7183,14 @@ function applySnapshot(msg){
   if(msg.bossSpawnT != null) G.bossSpawnT = msg.bossSpawnT;
   msg.players.forEach(function(sp, pi){
     var pl = G.players[pi];
-    pl.gold = sp.gold; pl.energy = sp.energy; pl.goldEarned = sp.goldEarned;
+    pl.gold = sp.gold; pl.energy = sp.energy; pl.oil = sp.oil || 0;
+    pl.goldEarned = sp.goldEarned; pl.oilEarned = sp.oilEarned || 0;
     pl.kills = sp.kills; pl.lost = sp.lost;
-    pl.mineLv = sp.mineLv; pl.genLv = sp.genLv; pl.atkLv = sp.atkLv;
+    pl.mineLv = sp.mineLv; pl.genLv = sp.genLv; pl.oilLv = sp.oilLv || 1; pl.atkLv = sp.atkLv;
     pl.armLv = sp.armLv; pl.turretLv = sp.turretLv;
+    if(sp.spec) pl.spec = {inf:sp.spec.inf || 0, tank:sp.spec.tank || 0, arty:sp.spec.arty || 0, drone:sp.spec.drone || 0};
     pl.shieldT = sp.shieldT; pl.assaultT = sp.assaultT || 0; pl.cds = sp.cds;
-    pl.fxMine = sp.fxMine || 0; pl.fxGen = sp.fxGen || 0;
+    pl.fxMine = sp.fxMine || 0; pl.fxGen = sp.fxGen || 0; pl.fxOil = sp.fxOil || 0;
     if((sp.fxBase || 0) > (pl.fxBase || 0)) pl.fxBase = sp.fxBase;
     pl.base.hp = sp.baseHp; pl.base.max = sp.baseMax;
   });
@@ -6641,7 +7212,7 @@ function applySnapshot(msg){
     u.walk = su.walk; u.flash = su.flash; u.recoil = su.recoil; u.evolveT = su.evolveT;
     u.muzzleT = su.muzzleT || 0; u.aimX = su.aimX; u.aimY = su.aimY; u.aiming = su.aiming;
     u.tilt = su.tilt || 0; u.dashT = su.dashT || 0; u.knockT = su.knockT || 0;
-    u.boss = !!su.boss;
+    u.boss = !!su.boss; u.burnT = su.burnT || 0;
     return u;
   });
   G.projs = msg.projs; G.parts = msg.parts; G.floats = msg.floats;
@@ -6657,13 +7228,14 @@ function guestTick(dt){
   if(G.state === "playing"){
     G.time += dt;
     var me = meP();
-    me.gold += goldRate() * dt; me.energy += energyRate() * dt;
+    me.gold += goldRate() * dt; me.energy += energyRate() * dt; me.oil += oilRate() * dt;
     Object.keys(me.cds).forEach(function(k){ me.cds[k] = Math.max(0, me.cds[k] - dt); });
     G.players.forEach(function(pl){
       pl.shieldT = Math.max(0, pl.shieldT - dt);
       pl.assaultT = Math.max(0, (pl.assaultT || 0) - dt);
       pl.fxMine = Math.max(0, (pl.fxMine || 0) - dt);
       pl.fxGen = Math.max(0, (pl.fxGen || 0) - dt);
+      pl.fxOil = Math.max(0, (pl.fxOil || 0) - dt);
       pl.fxBase = Math.max(0, (pl.fxBase || 0) - dt);
     });
     /* 골드 러시·보급 상자 로컬 보간 */
