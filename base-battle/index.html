@@ -404,6 +404,14 @@
     .how{display:none}
   }
 
+  /* 자원 채취 버튼 강조: 로컬판처럼 바로 눈에 띄게 */
+  #mineBtn{border-color:var(--gold);
+    background:linear-gradient(180deg,#4a3a14,#2c2410);
+    box-shadow:inset 0 1px 0 #ffffff2a,0 0 0 1px var(--gold),0 0 14px #ffc94d55}
+  #mineBtn .t{color:var(--gold)}
+  #mineBtn .face{background:#ffc94d33}
+  #mineBtn:not(:disabled):hover{border-color:#ffe08a}
+
   /* ---------- 친구 대전 패널 (로컬판 시작 화면 아래 추가) ---------- */
   .hidden{display:none!important}
   .versus-panel{margin-top:14px;background:#0b122099;border:1px solid var(--line);
@@ -473,7 +481,7 @@
       </div>
     </div>
     <div class="announce"><span id="announceT"></span></div>
-    <div class="hintbar" id="hint">채굴로 골드를 모아 <b>보병</b>부터 출격시키세요</div>
+    <div class="hintbar" id="hint">자원 채취로 골드를 모아 <b>보병</b>부터 출격시키세요</div>
 
     <!-- Start overlay -->
     <div class="overlay" id="menuOv">
@@ -482,7 +490,7 @@
          적 기지를 먼저 무너뜨리면 승리합니다. 유닛마다 <b>강한 상대와 약한 상대</b>가 있으니
          적 구성을 보고 대응 유닛을 고르세요.</p>
       <div class="how">
-        <div><b>⛏️ 자원 획득</b>채굴 클릭 + 광산 자동 수입<br>적 처치 시 현상금</div>
+        <div><b>⛏️ 자원 획득</b>자원 채취 클릭 + 광산 자동 수입<br>적 처치 시 현상금</div>
         <div><b>⚔️ 공격</b>적 구성 보고 상성 유닛 출격<br>업그레이드하면 외형도 크게 진화</div>
         <div><b>🛡️ 수비</b>포탑 건설·강화, 기지 수리<br>에너지 실드와 미사일 폭격</div>
       </div>
@@ -549,7 +557,7 @@
       <div class="btns">
         <button class="act" id="mineBtn">
           <span class="face">⛏️</span>
-          <span class="tx"><span class="t">채굴하기</span><span class="d" id="mineDesc"></span></span>
+          <span class="tx"><span class="t">자원 채취하기</span><span class="d" id="mineDesc"></span></span>
           <span class="cost"><span class="g" id="mineGain"></span></span>
           <span class="key">Q</span><span class="cd"></span>
         </button>
@@ -623,7 +631,7 @@
   </div>
 
   <p class="foot">
-    <span class="kb"><b>조작법</b> · <kbd>1</kbd>~<kbd>4</kbd> 출격, <kbd>Q</kbd> 채굴, <kbd>W</kbd>/<kbd>E</kbd> 자원 시설,
+    <span class="kb"><b>조작법</b> · <kbd>1</kbd>~<kbd>4</kbd> 출격, <kbd>Q</kbd> 자원 채취, <kbd>W</kbd>/<kbd>E</kbd> 자원 시설,
     <kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> 업그레이드, <kbd>Z</kbd>/<kbd>X</kbd>/<kbd>C</kbd> 특수 작전, <kbd>스페이스</kbd> 일시정지<br></span>
     친구 대전에서는 웨이브·증원 없이 상대 플레이어와 같은 자원·조작으로 싸우고, 일시정지·배속은 혼자 하기에서만 됩니다.<br>
     상성은 <b>보병 ▶ 기갑차 ▶ 포병 ▶ 드론 ▶ 보병</b>(우세 ×1.6 · 열세 ×0.62) — <b>적 구성</b>과 <b>★추천</b> 표시를 보고 대응하세요.
@@ -751,11 +759,13 @@ var SFX = {
 function $(id){ return document.getElementById(id); }
 var cv = $("cv"), ctx = cv.getContext("2d");
 function fitCanvas(){
-  var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  var r = cv.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1);
   cv.width = Math.round(r.width * dpr);
   cv.height = Math.round(r.width * (H/W) * dpr);
 }
 window.addEventListener("resize", fitCanvas);
+window.addEventListener("orientationchange", function(){ setTimeout(fitCanvas, 120); });
+window.addEventListener("load", fitCanvas);
 
 /* 유닛 버튼 생성 */
 var unitBtnEls = {}, previewEls = {};
@@ -900,7 +910,7 @@ function spawnUnit(def, pi){
 }
 function unitY(u){
   if(u.def.fly) return u.flyY + Math.sin(G.time * 3 + u.walk) * 5;
-  return GROUND - 6 + u.lane * 13;
+  return GROUND + 4 + u.lane * 11; /* 지상 유닛 발이 도로(364~410) 안에 닿게 */
 }
 function missile(pi){
   var pl = G.players[pi], dir = pi === 0 ? 1 : -1;
@@ -2274,7 +2284,7 @@ function unitLevels(u){
   else { atk = G.players[pi].atkLv; arm = G.players[pi].armLv; }
   var wt = evoTier(atk), at = evoTier(arm);
   /* 유닛 크기 고정: 강해짐은 장비·광택·발광 코어·금빛 오라·마름모로 표현 */
-  return {atk:atk, arm:arm, wt:wt, at:at, stage:wt + at, scale:1};
+  return {atk:atk, arm:arm, wt:wt, at:at, stage:wt + at, scale:1.12};
 }
 function drawUnit(u, now){
   var me = (u.preview ? myIdx : piOfSide(u.side)) === myIdx, dir = u.side === "me" ? 1 : -1;
@@ -2308,7 +2318,7 @@ function drawUnit(u, now){
     ellipse(ctx, 0, (GROUND - u.y + 3) / L.scale, 19, 4.6, "rgba(0,0,0,.26)");
     ellipse(ctx, 0, (GROUND - u.y + 3) / L.scale, 11, 2.8, "rgba(0,0,0,.22)");
   } else {
-    ellipse(ctx, 0, 3.5, 21, 5.2, "rgba(0,0,0,.32)");
+    ellipse(ctx, 0, 3.5, 23, 5.6, "rgba(0,0,0,.42)");
   }
   /* 고단계 유닛 발밑 오라 */
   if(L.stage >= 4 && !u.def.fly){
@@ -2318,7 +2328,7 @@ function drawUnit(u, now){
     ctx.ellipse(0, 3, 25 + Math.sin(now / 240 + u.walk) * 2.4, 6, 0, 0, 7);
     ctx.stroke();
   }
-  var bob = u.def.fly ? 0 : Math.abs(Math.sin(u.walk)) * 2;
+  var bob = u.def.fly ? 0 : Math.abs(Math.sin(u.walk)) * 0.7;
   ctx.translate(-u.recoil * 2.6, -bob);
   ctx.lineCap = "round";
 
@@ -3155,7 +3165,7 @@ function resetMatch(){
   $("menuOv").hidden = true; $("resultOv").hidden = true;
   $("pauseBtn").textContent = "⏸️";
   $("rematchNote").textContent = "";
-  setHint("채굴로 골드를 모아 <b>보병</b>부터 출격시키세요");
+  setHint("자원 채취로 골드를 모아 <b>보병</b>부터 출격시키세요");
   announce("⚔️ 전투 시작!", "#ffc94d");
   beep(523,.16,"triangle",.07); setTimeout(function(){ beep(784,.2,"triangle",.07); }, 130);
   refreshUI();
@@ -3216,7 +3226,7 @@ function quitToMenu(notify){
   resultShown = false; previewStage = -1;
   $("menuOv").hidden = false; $("resultOv").hidden = true;
   $("pauseBtn").textContent = "⏸️";
-  setHint("채굴로 골드를 모아 <b>보병</b>부터 출격시키세요");
+  setHint("자원 채취로 골드를 모아 <b>보병</b>부터 출격시키세요");
   refreshUI();
 }
 function rematchRequest(){
