@@ -120,6 +120,13 @@
   }
   .icon-btn svg { width: 21px; height: 21px; }
   .icon-btn:active { transform: scale(.94); }
+  .exit-btn {
+    width: auto; padding: 0 14px 0 11px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "Jua", sans-serif; font-size: 17px; letter-spacing: .02em;
+    background: rgba(136,19,55,.72); border-color: rgba(253,164,175,.65);
+  }
+  .exit-btn svg { width: 19px; height: 19px; flex: none; }
 
   /* ---------- Overlay (menu / game over) ---------- */
   .overlay {
@@ -557,8 +564,9 @@
       <button class="icon-btn" id="soundBtn" aria-label="소리 켜기/끄기" title="소리">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
       </button>
-      <button class="icon-btn" id="menuBtn" aria-label="처음 화면으로" title="처음 화면">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <button class="icon-btn exit-btn" id="menuBtn" type="button" aria-label="게임 나가기 — 메뉴로 돌아가기" title="나가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        나가기
       </button>
     </div>
 
@@ -573,7 +581,7 @@
             <span class="small">혼자서 컴퓨터 탱크와<br>포격 대결</span>
           </button>
           <button class="mode-card" id="mode2p" type="button">
-            <span class="big">2인 대전</span>
+            <span class="big">대전</span>
             <span class="small">같은 화면에서 둘이<br>번갈아 쏘기</span>
           </button>
           <button class="mode-card" id="modeOnline" type="button">
