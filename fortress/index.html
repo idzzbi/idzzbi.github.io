@@ -726,22 +726,24 @@
   var GRAVITY = 430;                 // px/s^2
   var WIND_ACCEL = 15;               // 바람 1당 가속도
 
+  /* 밸런스: 일반탄 직격 기준 전 탱크 3~4발, 특수무기 정중앙 명중 시 총 36~45 피해로 맞춤.
+     중전차(체력·화력 과잉)와 박격포(폭발범위 과잉)는 낮추고, 경전차와 캐논 특수무기는 올림. */
   var WEAPONS = {
     normal:   { label: "일반탄", radius: 44, damage: 34, speedMul: 1.0,  shellR: 6, color: "#1f2937" },
-    starlet:  { label: "별조각", radius: 35, damage: 20, speedMul: 1.0,  shellR: 5, color: "#155e75" },
-    quakelet: { label: "지진파", radius: 42, damage: 18, speedMul: 1.0,  shellR: 6, color: "#92400e" },
-    bomblet:  { label: "새끼폭탄", radius: 34, damage: 16, speedMul: 1.0, shellR: 5, color: "#7c2d12" }
+    starlet:  { label: "별조각", radius: 40, damage: 26, speedMul: 1.0,  shellR: 5, color: "#155e75" },
+    quakelet: { label: "지진파", radius: 38, damage: 14, speedMul: 1.0,  shellR: 6, color: "#92400e" },
+    bomblet:  { label: "새끼폭탄", radius: 30, damage: 12, speedMul: 1.0, shellR: 5, color: "#7c2d12" }
   };
   /* 탱크별 특수무기 — 각 5회 사용 */
   var SPECIALS = {
     cannon: { icon: "★", label: "스타버스트", desc: "별 5개로 분열",
-              radius: 38, damage: 22, speedMul: 1.02, shellR: 8.5 },
+              radius: 42, damage: 30, speedMul: 1.02, shellR: 8.5 },
     heavy:  { icon: "♛", label: "왕관 지진탄", desc: "대폭발+지진파",
-              radius: 76, damage: 46, speedMul: 0.92, shellR: 11 },
+              radius: 64, damage: 38, speedMul: 0.92, shellR: 11 },
     light:  { icon: "⚡", label: "번개 5연사", desc: "번개탄 5발 연사",
-              radius: 30, damage: 16, speedMul: 1.13, shellR: 5.5 },
+              radius: 30, damage: 15, speedMul: 1.13, shellR: 5.5 },
     mortar: { icon: "✿", label: "솥단지 융단폭격", desc: "새끼폭탄 6개",
-              radius: 54, damage: 30, speedMul: 0.9, shellR: 10 }
+              radius: 48, damage: 26, speedMul: 0.9, shellR: 10 }
   };
   function weaponDef(weaponKey, tankKey) {
     if (weaponKey === "special") return SPECIALS[tankKey] || SPECIALS.cannon;
@@ -751,26 +753,26 @@
   var TANKS = {
     cannon: {
       label: "캐논", nick: "캡틴 스타", stat: "체력 100 · 화력 보통",
-      maxHp: 100, fuel: 135, dmgMul: 1.0, radiusMul: 1.0, speedMul: 1.0, windMul: 1.0,
+      maxHp: 100, fuel: 140, dmgMul: 1.0, radiusMul: 1.0, speedMul: 1.0, windMul: 1.0,
       charge: 56, scale: 1.22, bodyW: 56, bodyH: 16, turretW: 34, turretH: 12, wheels: 5,
       barrelLen: 47, barrelW: 9, pivotH: 32, hitR: 29, labelH: 86, accent: "#67e8f9"
     },
     heavy: {
-      label: "중전차", nick: "철벽 대왕", stat: "체력 145 · 화력 강함",
-      maxHp: 145, fuel: 85, dmgMul: 1.25, radiusMul: 1.12, speedMul: 0.96, windMul: 0.8,
-      charge: 42, scale: 1.38, bodyW: 63, bodyH: 18, turretW: 41, turretH: 13, wheels: 6,
+      label: "중전차", nick: "철벽 대왕", stat: "체력 118 · 화력 강함",
+      maxHp: 118, fuel: 90, dmgMul: 1.15, radiusMul: 1.05, speedMul: 0.96, windMul: 0.85,
+      charge: 50, scale: 1.38, bodyW: 63, bodyH: 18, turretW: 41, turretH: 13, wheels: 6,
       barrelLen: 46, barrelW: 13, pivotH: 36, hitR: 34, labelH: 97, accent: "#fbbf24"
     },
     light: {
-      label: "경전차", nick: "질주 번개", stat: "체력 78 · 이동 많음",
-      maxHp: 78, fuel: 220, dmgMul: 0.85, radiusMul: 0.92, speedMul: 1.06, windMul: 1.15,
-      charge: 76, scale: 1.04, bodyW: 52, bodyH: 13, turretW: 28, turretH: 10, wheels: 4,
+      label: "경전차", nick: "질주 번개", stat: "체력 86 · 이동 많음",
+      maxHp: 86, fuel: 215, dmgMul: 0.95, radiusMul: 0.98, speedMul: 1.06, windMul: 1.05,
+      charge: 64, scale: 1.04, bodyW: 52, bodyH: 13, turretW: 28, turretH: 10, wheels: 4,
       barrelLen: 56, barrelW: 6.5, pivotH: 29, hitR: 25, labelH: 80, accent: "#a3e635"
     },
     mortar: {
-      label: "박격포", nick: "폭탄 솥단지", stat: "체력 92 · 폭발 넓음",
-      maxHp: 92, fuel: 115, dmgMul: 1.08, radiusMul: 1.35, speedMul: 0.9, windMul: 0.75,
-      charge: 48, scale: 1.2, bodyW: 54, bodyH: 16, turretW: 37, turretH: 16, wheels: 5,
+      label: "박격포", nick: "폭탄 솥단지", stat: "체력 96 · 폭발 넓음",
+      maxHp: 96, fuel: 120, dmgMul: 1.05, radiusMul: 1.25, speedMul: 0.92, windMul: 0.8,
+      charge: 52, scale: 1.2, bodyW: 54, bodyH: 16, turretW: 37, turretH: 16, wheels: 5,
       barrelLen: 36, barrelW: 16, pivotH: 33, hitR: 30, labelH: 90, accent: "#fb923c"
     }
   };
@@ -1320,7 +1322,7 @@
     shotDamage = [0, 0];
     var now = performance.now();
     if (wk === "special" && p.tankKey === "light") {
-      [-4.4, -2.2, 0, 2.2, 4.4].forEach(function (off, i) {
+      [-3.6, -1.8, 0, 1.8, 3.6].forEach(function (off, i) {
         pendingShots.push({ at: now + i * 135, angle: p.angle + off, power: p.power, weapon: wk, owner: current });
       });
     } else {
@@ -1412,7 +1414,7 @@
           sh.split = true;
           stopWhistle(sh);
           floaters.push({ x: sh.x, y: sh.y - 26, text: "★ 스타버스트!", color: "#67e8f9", life: 1.1, vy: -30, big: true });
-          [-165, -82, 0, 82, 165].forEach(function (dvx) {
+          [-96, -48, 0, 48, 96].forEach(function (dvx) {
             shells.push({
               x: sh.x, y: sh.y, vx: sh.vx + dvx, vy: sh.vy - 55,
               weapon: "starlet", owner: sh.owner, tankKey: sh.tankKey, windMul: sh.windMul,
@@ -1550,7 +1552,7 @@
     // ✿ 솥단지 융단폭격: 새끼폭탄 6개가 튀어올라 주변을 덮음
     if (isSpecial && ownerTankKey === "mortar") {
       floaters.push({ x: x, y: y - 64, text: "✿ 융단폭격!", color: "#fb923c", life: 1.1, vy: -30, big: true });
-      [-215, -130, -45, 45, 130, 215].forEach(function (dvx, bj) {
+      [-170, -102, -34, 34, 102, 170].forEach(function (dvx, bj) {
         shells.push({
           x: x, y: y - 14, vx: dvx + rand(-18, 18), vy: rand(-330, -255),
           weapon: "bomblet", owner: owner, tankKey: ownerTankKey, windMul: ownerTank.windMul,
@@ -1816,7 +1818,7 @@
     var me = players[1], foe = players[0];
     // 무기 선택
     var wk = "normal";
-    if (me.ammo.special > 0 && (foe.hp <= 58 || Math.random() < 0.38)) wk = "special";
+    if (me.ammo.special > 0 && (foe.hp <= 46 || Math.random() < 0.38)) wk = "special";
     me.weapon = wk;
 
     var best = null;
