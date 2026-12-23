@@ -1,0 +1,8 @@
+{
+  "description": "슬랙 #에이전트-지시 채널에 에이전트들을 초대하고 지시를 보내고 결과를 받는 공간.",
+  "entry": "client/dist/index.html",
+  "name": "슬랙 에이전트 지시실",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "seulraeg-eijeonteu-jisisil"
+}
