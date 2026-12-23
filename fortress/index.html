@@ -493,14 +493,21 @@
   }
   .code-input:focus { border-color: #a3e635; }
   .room-code {
-    display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 11px;
+    display: none; flex-direction: column; align-items: stretch; gap: 9px; margin-top: 11px;
     background: rgba(2,6,23,.55); border: 2px dashed rgba(163,230,53,.65);
-    border-radius: 13px; padding: 9px 12px;
+    border-radius: 13px; padding: 11px 12px;
   }
   .room-code.show { display: flex; }
+  .room-code .rc-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .room-code .rc-label { font-size: 12px; font-weight: 900; color: #a5b4fc; }
   .room-code .rc-value { font-family: "Jua", sans-serif; font-size: 30px; letter-spacing: .24em; color: #d9f99d; }
-  .room-code .online-btn { margin-left: auto; padding: 8px 13px; min-height: 40px; font-size: 15px; }
+  .room-code .rc-link {
+    display: block; font-size: 13px; font-weight: 700; color: #bae6fd; line-height: 1.5;
+    word-break: break-all; user-select: all; -webkit-user-select: all;
+    background: rgba(56,189,248,.10); border-radius: 9px; padding: 8px 10px;
+  }
+  .room-code .rc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .room-code .rc-actions .online-btn { width: 100%; padding: 10px 13px; min-height: 44px; font-size: 16px; }
   .online-status { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #fde68a; line-height: 1.5; word-break: keep-all; }
   .online-status.ok { color: #bef264; }
   @media (max-width: 720px) {
@@ -571,21 +578,27 @@
           </button>
           <button class="mode-card" id="modeOnline" type="button">
             <span class="big">온라인 초대</span>
-            <span class="small">방 코드로 친구를<br>초대해 대전</span>
+            <span class="small">초대 링크로 친구를<br>초대해 대전</span>
           </button>
         </div>
         <div class="online-box" id="onlineBox" hidden>
           <div class="online-title">친구 초대 대전</div>
-          <p class="online-desc">한 명이 방을 만들고 <b>방 코드</b>를 알려주면, 친구가 같은 페이지에서 코드를 입력해 입장해요. 방장이 블루, 손님이 레드예요.</p>
+          <p class="online-desc">한 명이 방을 만들고 <b>초대 링크</b>를 보내면, 친구는 링크를 열어 입장하기만 누르면 돼요. 방 코드를 직접 입력해도 입장할 수 있어요. 방장이 블루, 손님이 레드예요.</p>
           <div class="online-row">
             <button class="online-btn" id="createRoomBtn" type="button">방 만들기</button>
             <input class="code-input" id="roomCodeInput" maxlength="6" placeholder="방 코드" autocomplete="off" autocapitalize="characters" aria-label="방 코드 입력">
             <button class="online-btn ghost" id="joinRoomBtn" type="button">입장하기</button>
           </div>
           <div class="room-code" id="roomCodeBox">
-            <span class="rc-label">내 방 코드</span>
-            <span class="rc-value" id="roomCodeValue">------</span>
-            <button class="online-btn" id="copyCodeBtn" type="button">코드 복사</button>
+            <div class="rc-head">
+              <span class="rc-label">내 방 코드</span>
+              <span class="rc-value" id="roomCodeValue">------</span>
+            </div>
+            <span class="rc-link" id="inviteLinkText">https://idzzbi.github.io/fortress/?room=------</span>
+            <div class="rc-actions">
+              <button class="online-btn" id="copyLinkBtn" type="button">링크 복사</button>
+              <button class="online-btn ghost" id="shareLinkBtn" type="button">공유하기</button>
+            </div>
           </div>
           <p class="online-status" id="onlineStatus">방을 만들거나 친구의 방 코드를 입력하세요.</p>
         </div>
@@ -612,7 +625,7 @@
           </div>
         </div>
         <button class="start-btn" id="startBtn" type="button">전투 시작!</button>
-        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 버튼으로 자리도 옮길 수 있어요. 대형탄·3연사는 아껴 쓰세요.<br>온라인 초대: 방 코드만 알려주면 친구와 실시간 대전!</p>
+        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 버튼으로 자리도 옮길 수 있어요. 대형탄·3연사는 아껴 쓰세요.<br>온라인 초대: 초대 링크를 보내면 친구와 실시간 대전!</p>
       </div>
     </div>
 
@@ -770,7 +783,8 @@
     tankPick: [$("tankPick0"), $("tankPick1")], tankSide1: $("tankSide1"), tankSide0: $("tankSide0"), tankRow1: $("tankRow1"),
     modeOnline: $("modeOnline"), onlineBox: $("onlineBox"), onlineStatus: $("onlineStatus"),
     createRoomBtn: $("createRoomBtn"), joinRoomBtn: $("joinRoomBtn"), roomCodeInput: $("roomCodeInput"),
-    roomCodeBox: $("roomCodeBox"), roomCodeValue: $("roomCodeValue"), copyCodeBtn: $("copyCodeBtn"),
+    roomCodeBox: $("roomCodeBox"), roomCodeValue: $("roomCodeValue"), inviteLinkText: $("inviteLinkText"),
+    copyLinkBtn: $("copyLinkBtn"), shareLinkBtn: $("shareLinkBtn"),
     fireBtn: $("fireBtn"), fireHint: $("fireHint"), fuelFill: $("fuelFill"),
     cntBig: $("cntBig"), cntTriple: $("cntTriple"),
     logLine: $("logLine"), soundBtn: $("soundBtn"), menuBtn: $("menuBtn")
@@ -3416,6 +3430,9 @@
     return code;
   }
   function roomPeerId(code) { return "idzzbi-fortress-" + code.toLowerCase(); }
+  function inviteLink() {
+    return "https://idzzbi.github.io/fortress/?room=" + encodeURIComponent(online.code);
+  }
   function sendOnline(msg) {
     if (online.conn && online.conn.open) {
       try { online.conn.send(msg); } catch (e) { /* 무시 */ }
@@ -3607,9 +3624,10 @@
     online.peer = peer;
     peer.on("open", function () {
       els.roomCodeValue.textContent = online.code;
+      els.inviteLinkText.textContent = inviteLink();
       els.roomCodeBox.classList.add("show");
-      setOnlineStatus("방이 열렸어요! 방 코드 " + online.code + " 를 친구에게 알려주세요. 친구가 같은 페이지에서 코드를 입력하면 입장해요.", true);
-      log("방 코드 <b>" + online.code + "</b> — 친구를 기다리는 중…");
+      setOnlineStatus("방이 열렸어요! 초대 링크를 복사하거나 공유해서 친구에게 보내세요. 친구는 링크를 열어 입장하기만 누르면 돼요.", true);
+      log("초대 링크를 친구에게 보내세요 — 친구를 기다리는 중…");
       updateOnlineUI();
     });
     peer.on("connection", function (conn) {
@@ -3659,19 +3677,56 @@
   els.roomCodeInput.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); joinRoom(); }
   });
-  els.copyCodeBtn.addEventListener("click", function () {
-    if (!online.code) return;
-    var done = function () {
-      els.copyCodeBtn.textContent = "복사됨!";
-      setTimeout(function () { els.copyCodeBtn.textContent = "코드 복사"; }, 1600);
+  function copyInviteLink(done) {
+    var link = inviteLink();
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = link;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) { /* 무시 */ }
+      document.body.removeChild(ta);
+      done();
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(online.code).then(done, done);
+      navigator.clipboard.writeText(link).then(done, fallback);
     } else {
-      els.roomCodeInput.value = online.code;
-      els.roomCodeInput.select();
-      try { document.execCommand("copy"); } catch (e) { /* 무시 */ }
-      done();
+      fallback();
+    }
+  }
+  els.copyLinkBtn.addEventListener("click", function () {
+    if (!online.code) return;
+    copyInviteLink(function () {
+      els.copyLinkBtn.textContent = "링크 복사됨!";
+      setOnlineStatus("초대 링크를 복사했어요. 친구에게 붙여넣어 보내세요: " + inviteLink(), true);
+      setTimeout(function () { els.copyLinkBtn.textContent = "링크 복사"; }, 1600);
+    });
+  });
+  els.shareLinkBtn.addEventListener("click", function () {
+    if (!online.code) return;
+    var link = inviteLink();
+    if (navigator.share) {
+      navigator.share({
+        title: "포트리스 친구 초대",
+        text: "포트리스 한 판 하자! 링크를 열고 입장하기를 눌러줘. (방 코드 " + online.code + ")",
+        url: link
+      }).then(function () {
+        setOnlineStatus("초대 링크를 공유했어요. 친구가 입장하면 전투를 시작할 수 있어요.", true);
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return; // 사용자가 공유를 취소함
+        copyInviteLink(function () {
+          setOnlineStatus("공유를 열지 못해 초대 링크를 복사했어요. 친구에게 붙여넣어 보내세요: " + link, true);
+        });
+      });
+    } else {
+      copyInviteLink(function () {
+        els.shareLinkBtn.textContent = "링크 복사됨!";
+        setOnlineStatus("이 기기는 공유를 지원하지 않아 초대 링크를 복사했어요. 친구에게 붙여넣어 보내세요: " + link, true);
+        setTimeout(function () { els.shareLinkBtn.textContent = "공유하기"; }, 1600);
+      });
     }
   });
   window.addEventListener("beforeunload", function () {
