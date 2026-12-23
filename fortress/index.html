@@ -1291,6 +1291,7 @@
     theme = THEMES[themeIdx];
     genTerrain();
     cancelCharge();
+    aimDrag = null;
     if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
     if (aiFireTimer) { clearTimeout(aiFireTimer); aiFireTimer = null; }
     aiMove = null;
@@ -1324,6 +1325,7 @@
 
   function startTurn(first) {
     state = "aim";
+    aimDrag = null;
     turnCount++;
     rollWind();
     var p = players[current];
@@ -1439,6 +1441,7 @@
       else p.ammo[wk]--;
     }
     state = "flying";
+    aimDrag = null;
     p.lastPower = p.power;
     p.markerManual = false;
     shotDamage = [0, 0];
@@ -4214,39 +4217,74 @@
     else if (e.code === "End") { e.preventDefault(); e.stopPropagation(); setMarkerPower(100); }
   });
 
-  // 캔버스 드래그 조준  // 캔버스 드래그 조준
-  var dragging = false;
+  // 캔버스 드래그 조준 — 누른 순간의 각도를 앵커로 상대 회전(뗐다 다시 눌러도 각도가 튀지 않음)
+  var aimDrag = null;   // { id, startAngle, lastPtrAngle, startX, startY, linear, accum }
   function canvasPos(e) {
     var r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return { x: 0, y: 0 };
     return {
       x: (e.clientX - r.left) / r.width * W,
       y: (e.clientY - r.top) / r.height * H
     };
   }
-  function dragAim(e) {
-    if (!isHumanTurn()) return;
-    var pos = canvasPos(e);
-    var p = players[current];
-    var dx = pos.x - p.x, dy = (p.y - 32) - pos.y;
-    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-    var angle = Math.atan2(dy, dx) * 180 / Math.PI;
-    if (angle < 0) angle = dx >= 0 ? 5 : 175;
+  function pivotOf(p) { return { x: p.x, y: p.y - (p.tank ? p.tank.pivotH : 32) }; }
+  function normDeg(d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+  function applyDragAngle(p, raw) {
+    var a = clamp(raw, 5, 175);
+    if (Math.abs(a - p.angle) < 0.05) return;
     p.turnFrom = null;
     p.turnTo = null;
-    p.angle = clamp(angle, 5, 175);
+    p.angle = a;
     syncUI();
     sendAim();
   }
+  function beginAimDrag(e) {
+    if (!isHumanTurn()) return;
+    var p = players[current];
+    var pos = canvasPos(e);
+    var pv = pivotOf(p);
+    var dx = pos.x - pv.x, dy = pv.y - pos.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    aimDrag = {
+      id: e.pointerId,
+      startAngle: p.angle,                        // 누른 순간의 각도를 그대로 이어받는다 (초기화·점프 없음)
+      lastPtrAngle: Math.atan2(dy, dx) * 180 / Math.PI,
+      startX: pos.x, startY: pos.y,
+      linear: dist < 30,                          // 피벗 바로 위를 누르면 위·아래 드래그로 미세 조절
+      accum: 0
+    };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+  }
+  function moveAimDrag(e) {
+    if (!aimDrag) return;
+    if (!isHumanTurn()) { aimDrag = null; return; }
+    var p = players[current];
+    var pos = canvasPos(e);
+    if (aimDrag.linear) {
+      var dirSign = p.facing >= 0 ? 1 : -1;
+      applyDragAngle(p, aimDrag.startAngle - (pos.y - aimDrag.startY) * 0.45 * dirSign);
+      return;
+    }
+    var pv = pivotOf(p);
+    var dx = pos.x - pv.x, dy = pv.y - pos.y;
+    if (dx * dx + dy * dy < 22 * 22) return;      // 피벗에 너무 가까우면 계산을 건너뜀
+    var aNow = Math.atan2(dy, dx) * 180 / Math.PI;
+    var step = normDeg(aNow - aimDrag.lastPtrAngle);
+    aimDrag.lastPtrAngle = aNow;
+    aimDrag.accum += step;
+    applyDragAngle(p, aimDrag.startAngle + aimDrag.accum);
+  }
+  function endAimDrag() { aimDrag = null; }       // 손을 떼도 각도는 그대로 유지
   canvas.addEventListener("pointerdown", function (e) {
     ensureAudio();
     if (!isHumanTurn()) return;
-    dragging = true;
-    canvas.setPointerCapture(e.pointerId);
-    dragAim(e);
+    if (aimDrag && aimDrag.id !== e.pointerId) return; // 한 손가락만 조준 드래그
+    beginAimDrag(e);
   });
-  canvas.addEventListener("pointermove", function (e) { if (dragging) dragAim(e); });
-  canvas.addEventListener("pointerup", function () { dragging = false; });
-  canvas.addEventListener("pointercancel", function () { dragging = false; });
+  canvas.addEventListener("pointermove", function (e) { if (aimDrag && aimDrag.id === e.pointerId) moveAimDrag(e); });
+  canvas.addEventListener("pointerup", function (e) { if (aimDrag && aimDrag.id === e.pointerId) endAimDrag(); });
+  canvas.addEventListener("pointercancel", function (e) { if (aimDrag && aimDrag.id === e.pointerId) endAimDrag(); });
+  canvas.addEventListener("lostpointercapture", function (e) { if (aimDrag && aimDrag.id === e.pointerId) endAimDrag(); });
 
   // 키보드
   document.addEventListener("keydown", function (e) {
@@ -4486,6 +4524,7 @@
     cancelCharge();
     aiAnim = null;
     aiMove = null;
+    aimDrag = null;
     hitstop = 0; hitBanner = null;
     state = "menu";
     shells.forEach(stopWhistle);
