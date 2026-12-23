@@ -296,11 +296,14 @@
 
   .power-row { grid-template-columns: 44px 1fr 64px; }
   .power-gauge {
-    position: relative; height: 30px; border-radius: 999px;
+    position: relative; height: 36px; border-radius: 999px;
     background: rgba(0,0,0,.45);
     box-shadow: inset 0 2px 5px rgba(0,0,0,.55);
     overflow: hidden; min-width: 0;
+    touch-action: none; user-select: none; -webkit-user-select: none;
   }
+  .power-gauge.editable { cursor: ew-resize; }
+  .power-gauge:focus-visible { outline: 3px solid #a3e635; outline-offset: 2px; }
   .power-gauge .power-fill {
     position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
     border-radius: 999px;
@@ -314,15 +317,30 @@
     background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), rgba(11,18,38,.55) calc(10% - 2px), rgba(11,18,38,.55) 10%);
   }
   .power-gauge .power-marker {
-    position: absolute; top: 2px; bottom: 2px; width: 3px; margin-left: -1.5px;
-    background: #fff; border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,.7);
-    display: none;
+    position: absolute; top: 2px; bottom: 2px; width: 4px; margin-left: -2px; z-index: 2;
+    background: #fff; border-radius: 2px; box-shadow: 0 0 5px rgba(0,0,0,.75);
+    display: none; pointer-events: none;
   }
-  .power-gauge .power-marker.flip::after { left: auto; right: 5px; }
+  /* 끌 수 있는 손잡이 동그라미 */
+  .power-gauge .power-marker::before {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: 15px; height: 15px; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff; border: 3px solid #0b1226;
+    box-shadow: 0 2px 7px rgba(0,0,0,.55);
+  }
+  .power-gauge .power-marker.flip::after { left: auto; right: 11px; }
   .power-gauge .power-marker::after {
-    content: "전"; position: absolute; top: 50%; left: 5px; transform: translateY(-50%);
-    font-size: 10px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+    content: attr(data-label); position: absolute; top: 50%; left: 11px; transform: translateY(-50%);
+    font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap;
+    background: rgba(11,18,38,.74); border: 1px solid rgba(255,255,255,.4);
+    padding: 1px 6px; border-radius: 999px;
   }
+  /* 직접 옮긴 포인트는 라임색으로 구분 */
+  .power-gauge .power-marker.manual { background: #a3e635; box-shadow: 0 0 9px rgba(163,230,53,.9); }
+  .power-gauge .power-marker.manual::before { background: #a3e635; }
+  .power-gauge .power-marker.manual::after { border-color: #a3e635; color: #d9f99d; }
+  .power-gauge .power-marker.dragging::before { width: 19px; height: 19px; background: #a3e635; }
   .fire-btn {
     border: 0; border-radius: 18px;
     background: linear-gradient(180deg, #fda4af, #e11d48 55%, #be123c);
@@ -634,7 +652,7 @@
           </div>
         </div>
         <button class="start-btn" id="startBtn" type="button">전투 시작!</button>
-        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 연료가 넉넉해졌으니 자리도 적극적으로 옮겨보세요.<br>특수무기는 탱크마다 다르고 <b>5회</b>까지 쓸 수 있어요.<br>온라인 초대: 초대 링크를 보내면 친구와 실시간 대전!</p>
+        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 연료가 넉넉해졌으니 자리도 적극적으로 옮겨보세요.<br>특수무기는 탱크마다 다르고 <b>5회</b>까지 쓸 수 있어요.<br>온라인 초대: 초대 링크를 보내면 친구와 실시간 대전!<br>파워 게이지를 눌러 끌면 <b>‘전’ 포인트</b>를 원하는 위치로 옮길 수 있어요.</p>
       </div>
     </div>
 
@@ -683,7 +701,7 @@
       </div>
       <div class="slider-row power-row">
         <span class="s-label">파워</span>
-        <div class="power-gauge" id="powerGauge" role="img" aria-label="파워 게이지">
+        <div class="power-gauge" id="powerGauge" role="slider" tabindex="0" aria-label="전 포인트: 파워 게이지를 눌러 끌면 이동" aria-valuemin="10" aria-valuemax="100" aria-valuenow="65">
           <div class="power-fill ghost" id="powerFill"></div>
           <div class="power-ticks"></div>
           <div class="power-marker" id="powerMarker"></div>
@@ -818,7 +836,7 @@
     winnerTitle: $("winnerTitle"), winnerEmoji: $("winnerEmoji"), scoreLine: $("scoreLine"), overSub: $("overSub"),
     angleSlider: $("angleSlider"),
     angleValue: $("angleValue"), powerValue: $("powerValue"),
-    powerFill: $("powerFill"), powerMarker: $("powerMarker"),
+    powerFill: $("powerFill"), powerMarker: $("powerMarker"), powerGauge: $("powerGauge"),
     tankTag: [$("tankTag0"), $("tankTag1")],
     tankPick: [$("tankPick0"), $("tankPick1")], tankSide1: $("tankSide1"), tankSide0: $("tankSide0"), tankRow1: $("tankRow1"),
     modeOnline: $("modeOnline"), onlineBox: $("onlineBox"), onlineStatus: $("onlineStatus"),
@@ -863,6 +881,7 @@
   var aiFireTimer = null;
   var selectedTank = ["cannon", "cannon"];
   var charging = false;
+  var markerDragging = false;  // '전' 포인트를 끄는 중
   var chargePower = 10;
   var chargePrevPower = 65;
   var chargeOsc = null;
@@ -887,13 +906,15 @@
       x: idx === 0 ? 130 : W - 130,
       y: 0, vy: 0, hp: tank.maxHp, maxHp: tank.maxHp,
       angle: idx === 0 ? 45 : 135,
-      power: 65, lastPower: null,
+      power: 65, lastPower: null, markerManual: false,
       fuel: tank.fuel, fuelMax: tank.fuel,
       weapon: "normal",
       ammo: { special: 5 },
       alive: true,
       facing: idx === 0 ? 1 : -1,      // 차체가 바라보는 방향 (이동 시 전환)
       faceAnim: idx === 0 ? 1 : -1,    // 전환 애니메이션 현재값 (-1..1)
+      turnFrom: null, turnTo: null,    // 방향전환 시 포신이 돌아가는 시작/목표 각도
+      turnFaceFrom: idx === 0 ? 1 : -1,
       recoil: 0,
       fallFrom: null,
       smokeT: 0,
@@ -1295,6 +1316,7 @@
     }
     state = "flying";
     p.lastPower = p.power;
+    p.markerManual = false;
     shotDamage = [0, 0];
     var now = performance.now();
     if (wk === "special" && p.tankKey === "light") {
@@ -1824,7 +1846,7 @@
     // 가끔 자리 이동 (연료 안에서)
     if (Math.random() < 0.45 && me.fuel > 10) {
       var dir = Math.random() < 0.6 ? -1 : 1;
-      me.facing = dir; // AI도 이동 방향으로 차체 전환
+      setFacing(me, dir, false); // AI도 이동 방향으로 차체+포신 전환
       var dist = randi(24, Math.min(100, me.fuel));
       var nx = clamp(me.x + dir * dist, 40, W - 40);
       if (Math.abs(groundAt(nx) - me.y) < 60) { me.x = nx; me.y = groundAt(nx); me.fuel -= dist; }
@@ -1849,10 +1871,28 @@
   }
 
   /* ================= 이동 ================= */
+  /* 방향전환: 차체만 돌지 않고 포신(포탑)도 같이 돈다.
+     각도를 거울처럼 뒤집어 고각은 유지한다 (예: 오른쪽 45° -> 왼쪽 135°).
+     animate면 차체가 돌아서는 동안 포신도 수직을 지나 부드럽게 회전한다. */
+  function setFacing(p, dir, animate) {
+    if (p.facing === dir) return;
+    p.facing = dir;
+    var target = (p.turnTo !== null && p.turnTo !== undefined) ? 180 - p.turnTo : 180 - p.angle;
+    target = clamp(target, 5, 175);
+    if (animate) {
+      p.turnFrom = p.angle;
+      p.turnTo = target;
+      p.turnFaceFrom = p.faceAnim;
+    } else {
+      p.angle = target;
+      p.turnFrom = null;
+      p.turnTo = null;
+    }
+  }
   function tryMove(dir) {
     if (!isHumanTurn()) return;
     var p = players[current];
-    p.facing = dir; // 이동 방향으로 차체 방향전환 (연료가 없어도 방향은 돌림)
+    setFacing(p, dir, true); // 이동 방향으로 차체+포신 방향전환 (연료가 없어도 방향은 돌림)
     if (p.fuel <= 0) { sendAim(); return; }
     var step = 4.2;
     var nx = clamp(p.x + dir * step, 36, W - 36);
@@ -1930,12 +1970,21 @@
     els.powerFill.classList.toggle("ghost", !charging && !aiAnim);
     els.powerFill.classList.toggle("hot", pw >= 82 && (charging || !!aiAnim));
     els.powerValue.textContent = Math.round(pw);
+    els.powerGauge.classList.toggle("editable", isHumanTurn());
+    els.powerGauge.setAttribute("aria-disabled", isHumanTurn() ? "false" : "true");
     if (p.lastPower === null || p.lastPower === undefined) {
       els.powerMarker.style.display = "none";
+      els.powerGauge.removeAttribute("aria-valuenow");
+      els.powerGauge.removeAttribute("aria-valuetext");
     } else {
+      var mk = clamp(Math.round(p.lastPower), 10, 100);
       els.powerMarker.style.display = "block";
-      els.powerMarker.style.left = clamp(p.lastPower, 0, 100) + "%";
-      els.powerMarker.classList.toggle("flip", p.lastPower > 86);
+      els.powerMarker.style.left = mk + "%";
+      els.powerMarker.classList.toggle("flip", mk > 82);
+      els.powerMarker.classList.toggle("manual", !!p.markerManual);
+      els.powerMarker.setAttribute("data-label", "전 " + mk);
+      els.powerGauge.setAttribute("aria-valuenow", mk);
+      els.powerGauge.setAttribute("aria-valuetext", "전 포인트 " + mk);
     }
     els.fireBtn.style.setProperty("--charge", (charging ? pw : 0) + "%");
     els.fireBtn.classList.toggle("hot", charging && pw >= 82);
@@ -2424,7 +2473,7 @@
     var faceScale = Math.abs(p.faceAnim) < 0.12
       ? (p.faceAnim < 0 || (p.faceAnim === 0 && p.facing < 0) ? -0.12 : 0.12)
       : p.faceAnim;
-    ctx.scale(faceScale, 1); // 이동 방향으로 차체 방향전환 (포신 각도는 그대로)
+    ctx.scale(faceScale, 1); // 이동 방향으로 차체 방향전환 (포신은 각도가 거울 전환되며 함께 회전)
     if (!p.alive) ctx.globalAlpha = 0.75;
 
     // 궤도 (종류별: 중전차는 두껍게, 경전차는 얇게)
@@ -2838,7 +2887,7 @@
       ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 1.3; ctx.stroke();
       ctx.fillStyle = p.bodyDark; // 모자 챙 (바라보는 쪽)
-      var brimDir = p.facing;
+      var brimDir = p.faceAnim < 0 ? -1 : 1; // 차체 전환과 같은 타이밍에 뒤집힘
       roundRect(px + brimDir * 6 - (brimDir < 0 ? 13 : 0), py - tank.turretH + 2.2, 13, 3.6, 1.8); ctx.fill();
       ctx.fillStyle = tank.accent; // 모자 별
       ctx.save(); ctx.translate(px - 1, py - tank.turretH - 1.6);
@@ -2932,8 +2981,9 @@
     ctx.fillStyle = "#1f2937";
     for (var sl = 0; sl < 3; sl++) {
       ctx.save();
-      ctx.translate(px - p.facing * (tank.turretW / 2 - 3 - sl * 4.4), py + 1);
-      ctx.rotate(-0.7 * p.facing);
+      var turretDir = p.faceAnim < 0 ? -1 : 1;
+      ctx.translate(px - turretDir * (tank.turretW / 2 - 3 - sl * 4.4), py + 1);
+      ctx.rotate(-0.7 * turretDir);
       ctx.fillRect(-1.6, -6, 3.2, 6.4);
       ctx.restore();
     }
@@ -3539,6 +3589,17 @@
         var fStep = rawDt * 6.5;
         p.faceAnim += clamp(p.facing - p.faceAnim, -fStep, fStep);
       }
+      if (p.turnTo !== null && p.turnTo !== undefined) { // 포신도 차체와 같은 속도로 함께 회전
+        var span = p.facing - p.turnFaceFrom;
+        var prog = span === 0 ? 1 : clamp((p.faceAnim - p.turnFaceFrom) / span, 0, 1);
+        var ease = prog * prog * (3 - 2 * prog);
+        p.angle = p.turnFrom + (p.turnTo - p.turnFrom) * ease;
+        if (prog >= 1) { p.angle = p.turnTo; p.turnFrom = null; p.turnTo = null; if (players[current] === p) sendAim(true); } else if (players[current] === p) sendAim();
+        if (players[current] === p && isHumanTurn()) {
+          els.angleSlider.value = Math.round(p.angle);
+          els.angleValue.textContent = Math.round(p.angle) + "°";
+        }
+      }
       if (p.recoil > 0) p.recoil = Math.max(0, p.recoil - dt * 4.5);
       /* 엔진 배기 연기 (내 차례 탱크는 더 활발히) */
       if (p.alive && p.hp > 0 && state !== "menu" && Math.random() < (players[current] === p && state === "aim" ? 0.16 : 0.05)) {
@@ -3622,6 +3683,8 @@
   /* ================= 입력 ================= */
   function setAngle(v) {
     if (!isHumanTurn()) return;
+    players[current].turnFrom = null;
+    players[current].turnTo = null;
     players[current].angle = clamp(v, 5, 175);
     syncUI();
     sendAim();
@@ -3672,7 +3735,65 @@
   els.fireBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   els.fireBtn.addEventListener("click", function (e) { e.preventDefault(); });
 
-  // 캔버스 드래그 조준
+  /* '전' 포인트 이동: 파워 게이지를 눌러 끌면 그 자리로 옮겨진다.
+     첫 발사 전에도 눌러서 만들 수 있고, 발사 버튼을 꾹 누른 충전 중에도
+     다른 손가락(또는 , . 키)으로 옮길 수 있다. */
+  function setMarkerPower(v) {
+    if (!isHumanTurn()) return;
+    var p = players[current];
+    p.lastPower = clamp(Math.round(v), 10, 100);
+    p.markerManual = true;
+    updatePowerUI();
+    sendAim();
+  }
+  function markerPowerFromEvent(e) {
+    var r = els.powerGauge.getBoundingClientRect();
+    if (!r.width) return 65;
+    return (e.clientX - r.left) / r.width * 100;
+  }
+  function endMarkerDrag(announce) {
+    if (!markerDragging) return;
+    markerDragging = false;
+    els.powerMarker.classList.remove("dragging");
+    if (announce && isHumanTurn()) {
+      var mk = Math.round(players[current].lastPower);
+      log("‘전’ 포인트를 <b>" + mk + "</b>로 옮겼어요. 충전 게이지가 이 선에 닿을 때 떼면 돼요.");
+      sfxClick();
+      sendAim(true);
+    }
+  }
+  els.powerGauge.addEventListener("pointerdown", function (e) {
+    if (!isHumanTurn()) return;
+    e.preventDefault();
+    ensureAudio();
+    markerDragging = true;
+    try { els.powerGauge.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    els.powerMarker.classList.add("dragging");
+    setMarkerPower(markerPowerFromEvent(e));
+  });
+  els.powerGauge.addEventListener("pointermove", function (e) {
+    if (!markerDragging) return;
+    e.preventDefault();
+    setMarkerPower(markerPowerFromEvent(e));
+  });
+  els.powerGauge.addEventListener("pointerup", function (e) {
+    e.preventDefault();
+    endMarkerDrag(true);
+  });
+  els.powerGauge.addEventListener("pointercancel", function () { endMarkerDrag(false); });
+  els.powerGauge.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  els.powerGauge.addEventListener("keydown", function (e) {
+    if (!isHumanTurn()) return;
+    var p = players[current];
+    var base = (p.lastPower === null || p.lastPower === undefined) ? p.power : p.lastPower;
+    var step = e.shiftKey ? 5 : 1;
+    if (e.code === "ArrowLeft" || e.code === "ArrowDown") { e.preventDefault(); e.stopPropagation(); setMarkerPower(base - step); }
+    else if (e.code === "ArrowRight" || e.code === "ArrowUp") { e.preventDefault(); e.stopPropagation(); setMarkerPower(base + step); }
+    else if (e.code === "Home") { e.preventDefault(); e.stopPropagation(); setMarkerPower(10); }
+    else if (e.code === "End") { e.preventDefault(); e.stopPropagation(); setMarkerPower(100); }
+  });
+
+  // 캔버스 드래그 조준  // 캔버스 드래그 조준
   var dragging = false;
   function canvasPos(e) {
     var r = canvas.getBoundingClientRect();
@@ -3689,6 +3810,8 @@
     if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
     var angle = Math.atan2(dy, dx) * 180 / Math.PI;
     if (angle < 0) angle = dx >= 0 ? 5 : 175;
+    p.turnFrom = null;
+    p.turnTo = null;
     p.angle = clamp(angle, 5, 175);
     syncUI();
     sendAim();
@@ -3719,6 +3842,8 @@
       case "ArrowLeft": e.preventDefault(); tryMove(-1); break;
       case "KeyA": tryMove(-1); break;
       case "KeyD": tryMove(1); break;
+      case "Comma": setMarkerPower(((p.lastPower === null || p.lastPower === undefined) ? p.power : p.lastPower) - (e.shiftKey ? 5 : 1)); break;
+      case "Period": setMarkerPower(((p.lastPower === null || p.lastPower === undefined) ? p.power : p.lastPower) + (e.shiftKey ? 5 : 1)); break;
       case "Digit1": p.weapon = "normal"; syncUI(); break;
       case "Digit2": if (p.ammo.special > 0) { p.weapon = "special"; syncUI(); } break;
       case "Space": case "Enter":
@@ -4007,7 +4132,7 @@
     if (!force && now - lastAimSend < 70) return;
     lastAimSend = now;
     var p = players[current];
-    sendOnline({ type: "aim", angle: p.angle, power: p.power, weapon: p.weapon, x: p.x, fuel: p.fuel, facing: p.facing });
+    sendOnline({ type: "aim", angle: p.angle, power: p.power, lastPower: p.lastPower, markerManual: !!p.markerManual, weapon: p.weapon, x: p.x, fuel: p.fuel, facing: p.facing });
   }
   function snapshotMsg(type) {
     return {
@@ -4015,7 +4140,7 @@
       tanks: selectedTank.slice(),
       terrain: Array.prototype.map.call(terrain, function (v) { return Math.round(v * 10) / 10; }),
       players: players.map(function (p) {
-        return { x: p.x, hp: p.hp, angle: p.angle, power: p.power, lastPower: p.lastPower,
+        return { x: p.x, hp: p.hp, angle: p.angle, power: p.power, lastPower: p.lastPower, markerManual: !!p.markerManual,
                  fuel: p.fuel, weapon: p.weapon, ammo: { special: p.ammo.special }, facing: p.facing };
       })
     };
@@ -4033,7 +4158,8 @@
     msg.players.forEach(function (sp, idx) {
       var p = players[idx];
       p.x = clamp(sp.x, 30, W - 30); p.hp = sp.hp; p.alive = sp.hp > 0;
-      p.angle = sp.angle; p.power = sp.power; p.lastPower = sp.lastPower;
+      p.angle = sp.angle; p.power = sp.power; p.lastPower = sp.lastPower; p.markerManual = !!sp.markerManual;
+      p.turnFrom = null; p.turnTo = null;
       p.fuel = sp.fuel; p.weapon = sp.weapon; p.ammo = { special: sp.ammo && sp.ammo.special !== undefined ? sp.ammo.special : 5 };
       if (sp.facing === 1 || sp.facing === -1) { p.facing = sp.facing; p.faceAnim = sp.facing; }
       p.y = groundAt(p.x); p.vy = 0;
@@ -4104,7 +4230,11 @@
       if (state === "aim" && current === sender) {
         var p = players[sender];
         p.angle = clamp(msg.angle, 5, 175);
+        p.turnFrom = null; p.turnTo = null;
         p.power = clamp(msg.power, 0, 100);
+        if (msg.lastPower === null || msg.lastPower === undefined) p.lastPower = null;
+        else p.lastPower = clamp(Math.round(msg.lastPower), 10, 100);
+        p.markerManual = !!msg.markerManual;
         if (msg.weapon === "normal" || msg.weapon === "special") p.weapon = msg.weapon;
         p.x = clamp(msg.x, 30, W - 30);
         p.y = groundAt(p.x);
@@ -4116,6 +4246,7 @@
       if (state === "aim" && current === 1) {
         var gp = players[1];
         gp.angle = clamp(msg.angle, 5, 175);
+        gp.turnFrom = null; gp.turnTo = null;
         gp.power = clamp(msg.power, 10, 100);
         if (msg.weapon === "normal" || msg.weapon === "special") gp.weapon = msg.weapon;
         gp.x = clamp(msg.x, 30, W - 30);
@@ -4127,6 +4258,7 @@
       if (state === "aim" && current === msg.owner) {
         var fp = players[msg.owner];
         fp.angle = clamp(msg.angle, 5, 175);
+        fp.turnFrom = null; fp.turnTo = null;
         fp.power = clamp(msg.power, 10, 100);
         if (msg.weapon === "normal" || msg.weapon === "special") fp.weapon = msg.weapon;
         fp.x = clamp(msg.x, 30, W - 30);
