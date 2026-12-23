@@ -204,6 +204,7 @@
   .tank-card .t-name { font-family: "Jua", sans-serif; font-size: 16px; display: block; line-height: 1.2; }
   .tank-card .t-nick { font-size: 10.5px; font-weight: 900; display: block; line-height: 1.25; }
   .tank-card .t-stat { font-size: 10.5px; font-weight: 700; color: #a5b4fc; display: block; line-height: 1.35; word-break: keep-all; }
+  .tank-card .t-special { font-size: 10.5px; font-weight: 900; display: block; line-height: 1.35; word-break: keep-all; }
   .tank-cards[data-side="0"] .tank-card.selected { border-color: #38bdf8; background: rgba(56,189,248,.15); box-shadow: 0 0 0 1px #38bdf8; }
   .tank-cards[data-side="1"] .tank-card.selected { border-color: #fb7185; background: rgba(251,113,133,.15); box-shadow: 0 0 0 1px #fb7185; }
   .tank-card.selected .t-stat { color: #e0e7ff; }
@@ -249,6 +250,11 @@
   .weapon-btn small { display: block; font-size: 11px; font-weight: 700; color: #93a4d8; }
   .weapon-btn.selected { border-color: #fbbf24; background: rgba(251,191,36,.16); color: #fde68a; }
   .weapon-btn.selected small { color: #fcd34d; }
+  .weapon-btn { flex: 1 1 auto; white-space: nowrap; min-width: 0; }
+  .weapon-btn.special-btn { flex: 1.7 1 auto; --acc: #fbbf24; }
+  .weapon-btn.special-btn.selected { border-color: var(--acc); color: #fff; box-shadow: 0 0 0 1px var(--acc), 0 6px 18px rgba(0,0,0,.35); }
+  .weapon-btn.special-btn.selected small { color: var(--acc); }
+  .fuel-num { color: #fde68a; letter-spacing: 0; }
   .move-row { display: flex; align-items: center; gap: 6px; }
   .move-btn {
     width: 52px; height: 46px; border-radius: 12px;
@@ -392,12 +398,13 @@
     .tank-card { padding: 4px 2px 5px; border-radius: 11px; }
     .tank-card svg { height: 27px; }
     .tank-card .t-name { font-size: 14px; }
-    .tank-card .t-stat { font-size: 9.5px; }
+    .tank-card .t-stat, .tank-card .t-special { font-size: 9.5px; }
     .tank-side { font-size: 13px; }
     .tank-pick { margin-top: 11px; }
     .player-chip .tank-tag { display: none; }
     .slider-row .s-value { font-size: 18px; }
-    .weapon-btn { min-width: 58px; padding: 6px 7px; font-size: 13px; }
+    .weapon-btn { min-width: 0; padding: 6px 5px; font-size: 13px; }
+    .weapon-btn small { font-size: 10px; }
     .move-btn { width: 48px; }
     .panel { padding: 16px 16px 13px; }
     .panel h1 { font-size: 42px; }
@@ -634,7 +641,7 @@
           </div>
         </div>
         <button class="start-btn" id="startBtn" type="button">전투 시작!</button>
-        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 버튼으로 자리도 옮길 수 있어요. 대형탄·3연사는 아껴 쓰세요.<br>온라인 초대: 초대 링크를 보내면 친구와 실시간 대전!</p>
+        <p class="howto">조작: 각도 슬라이더·화면 드래그로 조준 → <b>발사 버튼 꾹 눌렀다 떼기</b> (게이지가 꽉 차면 자동 발사!)<br>이동 연료가 넉넉해졌으니 자리도 적극적으로 옮겨보세요.<br>특수무기는 탱크마다 다르고 <b>5회</b>까지 쓸 수 있어요.<br>온라인 초대: 초대 링크를 보내면 친구와 실시간 대전!</p>
       </div>
     </div>
 
@@ -660,15 +667,14 @@
         <span class="ctl-label">무기</span>
         <div class="weapon-row" style="margin-top:4px">
           <button class="weapon-btn selected" data-weapon="normal" type="button">일반탄<small>무제한</small></button>
-          <button class="weapon-btn" data-weapon="big" type="button">대형탄<small id="cntBig">× 3</small></button>
-          <button class="weapon-btn" data-weapon="triple" type="button">3연사<small id="cntTriple">× 2</small></button>
+          <button class="weapon-btn special-btn" id="specialBtn" data-weapon="special" type="button"><span id="specialName">★ 스타버스트</span><small><span id="specialDesc">별 5개로 분열</span> · <span id="cntSpecial">× 5</span></small></button>
         </div>
       </div>
       <div class="move-row">
         <button class="move-btn" id="moveL" type="button" aria-label="왼쪽으로 이동">◀</button>
         <button class="move-btn" id="moveR" type="button" aria-label="오른쪽으로 이동">▶</button>
         <div class="fuel">
-          <span class="ctl-label">이동 연료</span>
+          <span class="ctl-label">이동 연료 <span class="fuel-num" id="fuelNum"></span></span>
           <div class="fuelbar"><i id="fuelFill" style="width:100%"></i></div>
         </div>
       </div>
@@ -711,33 +717,49 @@
   var WIND_ACCEL = 15;               // 바람 1당 가속도
 
   var WEAPONS = {
-    normal: { label: "일반탄", radius: 44, damage: 34, speedMul: 1.0,  shellR: 6,  color: "#1f2937" },
-    big:    { label: "대형탄", radius: 68, damage: 52, speedMul: 0.94, shellR: 10, color: "#7f1d1d" },
-    triple: { label: "3연사",  radius: 33, damage: 19, speedMul: 1.0,  shellR: 5,  color: "#92400e" }
+    normal:   { label: "일반탄", radius: 44, damage: 34, speedMul: 1.0,  shellR: 6, color: "#1f2937" },
+    starlet:  { label: "별조각", radius: 35, damage: 20, speedMul: 1.0,  shellR: 5, color: "#155e75" },
+    quakelet: { label: "지진파", radius: 42, damage: 18, speedMul: 1.0,  shellR: 6, color: "#92400e" },
+    bomblet:  { label: "새끼폭탄", radius: 34, damage: 16, speedMul: 1.0, shellR: 5, color: "#7c2d12" }
   };
+  /* 탱크별 특수무기 — 각 5회 사용 */
+  var SPECIALS = {
+    cannon: { icon: "★", label: "스타버스트", desc: "별 5개로 분열",
+              radius: 38, damage: 22, speedMul: 1.02, shellR: 8.5 },
+    heavy:  { icon: "♛", label: "왕관 지진탄", desc: "대폭발+지진파",
+              radius: 76, damage: 46, speedMul: 0.92, shellR: 11 },
+    light:  { icon: "⚡", label: "번개 5연사", desc: "번개탄 5발 연사",
+              radius: 30, damage: 16, speedMul: 1.13, shellR: 5.5 },
+    mortar: { icon: "✿", label: "솥단지 융단폭격", desc: "새끼폭탄 6개",
+              radius: 54, damage: 30, speedMul: 0.9, shellR: 10 }
+  };
+  function weaponDef(weaponKey, tankKey) {
+    if (weaponKey === "special") return SPECIALS[tankKey] || SPECIALS.cannon;
+    return WEAPONS[weaponKey] || WEAPONS.normal;
+  }
 
   var TANKS = {
     cannon: {
       label: "캐논", nick: "캡틴 스타", stat: "체력 100 · 화력 보통",
-      maxHp: 100, fuel: 76, dmgMul: 1.0, radiusMul: 1.0, speedMul: 1.0, windMul: 1.0,
+      maxHp: 100, fuel: 135, dmgMul: 1.0, radiusMul: 1.0, speedMul: 1.0, windMul: 1.0,
       charge: 56, scale: 1.22, bodyW: 56, bodyH: 16, turretW: 34, turretH: 12, wheels: 5,
       barrelLen: 47, barrelW: 9, pivotH: 32, hitR: 29, labelH: 86, accent: "#67e8f9"
     },
     heavy: {
       label: "중전차", nick: "철벽 대왕", stat: "체력 145 · 화력 강함",
-      maxHp: 145, fuel: 46, dmgMul: 1.25, radiusMul: 1.12, speedMul: 0.96, windMul: 0.8,
+      maxHp: 145, fuel: 85, dmgMul: 1.25, radiusMul: 1.12, speedMul: 0.96, windMul: 0.8,
       charge: 42, scale: 1.38, bodyW: 63, bodyH: 18, turretW: 41, turretH: 13, wheels: 6,
       barrelLen: 46, barrelW: 13, pivotH: 36, hitR: 34, labelH: 97, accent: "#fbbf24"
     },
     light: {
       label: "경전차", nick: "질주 번개", stat: "체력 78 · 이동 많음",
-      maxHp: 78, fuel: 132, dmgMul: 0.85, radiusMul: 0.92, speedMul: 1.06, windMul: 1.15,
+      maxHp: 78, fuel: 220, dmgMul: 0.85, radiusMul: 0.92, speedMul: 1.06, windMul: 1.15,
       charge: 76, scale: 1.04, bodyW: 52, bodyH: 13, turretW: 28, turretH: 10, wheels: 4,
       barrelLen: 56, barrelW: 6.5, pivotH: 29, hitR: 25, labelH: 80, accent: "#a3e635"
     },
     mortar: {
       label: "박격포", nick: "폭탄 솥단지", stat: "체력 92 · 폭발 넓음",
-      maxHp: 92, fuel: 62, dmgMul: 1.08, radiusMul: 1.35, speedMul: 0.9, windMul: 0.75,
+      maxHp: 92, fuel: 115, dmgMul: 1.08, radiusMul: 1.35, speedMul: 0.9, windMul: 0.75,
       charge: 48, scale: 1.2, bodyW: 54, bodyH: 16, turretW: 37, turretH: 16, wheels: 5,
       barrelLen: 36, barrelW: 16, pivotH: 33, hitR: 30, labelH: 90, accent: "#fb923c"
     }
@@ -795,7 +817,7 @@
     roomCodeBox: $("roomCodeBox"), roomCodeValue: $("roomCodeValue"), inviteLinkText: $("inviteLinkText"),
     copyLinkBtn: $("copyLinkBtn"), shareLinkBtn: $("shareLinkBtn"),
     fireBtn: $("fireBtn"), fireHint: $("fireHint"), fuelFill: $("fuelFill"),
-    cntBig: $("cntBig"), cntTriple: $("cntTriple"),
+    cntSpecial: $("cntSpecial"), specialBtn: $("specialBtn"), specialName: $("specialName"), specialDesc: $("specialDesc"), fuelNum: $("fuelNum"),
     logLine: $("logLine"), soundBtn: $("soundBtn"), menuBtn: $("menuBtn")
   };
   var weaponBtns = Array.prototype.slice.call(document.querySelectorAll(".weapon-btn"));
@@ -821,6 +843,7 @@
   var wind = 0;
   var shells = [];
   var pendingShots = [];      // {at, angle, power, weapon, owner}
+  var pendingBooms = [];      // 왕관 지진탄 2차 폭발 {at, x, y, weapon, owner}
   var particles = [];
   var floaters = [];
   var shake = 0;
@@ -858,7 +881,7 @@
       power: 65, lastPower: null,
       fuel: tank.fuel, fuelMax: tank.fuel,
       weapon: "normal",
-      ammo: { big: 3, triple: 2 },
+      ammo: { special: 5 },
       alive: true,
       recoil: 0,
       fallFrom: null,
@@ -1134,7 +1157,7 @@
     players = [makePlayer(0, selectedTank[0]), makePlayer(1, selectedTank[1])];
     players.forEach(function (p) { p.y = groundAt(p.x); });
     shells.forEach(stopWhistle);
-    shells = []; pendingShots = []; particles = []; floaters = [];
+    shells = []; pendingShots = []; pendingBooms = []; particles = []; floaters = [];
     screenFlash = 0; hitSlow = 0;
     current = 0; turnCount = 0; shake = 0;
     els.menuOverlay.hidden = true;
@@ -1243,7 +1266,7 @@
   }
   function shellSpeed(power, weaponKey, tankKey) {
     var tank = TANKS[tankKey] || TANKS.cannon;
-    return (150 + power * 5.5) * WEAPONS[weaponKey].speedMul * tank.speedMul;
+    return (150 + power * 5.5) * weaponDef(weaponKey, tankKey).speedMul * tank.speedMul;
   }
 
   function fire(fromRemote) {
@@ -1262,14 +1285,14 @@
     p.lastPower = p.power;
     shotDamage = [0, 0];
     var now = performance.now();
-    if (wk === "triple") {
-      [-2.6, 0, 2.6].forEach(function (off, i) {
-        pendingShots.push({ at: now + i * 210, angle: p.angle + off, power: p.power, weapon: wk, owner: current });
+    if (wk === "special" && p.tankKey === "light") {
+      [-4.4, -2.2, 0, 2.2, 4.4].forEach(function (off, i) {
+        pendingShots.push({ at: now + i * 135, angle: p.angle + off, power: p.power, weapon: wk, owner: current });
       });
     } else {
       pendingShots.push({ at: now, angle: p.angle, power: p.power, weapon: wk, owner: current });
     }
-    log("<b>" + p.name + "</b>의 " + WEAPONS[wk].label + " 발사! (각도 " + Math.round(p.angle) + "° · 파워 " + Math.round(p.power) + ")");
+    log("<b>" + p.name + "</b>의 " + (wk === "special" ? SPECIALS[p.tankKey].icon + " " : "") + weaponDef(wk, p.tankKey).label + " 발사! (각도 " + Math.round(p.angle) + "° · 파워 " + Math.round(p.power) + ")");
     syncUI();
   }
 
@@ -1286,12 +1309,12 @@
     };
     shells.push(shell);
     p.recoil = 1;
-    shake = Math.max(shake, shot.weapon === "big" ? 5 : 3);
-    sfxFire(shot.weapon === "big");
+    shake = Math.max(shake, shot.weapon === "special" ? 6 : 3);
+    sfxFire(shot.weapon === "special" && p.tankKey !== "light");
     // 포구 화염 (별 모양 섬광 + 화염 입자)
     particles.push({ type: "muzzle", x: tip.x, y: tip.y, vx: Math.cos(rad) * 60, vy: -Math.sin(rad) * 60,
-      angle: rad, life: 0.15, maxLife: 0.15, r: shot.weapon === "big" ? 58 : 42, grav: 0, drag: 4 });
-    particles.push({ type: "flash", x: tip.x, y: tip.y, vx: 0, vy: 0, life: 0.12, maxLife: 0.12, r: shot.weapon === "big" ? 52 : 38, grav: 0, drag: 0 });
+      angle: rad, life: 0.15, maxLife: 0.15, r: shot.weapon === "special" ? 62 : 42, grav: 0, drag: 4 });
+    particles.push({ type: "flash", x: tip.x, y: tip.y, vx: 0, vy: 0, life: 0.12, maxLife: 0.12, r: shot.weapon === "special" ? 56 : 38, grav: 0, drag: 0 });
     particles.push({ type: "ring", x: tip.x, y: tip.y, vx: 0, vy: 0, life: 0.34, maxLife: 0.34, r: 5, grow: 190, color: "255,255,255", grav: 0, drag: 0 });
     /* 튕겨 나가는 탄피 */
     particles.push({ type: "debris", x: p.x - Math.cos(rad) * 8, y: p.y - p.tank.pivotH - 8,
@@ -1331,6 +1354,13 @@
     for (var i = pendingShots.length - 1; i >= 0; i--) {
       if (now >= pendingShots[i].at) { launchShot(pendingShots[i]); pendingShots.splice(i, 1); }
     }
+    for (var bi = pendingBooms.length - 1; bi >= 0; bi--) {
+      if (now >= pendingBooms[bi].at) {
+        var pb = pendingBooms[bi];
+        pendingBooms.splice(bi, 1);
+        explode(pb.x, groundAt(pb.x) - 2, pb.weapon, pb.owner);
+      }
+    }
     for (var s = shells.length - 1; s >= 0; s--) {
       var sh = shells[s];
       var steps = 3, sdt = dt / steps, dead = false;
@@ -1340,6 +1370,31 @@
         sh.vy += GRAVITY * sdt;
         sh.x += sh.vx * sdt;
         sh.y += sh.vy * sdt;
+
+        // ★ 스타버스트: 정점 부근에서 별조각 5개로 분열
+        if (sh.weapon === "special" && sh.tankKey === "cannon" && !sh.split &&
+            sh.age > 0.45 && sh.vy > -30 && sh.x > 10 && sh.x < W - 10 &&
+            sh.y < groundAt(sh.x) - 90) {
+          sh.split = true;
+          stopWhistle(sh);
+          floaters.push({ x: sh.x, y: sh.y - 26, text: "★ 스타버스트!", color: "#67e8f9", life: 1.1, vy: -30, big: true });
+          [-165, -82, 0, 82, 165].forEach(function (dvx) {
+            shells.push({
+              x: sh.x, y: sh.y, vx: sh.vx + dvx, vy: sh.vy - 55,
+              weapon: "starlet", owner: sh.owner, tankKey: sh.tankKey, windMul: sh.windMul,
+              age: 0.1, trail: [], smokeT: 0, whistle: null
+            });
+          });
+          for (var sp2 = 0; sp2 < 18; sp2++) {
+            var sa = rand(0, Math.PI * 2), sv = rand(70, 260);
+            particles.push({ type: "bit", shape: "star", x: sh.x, y: sh.y,
+              vx: Math.cos(sa) * sv, vy: Math.sin(sa) * sv - 40,
+              life: rand(0.4, 0.9), maxLife: 0.9, r: rand(4, 8),
+              rot: rand(0, 6.28), vr: rand(-10, 10), color: sp2 % 3 ? "#67e8f9" : "#ffffff",
+              grav: 300, drag: 0.7 });
+          }
+          shells.splice(s, 1); dead = true; break;
+        }
 
         // 화면 밖
         if (sh.x < -70 || sh.x > W + 70 || sh.y > H + 40) {
@@ -1398,19 +1453,21 @@
         }
       }
     }
-    if (state === "flying" && shells.length === 0 && pendingShots.length === 0) {
+    if (state === "flying" && shells.length === 0 && pendingShots.length === 0 && pendingBooms.length === 0) {
       beginSettle();
     }
   }
 
   function explode(x, y, weaponKey, owner) {
-    var wpn = WEAPONS[weaponKey];
+    var ownerTankKey = players[owner] ? players[owner].tankKey : "cannon";
+    var wpn = weaponDef(weaponKey, ownerTankKey);
     var ownerTank = (players[owner] && players[owner].tank) || TANKS.cannon;
     var r = wpn.radius * ownerTank.radiusMul;
+    var isSpecial = weaponKey === "special";
     shells.forEach(stopWhistle);
-    sfxBoom(weaponKey === "big");
-    shake = Math.max(shake, weaponKey === "big" ? 21 : weaponKey === "triple" ? 11 : 14);
-    screenFlash = Math.max(screenFlash, weaponKey === "big" ? 0.62 : 0.44);
+    sfxBoom(isSpecial && ownerTankKey !== "light");
+    shake = Math.max(shake, isSpecial ? (ownerTankKey === "light" ? 11 : 22) : weaponKey === "normal" ? 14 : 11);
+    screenFlash = Math.max(screenFlash, isSpecial ? 0.62 : 0.44);
     spawnExplosion(x, y, r, false, players[owner] ? players[owner].tankKey : "cannon");
     // 그을음 자국
     scorch.push({ x: x, r: r * rand(0.85, 1.05) });
@@ -1446,6 +1503,27 @@
         }
       }
     });
+    // ♛ 왕관 지진탄: 양옆으로 지진파 2차 폭발
+    if (isSpecial && ownerTankKey === "heavy") {
+      [-68, 68].forEach(function (off, qi) {
+        pendingBooms.push({
+          at: performance.now() + 200 * (qi + 1),
+          x: clamp(x + off, 24, W - 24), weapon: "quakelet", owner: owner
+        });
+      });
+      floaters.push({ x: x, y: y - 64, text: "♛ 지진파!", color: "#fbbf24", life: 1.1, vy: -30, big: true });
+    }
+    // ✿ 솥단지 융단폭격: 새끼폭탄 6개가 튀어올라 주변을 덮음
+    if (isSpecial && ownerTankKey === "mortar") {
+      floaters.push({ x: x, y: y - 64, text: "✿ 융단폭격!", color: "#fb923c", life: 1.1, vy: -30, big: true });
+      [-215, -130, -45, 45, 130, 215].forEach(function (dvx, bj) {
+        shells.push({
+          x: x, y: y - 14, vx: dvx + rand(-18, 18), vy: rand(-330, -255),
+          weapon: "bomblet", owner: owner, tankKey: ownerTankKey, windMul: ownerTank.windMul,
+          age: 0.1, trail: [], smokeT: bj * 0.01, whistle: null
+        });
+      });
+    }
     if (maxDmg > 0) sfxClang(clamp(maxDmg / 42, 0.25, 1));
     if (direct || maxDmg >= 34) hitSlow = Math.max(hitSlow, 0.17); // 직격 순간 슬로모션
     syncUI();
@@ -1704,8 +1782,7 @@
     var me = players[1], foe = players[0];
     // 무기 선택
     var wk = "normal";
-    if (me.ammo.big > 0 && (foe.hp <= 42 || Math.random() < 0.16)) wk = "big";
-    else if (me.ammo.triple > 0 && Math.random() < 0.2) wk = "triple";
+    if (me.ammo.special > 0 && (foe.hp <= 58 || Math.random() < 0.38)) wk = "special";
     me.weapon = wk;
 
     var best = null;
@@ -1733,9 +1810,9 @@
     if (state !== "aim" || current !== 1 || mode !== "ai") return;
     var me = players[1];
     // 가끔 자리 이동 (연료 안에서)
-    if (Math.random() < 0.35 && me.fuel > 10) {
+    if (Math.random() < 0.45 && me.fuel > 10) {
       var dir = Math.random() < 0.6 ? -1 : 1;
-      var dist = randi(18, Math.min(56, me.fuel));
+      var dist = randi(24, Math.min(100, me.fuel));
       var nx = clamp(me.x + dir * dist, 40, W - 40);
       if (Math.abs(groundAt(nx) - me.y) < 60) { me.x = nx; me.y = groundAt(nx); me.fuel -= dist; }
     }
@@ -1763,7 +1840,7 @@
     if (!isHumanTurn()) return;
     var p = players[current];
     if (p.fuel <= 0) return;
-    var step = 3.2;
+    var step = 4.2;
     var nx = clamp(p.x + dir * step, 36, W - 36);
     var ny = groundAt(nx);
     if (ny < p.y - 30) return; // 너무 가파른 오르막 차단
@@ -1787,7 +1864,7 @@
     var p = players[current];
     players.forEach(function (pl, i) {
       els.name[i].textContent = pl.name + ((mode === "online" && online.connected && i === online.mySide) ? " (나)" : "");
-      els.tankTag[i].textContent = pl.tank.label;
+      els.tankTag[i].textContent = pl.tank.label + " · 특수 ×" + pl.ammo.special;
       els.hpnum[i].textContent = Math.max(0, Math.round(pl.hp));
       els.hpfill[i].style.width = clamp(pl.hp / pl.maxHp * 100, 0, 100) + "%";
       els.hpbar[i].classList.toggle("low", pl.hp <= pl.maxHp * 0.3);
@@ -1807,8 +1884,12 @@
     els.angleValue.textContent = Math.round(p.angle) + "°";
     updatePowerUI();
     els.fuelFill.style.width = clamp(p.fuel / p.fuelMax * 100, 0, 100) + "%";
-    els.cntBig.textContent = "× " + p.ammo.big;
-    els.cntTriple.textContent = "× " + p.ammo.triple;
+    els.fuelNum.textContent = Math.ceil(p.fuel) + " / " + p.fuelMax;
+    var spec = SPECIALS[p.tankKey];
+    els.specialName.textContent = spec.icon + " " + spec.label;
+    els.specialDesc.textContent = spec.desc;
+    els.cntSpecial.textContent = "× " + p.ammo.special;
+    els.specialBtn.style.setProperty("--acc", p.tank.accent);
     weaponBtns.forEach(function (btn) {
       var wk = btn.getAttribute("data-weapon");
       btn.classList.toggle("selected", p.weapon === wk);
@@ -2984,7 +3065,7 @@
         }
       }
 
-      var wpn = WEAPONS[sh.weapon];
+      var wpn = weaponDef(sh.weapon, sh.tankKey);
       var R = wpn.shellR;
       var ang = Math.atan2(sh.vy, sh.vx);
       var gg = ctx.createRadialGradient(sh.x, sh.y, 1, sh.x, sh.y, R * 3.6);
@@ -3071,7 +3152,7 @@
         ctx.closePath(); ctx.fill();
         var bg = ctx.createLinearGradient(0, -R, 0, R);
         bg.addColorStop(0, "#f0f9ff");
-        bg.addColorStop(0.4, sh.weapon === "big" ? "#7f1d1d" : "#155e75");
+        bg.addColorStop(0.4, sh.weapon === "special" ? "#7f1d1d" : "#155e75");
         bg.addColorStop(1, "#0f172a");
         ctx.fillStyle = bg;
         ctx.beginPath(); ctx.ellipse(0, 0, R * 1.85, R * 0.88, 0, 0, 6.29); ctx.fill();
@@ -3617,8 +3698,7 @@
       case "KeyA": tryMove(-1); break;
       case "KeyD": tryMove(1); break;
       case "Digit1": p.weapon = "normal"; syncUI(); break;
-      case "Digit2": if (p.ammo.big > 0) { p.weapon = "big"; syncUI(); } break;
-      case "Digit3": if (p.ammo.triple > 0) { p.weapon = "triple"; syncUI(); } break;
+      case "Digit2": if (p.ammo.special > 0) { p.weapon = "special"; syncUI(); } break;
       case "Space": case "Enter":
         e.preventDefault();
         if (!e.repeat) startCharge();
@@ -3719,11 +3799,12 @@
         btn.className = "tank-card" + (selectedTank[side] === key ? " selected" : "");
         btn.setAttribute("data-tank", key);
         btn.setAttribute("aria-pressed", selectedTank[side] === key ? "true" : "false");
-        btn.setAttribute("aria-label", (side === 0 ? "블루" : "레드") + " 탱크 " + t.label + " " + t.stat);
+        btn.setAttribute("aria-label", (side === 0 ? "블루" : "레드") + " 탱크 " + t.label + " " + t.stat + ", 특수무기 " + SPECIALS[key].label + " 5회, 이동 연료 " + t.fuel);
         btn.innerHTML = tankIconSVG(key, side) +
           '<span class="t-name">' + t.label + '</span>' +
           '<span class="t-nick" style="color:' + t.accent + '">' + t.nick + '</span>' +
-          '<span class="t-stat">' + t.stat + '</span>';
+          '<span class="t-stat">' + t.stat + '</span>' +
+          '<span class="t-special" style="color:' + t.accent + '">' + SPECIALS[key].icon + " " + SPECIALS[key].label + " ×5</span>";
         btn.addEventListener("click", function () {
           ensureAudio();
           selectTank(side, key);
@@ -3838,7 +3919,7 @@
     aiAnim = null;
     state = "menu";
     shells.forEach(stopWhistle);
-    shells = []; pendingShots = [];
+    shells = []; pendingShots = []; pendingBooms = [];
     current = 0;
     players = [makePlayer(0, selectedTank[0]), makePlayer(1, selectedTank[1])];
     players.forEach(function (pl) { pl.y = groundAt(pl.x); });
@@ -3913,7 +3994,7 @@
       terrain: Array.prototype.map.call(terrain, function (v) { return Math.round(v * 10) / 10; }),
       players: players.map(function (p) {
         return { x: p.x, hp: p.hp, angle: p.angle, power: p.power, lastPower: p.lastPower,
-                 fuel: p.fuel, weapon: p.weapon, ammo: { big: p.ammo.big, triple: p.ammo.triple } };
+                 fuel: p.fuel, weapon: p.weapon, ammo: { special: p.ammo.special } };
       })
     };
   }
@@ -3930,12 +4011,12 @@
       var p = players[idx];
       p.x = clamp(sp.x, 30, W - 30); p.hp = sp.hp; p.alive = sp.hp > 0;
       p.angle = sp.angle; p.power = sp.power; p.lastPower = sp.lastPower;
-      p.fuel = sp.fuel; p.weapon = sp.weapon; p.ammo = { big: sp.ammo.big, triple: sp.ammo.triple };
+      p.fuel = sp.fuel; p.weapon = sp.weapon; p.ammo = { special: sp.ammo && sp.ammo.special !== undefined ? sp.ammo.special : 5 };
       p.y = groundAt(p.x); p.vy = 0;
     });
     wind = msg.wind; current = msg.current; score = msg.score.slice();
     shells.forEach(stopWhistle);
-    shells = []; pendingShots = []; awaitingFire = false; aiAnim = null;
+    shells = []; pendingShots = []; pendingBooms = []; awaitingFire = false; aiAnim = null;
     cancelCharge();
     els.menuOverlay.hidden = true;
     if (msg.type === "over") {
@@ -4000,7 +4081,7 @@
         var p = players[sender];
         p.angle = clamp(msg.angle, 5, 175);
         p.power = clamp(msg.power, 0, 100);
-        if (WEAPONS[msg.weapon]) p.weapon = msg.weapon;
+        if (msg.weapon === "normal" || msg.weapon === "special") p.weapon = msg.weapon;
         p.x = clamp(msg.x, 30, W - 30);
         p.y = groundAt(p.x);
         p.fuel = clamp(msg.fuel, 0, p.fuelMax);
@@ -4011,7 +4092,7 @@
         var gp = players[1];
         gp.angle = clamp(msg.angle, 5, 175);
         gp.power = clamp(msg.power, 10, 100);
-        if (WEAPONS[msg.weapon]) gp.weapon = msg.weapon;
+        if (msg.weapon === "normal" || msg.weapon === "special") gp.weapon = msg.weapon;
         gp.x = clamp(msg.x, 30, W - 30);
         gp.y = groundAt(gp.x);
         fire(true); // fire()가 손님에게도 발사 이벤트를 중계
@@ -4021,7 +4102,7 @@
         var fp = players[msg.owner];
         fp.angle = clamp(msg.angle, 5, 175);
         fp.power = clamp(msg.power, 10, 100);
-        if (WEAPONS[msg.weapon]) fp.weapon = msg.weapon;
+        if (msg.weapon === "normal" || msg.weapon === "special") fp.weapon = msg.weapon;
         fp.x = clamp(msg.x, 30, W - 30);
         fp.y = groundAt(fp.x);
         awaitingFire = false;
@@ -4053,7 +4134,7 @@
   function showMenuAfterDisconnect() {
     state = "menu";
     shells.forEach(stopWhistle);
-    shells = []; pendingShots = []; awaitingFire = false;
+    shells = []; pendingShots = []; pendingBooms = []; awaitingFire = false;
     current = 0;
     players = [makePlayer(0, selectedTank[0]), makePlayer(1, selectedTank[1])];
     players.forEach(function (pl) { pl.y = groundAt(pl.x); });
